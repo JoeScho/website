@@ -4,6 +4,8 @@ export const profile = {
   name: 'Joe Schofield',
   role: 'Practice Lead at YLD',
   headline: ['Engineering Leadership', 'People Development', 'TypeScript, AWS'],
+  intro:
+    "I lead around 30 engineers working in YLD's client teams. Before that I was Tech Lead of Dunelm's micro-frontend and experimentation platform.",
   location: 'Exeter, UK',
   siteUrl: 'https://joeschofield.vercel.app',
   links: {
@@ -42,9 +44,9 @@ export const experience = [
     points: [
       'Rewrote the interview guide used in every YLD technical interview, adding sections on AI use, unconscious bias and consulting mindset, and new question sets for Go, Python, C#/.NET, data and platform engineering',
       'Designed a Shadow, Second and Lead progression path so engineers can build up to leading interviews',
-      'Spot unsustainable workloads early and act on them, working with clients and teams to rebalance work before it affects people or delivery',
-      "Support engineers through probation and impact reviews, including five impact reviews with my direct reports this year and cover for another Practice Lead's mentees",
-      'Grow engineers into leadership, moving strong performers into Tech Lead roles and coaching a new Tech Lead through the step up',
+      'Hold regular check-ins with engineers across my client teams to spot unsustainable workloads early, then work with clients and teams to rebalance work before it affects people or delivery',
+      "Support engineers through probation and impact reviews, including two probations and five impact reviews with my direct reports this year, and cover for another Practice Lead's mentees",
+      'Grow engineers into leadership, coaching two engineers into Tech Lead roles',
       "Took over a client's AWS and GitHub organisation migration when their Tech Lead was absent, and moved both accounts to new organisations within a week with no disruption",
       "Make sure consultants have the training and tools to do their best work, through coaching, workshops and preparation projects before new placements. On AI, I set up YLD's first AI enablement workshop for a client team (YLD now offers it to clients) and got AI tool access working for engineers who couldn't use their accounts.",
     ],
@@ -57,6 +59,8 @@ export const experience = [
     start: '2026-01',
     end: '2026-05',
     location: 'Remote',
+    summary:
+      "I rejoined YLD as a Software Engineer while I interviewed for the Practice Lead role, knowing I'd likely move into it.",
     points: [
       'Contributed to a desktop AI assistant for a client, built with Electron, React and the OpenAI API using an agentic engineering workflow',
       'Built internal tools to improve how YLD works, including a client knowledge base that uses AI to find industry news relevant to each client',
@@ -225,5 +229,21 @@ export const skills = [
       { name: 'Progressive web apps', tag: 'PWA' },
       'Open source',
     ],
+  },
+];
+
+// From LinkedIn recommendations, quoted word for word with cuts marked.
+export const testimonials = [
+  {
+    quote:
+      'Joe evolved into an outstanding leader who prioritised creating an inclusive team culture where everyone felt valued and heard. Under his leadership, the team consistently exceeded expectations and delivered significant impact.',
+    name: 'Warren Fitzpatrick',
+    context: 'My line manager at Dunelm',
+  },
+  {
+    quote:
+      'While his work on technical strategy and implementation was vital to our move toward micro-frontends at Dunelm, his greatest impact was on the team culture. Joe is great at creating an atmosphere of psychological safety where every engineer feels empowered to contribute and grow. He is incredibly empathetic and always makes time for collaborative pairing, regardless of how busy his schedule is.',
+    name: 'Em Giblett',
+    context: 'Engineer on my team at Dunelm',
   },
 ];
