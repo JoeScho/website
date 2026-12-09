@@ -12,14 +12,17 @@ export const projects = [
       'Each recipe also gets an anti-inflammatory score, and the recipe list can be ordered by it. Anyone added to the household shares the same recipes and list.',
     ],
     tech: ['React', 'Vite', 'Firebase', 'Cloud Functions', 'PWA'],
-    links: [{ label: 'GitHub', href: 'https://github.com/JoeScho/Schoceries' }],
+    links: [
+      { label: 'Open the demo', href: 'https://schoceries-fa7e8.web.app/?demo' },
+      { label: 'GitHub', href: 'https://github.com/JoeScho/Schoceries' },
+    ],
     screenshots: [
       { src: '/projects/schoceries/recipes.png', alt: 'The recipe box: a grid of recipes with search, labels and which ones are in this week\'s shop' },
       { src: '/projects/schoceries/cooking.png', alt: 'Cooking a recipe: each step shows the ingredients it uses, and times become tappable timers' },
       { src: '/projects/schoceries/shop.png', alt: 'The shopping list, merged from every recipe and sorted by supermarket aisle' },
       { src: '/projects/schoceries/week.png', alt: 'The week plan: meals dragged onto days and ticked off once cooked' },
     ],
-    demo: null,
+    demo: { url: 'https://schoceries-fa7e8.web.app/?demo', note: 'A made-up household with eight recipes. Nothing you do is saved.' },
   },
   {
     id: 'food-diary',
@@ -50,7 +53,7 @@ export const projects = [
       'It runs on Firebase\'s free plan, with undo and redo for every change.',
     ],
     tech: ['React', 'Vite', 'TypeScript', 'Firebase'],
-    links: [],
+    links: [{ label: 'Open the demo', href: 'https://watsonator-budget.web.app/?demo' }],
     private: true,
     screenshots: [
       { src: '/projects/boydget/dashboard.png', alt: 'Home: who still has money to move this month, what is due next, and what each person and the joint account have left' },
@@ -58,7 +61,7 @@ export const projects = [
       { src: '/projects/boydget/calendar.png', alt: 'Calendar: every payment and transfer for the month, colour-coded by account' },
       { src: '/projects/boydget/what-if.png', alt: 'What if: try a scenario, such as a four-day week, and see how much each person would have left' },
     ],
-    demo: null,
+    demo: { url: 'https://watsonator-budget.web.app/?demo', note: 'A made-up couple, Alex and Sam. Nothing you do is saved.' },
   },
   {
     id: 'get-ip-range',
