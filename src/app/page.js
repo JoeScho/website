@@ -53,7 +53,7 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
-      <header className="mx-auto flex min-h-[92svh] max-w-3xl flex-col items-center justify-center px-6 text-center">
+      <header className="mx-auto flex min-h-[92svh] max-w-3xl flex-col items-center justify-center px-6 pt-24 text-center sm:pt-0">
         <Greeting />
         <h1 className="display mt-6 text-[clamp(3.5rem,12vw,8.5rem)] leading-[0.88]">{profile.name}</h1>
         <p className="mt-8 text-lg sm:text-xl">
