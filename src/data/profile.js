@@ -60,8 +60,6 @@ export const experience = [
     points: [
       'Contributed to a desktop AI assistant for a client, built with Electron, React and the OpenAI API using an agentic engineering workflow',
       'Built internal tools to improve how YLD works, including a client knowledge base that uses AI to find industry news relevant to each client',
-      'Earned the AWS Certified Cloud Practitioner (CLF-C02) certification',
-      'Trained for the move into Practice Leadership, which I took on in May 2026',
     ],
     skills: ['Electron', 'OpenAI API', 'React', 'AI Agents', 'Amazon Web Services (AWS)'],
   },
@@ -179,17 +177,6 @@ export const skills = [
       'Electron',
       { name: 'Next.js', href: 'https://github.com/JoeScho/website' },
       'Three.js',
-      {
-        name: 'HTML',
-        roles: [DAZN, ...DUNELM, YLD_2026],
-        projects: ['schoceries', 'food-diary', 'boydget', 'watsonator'],
-      },
-      {
-        name: 'CSS',
-        roles: [DAZN, ...DUNELM, YLD_2026],
-        projects: ['schoceries', 'food-diary', 'boydget', 'watsonator'],
-      },
-      'Java',
     ],
   },
   {
