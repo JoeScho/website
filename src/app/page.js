@@ -79,15 +79,7 @@ export default async function Home() {
           <strong>Practice Lead</strong> at <strong>YLD</strong>, based in <Location label={profile.location} /> 🧑‍💻
         </p>
         <p className="mt-2 text-muted">{profile.headline.join(' · ')}</p>
-        <dl className="mt-10 grid w-full grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
-          {highlights.map((h) => (
-            <div key={h.label} className="flex flex-col-reverse justify-end">
-              <dt className="mt-1 text-sm leading-snug text-muted">{h.label}</dt>
-              <dd className="whitespace-nowrap text-2xl font-bold tracking-tight tabular-nums">{h.figure}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
           <SocialLinks />
           <Link
             href="/cv"
@@ -121,6 +113,13 @@ export default async function Home() {
         </Section>
 
         <Section id="career" title="Career" band>
+          <ul className="-mt-2 mb-10 grid gap-x-8 gap-y-2 text-lg leading-snug sm:grid-cols-2">
+            {highlights.map((h) => (
+              <li key={h.label}>
+                <strong className="font-semibold">{h.figure}</strong> <span className="text-muted">{h.label}</span>
+              </li>
+            ))}
+          </ul>
           <Career now={now} />
         </Section>
 

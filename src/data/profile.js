@@ -23,7 +23,7 @@ export const profile = {
 // Figures taken from the experience entries below.
 export const highlights = [
   { figure: '~30', label: 'engineers in my practice at YLD' },
-  { figure: '1 hr → 15 min', label: 'pipeline time at Dunelm, down from over an hour' },
+  { figure: '1 hr → 15 min', label: 'pipeline time at Dunelm' },
   { figure: '20,000+', label: 'requests per second through a geolocation service I designed' },
   { figure: '8.4%', label: 'rise in mattress sales linked to search work at Dunelm' },
 ];
