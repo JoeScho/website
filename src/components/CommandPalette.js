@@ -26,7 +26,7 @@ export default function CommandPalette() {
     inputRef.current?.focus();
   }, []);
 
-  const close = () => dialogRef.current?.close();
+  const close = useCallback(() => dialogRef.current?.close(), []);
 
   const goToSection = useCallback((id) => {
     if (pathname === '/') {
@@ -87,7 +87,7 @@ export default function CommandPalette() {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener(OPEN_PALETTE_EVENT, open);
     };
-  }, [open]);
+  }, [open, close]);
 
   const onInputKeyDown = (event) => {
     if (event.key === 'ArrowDown') {
@@ -105,6 +105,8 @@ export default function CommandPalette() {
   let lastGroup = null;
 
   return (
+    // Clicking the backdrop closes it; Escape already does that natively for <dialog>.
+    // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard users close it with Escape
     <dialog
       ref={dialogRef}
       aria-label="Command menu"
@@ -127,13 +129,13 @@ export default function CommandPalette() {
           className="h-14 w-full bg-transparent text-lg outline-none placeholder:text-muted"
         />
       </div>
-      <ul id="command-list" role="listbox" aria-label="Commands" className="max-h-80 overflow-y-auto p-2">
-        {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">Nothing matches that.</li>}
+      <div id="command-list" role="listbox" aria-label="Commands" className="max-h-80 overflow-y-auto p-2">
+        {results.length === 0 && <p className="px-3 py-6 text-center text-sm text-muted">Nothing matches that.</p>}
         {results.map((command, index) => {
           const header = command.group !== lastGroup ? command.group : null;
           lastGroup = command.group;
           return (
-            <li key={command.id} role="presentation">
+            <div key={command.id} role="presentation">
               {header && (
                 <p className="px-3 pb-1 pt-3 font-mono text-[11px] uppercase tracking-widest text-muted">{header}</p>
               )}
@@ -150,10 +152,10 @@ export default function CommandPalette() {
                 {command.label}
                 {index === active && <span aria-hidden="true" className="font-mono text-xs opacity-70">↵</span>}
               </div>
-            </li>
+            </div>
           );
         })}
-      </ul>
+      </div>
       <p aria-live="polite" className="flex justify-between border-t border-line px-4 py-2 font-mono text-[11px] text-muted">
         <span>{notice || '↑↓ to move · ↵ to select · esc to close'}</span>
       </p>

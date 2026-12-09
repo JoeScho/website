@@ -108,6 +108,7 @@ body {
 }
 
 @media print {
+  /* biome-ignore lint/complexity/noImportantStyles: has to beat Tailwind's display utilities when printing */
   .no-print { display: none !important; }
   body { background: white; color: black; }
   @page { size: A4; margin: 11mm 13mm; }

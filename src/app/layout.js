@@ -41,6 +41,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-GB" suppressHydrationWarning className={bricolage.variable}>
       <head>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed inline script that sets the theme before paint */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-screen font-sans antialiased">

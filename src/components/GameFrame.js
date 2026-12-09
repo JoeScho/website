@@ -42,10 +42,12 @@ export default function GameFrame({ name, screenshots = [], demo }) {
           />
         ) : (
           <>
-            <div
+            <section
               ref={scroller}
               onScroll={onScroll}
               className="no-scrollbar flex size-full snap-x snap-mandatory overflow-x-auto"
+              // Scrollable, so it has to be reachable by keyboard to scroll with the arrow keys.
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be focusable
               tabIndex={0}
               aria-label={`${name} screenshots`}
             >
@@ -60,7 +62,7 @@ export default function GameFrame({ name, screenshots = [], demo }) {
                   className="size-full shrink-0 snap-center object-cover"
                 />
               ))}
-            </div>
+            </section>
             {screenshots.length > 1 && (
               <>
                 <button type="button" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Previous screenshot" className={`${arrow} left-3`}>←</button>

@@ -43,14 +43,16 @@ export default function PhoneFrame({ name, screenshots = [], demo }) {
               sandbox="allow-scripts allow-same-origin allow-forms"
             />
           ) : screenshots.length > 0 ? (
-            <div
+            <section
               ref={scroller}
               onScroll={onScroll}
               className="no-scrollbar flex h-full snap-x snap-mandatory overflow-x-auto rounded-[2rem]"
+              // Scrollable, so it has to be reachable by keyboard to scroll with the arrow keys.
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be focusable
               tabIndex={0}
               aria-label={`${name} screenshots`}
             >
-              {screenshots.map((s, i) => (
+              {screenshots.map((s) => (
                 <Image
                   key={s.src}
                   src={s.src}
@@ -61,7 +63,7 @@ export default function PhoneFrame({ name, screenshots = [], demo }) {
                   className="h-full w-full shrink-0 snap-center object-cover object-top"
                 />
               ))}
-            </div>
+            </section>
           ) : (
             <div className="grid h-full place-items-center rounded-[2rem] bg-paper-raised p-8 text-center text-sm text-muted">
               Screenshots coming soon
