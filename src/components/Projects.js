@@ -42,9 +42,7 @@ export default function Projects({ downloads }) {
         );
 
         // Every other project sits on a raised band that runs the full width of the window.
-        // The shadow paints the band past the column and the clip-path trims it top and
-        // bottom; neither widens the page the way a 100vw element would.
-        const band = `py-20 ${i % 2 ? 'bg-paper-raised shadow-[0_0_0_100vmax_var(--paper-raised)] [clip-path:inset(0_-100vmax)]' : ''}`;
+        const band = `py-16 first:pt-0 sm:py-20 sm:first:pt-0 ${i % 2 ? 'band' : ''}`;
 
         // A landscape game gets the full width: text above, the screen below.
         if (p.wide) {

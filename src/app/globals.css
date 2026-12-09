@@ -55,6 +55,15 @@ body {
 }
 
 /* Heavy headings use the font's large optical size. */
+/* A full-width raised band behind a centred column. The shadow paints the colour out to
+   the window edges and the clip-path trims it top and bottom; neither widens the page
+   the way a 100vw element would. */
+.band {
+  background: var(--paper-raised);
+  box-shadow: 0 0 0 100vmax var(--paper-raised);
+  clip-path: inset(0 -100vmax);
+}
+
 .display {
   font-variation-settings:
     "opsz" 96,
