@@ -3,6 +3,7 @@ import {
 } from '../data/profile';
 import { formatRange } from '../lib/dates';
 import Greeting from '../components/Greeting';
+import Location from '../components/Location';
 import SocialLinks from '../components/SocialLinks';
 import Career from '../components/Career';
 import Skills from '../components/Skills';
@@ -57,8 +58,9 @@ export default async function Home() {
 
       <header className="mx-auto flex min-h-[92svh] max-w-3xl flex-col items-center justify-center px-6 text-center">
         <Greeting />
-        <p className="mt-10 text-lg sm:text-xl">
-          I&apos;m Joe, a <strong>Practice Lead</strong> at <strong>YLD</strong>, based in {profile.location.split(',')[0]} 🧑‍💻
+        <h1 className="display mt-6 text-[clamp(3.5rem,12vw,8.5rem)] leading-[0.88]">{profile.name}</h1>
+        <p className="mt-8 text-lg sm:text-xl">
+          <strong>Practice Lead</strong> at <strong>YLD</strong>, based in <Location label={profile.location} /> 🧑‍💻
         </p>
         <p className="mt-2 text-muted">{profile.headline.join(' · ')}</p>
         <SocialLinks className="mt-8" />
