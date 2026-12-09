@@ -2,10 +2,10 @@ export const THEME_EVENT = 'themechange';
 
 export const isDark = () => document.documentElement.classList.contains('dark');
 
-// The tab icon follows the site's theme, not just the OS. The theme script adds the
+// The tab icon is the opposite of the site's theme, so it stands out in the tab bar. The theme script adds the
 // <link> before paint; it lives outside React, so navigation never resets it.
 // FAVICON is the same as setFavicon, as a string for the inline script.
-const FAVICON = "function(d){var l=document.getElementById('favicon');if(!l){l=document.createElement('link');l.id='favicon';l.rel='icon';l.type='image/png';document.head.appendChild(l)}l.href='/icons/favicon-'+(d?'dark':'light')+'.png'}";
+const FAVICON = "function(d){var l=document.getElementById('favicon');if(!l){l=document.createElement('link');l.id='favicon';l.rel='icon';l.type='image/png';document.head.appendChild(l)}l.href='/icons/favicon-'+(d?'light':'dark')+'.png'}";
 
 const setFavicon = (dark) => {
   let link = document.getElementById('favicon');
@@ -13,7 +13,7 @@ const setFavicon = (dark) => {
     link = Object.assign(document.createElement('link'), { id: 'favicon', rel: 'icon', type: 'image/png' });
     document.head.appendChild(link);
   }
-  link.href = `/icons/favicon-${dark ? 'dark' : 'light'}.png`;
+  link.href = `/icons/favicon-${dark ? 'light' : 'dark'}.png`;
 };
 
 export const setTheme = (dark) => {
