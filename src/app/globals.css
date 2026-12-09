@@ -138,6 +138,21 @@ body {
   animation: swap-in 260ms ease-out both;
 }
 
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.type-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.1em;
+  background: var(--color-accent);
+  animation: caret-blink 1s step-end infinite;
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }
