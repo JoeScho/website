@@ -96,46 +96,56 @@ export default function PhoneFrame({ name, screenshots = [], demo }) {
       </div>
 
       <figcaption className="mt-5 flex flex-col items-center gap-3">
-        {screenshots.length > 1 && (
-          <div className={`flex gap-2 ${live ? 'invisible' : ''}`}>
-            {screenshots.map((s, i) => (
+        {(screenshots.length > 1 || demo) && (
+          <div className="flex min-h-9 items-center gap-4">
+            {screenshots.length > 1 && !live && (
+              <div className="flex gap-2">
+                {screenshots.map((s, i) => (
+                  <button
+                    key={s.src}
+                    type="button"
+                    onClick={() => goTo(i)}
+                    aria-label={`Screenshot ${i + 1} of ${screenshots.length}`}
+                    aria-current={i === index}
+                    className={`h-2 rounded-full transition-all ${i === index ? 'w-6 bg-accent' : 'w-2 bg-ink/20 hover:bg-ink/40'}`}
+                  />
+                ))}
+              </div>
+            )}
+            {demo && (
               <button
-                key={s.src}
                 type="button"
-                onClick={() => goTo(i)}
-                aria-label={`Screenshot ${i + 1} of ${screenshots.length}`}
-                aria-current={i === index}
-                className={`h-2 rounded-full transition-all ${i === index ? 'w-6 bg-accent' : 'w-2 bg-ink/20 hover:bg-ink/40'}`}
-              />
-            ))}
+                onClick={() => setLive((l) => !l)}
+                className="whitespace-nowrap rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-white transition hover:opacity-90"
+              >
+                {live ? 'Back to screenshots' : 'Try it live'}
+              </button>
+            )}
           </div>
         )}
         {screenshots.length > 0 && (
-          // Every caption sits in the same grid cell, so the block is always as tall as the
-          // longest one and switching screenshots never shifts the page.
-          <div
-            className={`grid max-w-[18rem] text-center text-sm text-muted ${live ? 'invisible' : ''}`}
-            aria-live="polite"
-          >
+          // Every caption, and the live note, sits in the same grid cell, so the block is always
+          // as tall as the longest one and switching never shifts the page.
+          <div className="grid max-w-[18rem] text-center text-sm text-muted" aria-live="polite">
             {screenshots.map((s, i) => (
               <p
                 key={s.src}
-                aria-hidden={i !== index}
-                className={`col-start-1 row-start-1 transition-opacity duration-200 ${i === index ? 'opacity-100' : 'invisible opacity-0'}`}
+                aria-hidden={live || i !== index}
+                className={`col-start-1 row-start-1 transition-opacity duration-200 ${!live && i === index ? 'opacity-100' : 'invisible opacity-0'}`}
               >
                 {s.alt}
               </p>
             ))}
+            {demo && (
+              <p
+                aria-hidden={!live}
+                className={`col-start-1 row-start-1 transition-opacity duration-200 ${live ? 'opacity-100' : 'invisible opacity-0'}`}
+              >
+                The real app, running in demo mode. Scroll inside the phone to use it, or open the demo for the
+                full-size version.
+              </p>
+            )}
           </div>
-        )}
-        {demo && (
-          <button
-            type="button"
-            onClick={() => setLive((l) => !l)}
-            className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90"
-          >
-            {live ? 'Back to screenshots' : 'Try it live'}
-          </button>
         )}
       </figcaption>
     </figure>
