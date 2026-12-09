@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import { profile } from '../data/profile';
 
@@ -5,6 +7,24 @@ export const alt = `${profile.name}, ${profile.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
+// next/og can't use next/font, so the site's font is loaded from static files. The
+// ExtraBold is the 96pt optical size, which the site's .display headings use.
+const font = (file) => readFile(join(process.cwd(), 'src/assets/fonts', file));
+const [regular, bold, display] = await Promise.all([
+  font('BricolageGrotesque-Regular.ttf'),
+  font('BricolageGrotesque-Bold.ttf'),
+  font('BricolageGrotesque-ExtraBold-96pt.ttf'),
+]);
+
+// The light theme's colours, from globals.css.
+const paper = '#ffffff';
+const paperRaised = '#f4f4f5';
+const ink = '#111113';
+const muted = '#6b6b73';
+
+const [rolePart, companyPart] = profile.role.split(' at ');
+
+// Laid out like the homepage hero: the logo top left, then the name, role and headline.
 export default function Image() {
   return new ImageResponse(
     <div
@@ -13,72 +33,83 @@ export default function Image() {
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'space-between',
-        padding: '72px 80px',
-        background: '#ffffff',
-        color: '#111113',
-        position: 'relative',
+        background: paper,
+        color: ink,
+        fontFamily: 'Bricolage Grotesque',
       }}
     >
       <div
         style={{
           position: 'absolute',
-          right: -160,
-          top: -160,
-          width: 560,
-          height: 560,
-          borderRadius: 9999,
-          background: 'rgba(31,75,255,0.08)',
+          left: 40,
+          top: 40,
+          width: 80,
+          height: 80,
+          borderRadius: 18,
+          background: ink,
           display: 'flex',
+          overflow: 'hidden',
         }}
-      />
+      >
+        <div
+          style={{
+            position: 'absolute',
+            right: 6,
+            bottom: -6,
+            fontSize: 46,
+            fontWeight: 800,
+            letterSpacing: -1.4,
+            lineHeight: 1,
+            color: paper,
+          }}
+        >
+          JS
+        </div>
+      </div>
+
+      <div
+        style={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textAlign: 'center',
+          paddingTop: 40,
+        }}
+      >
+        <div style={{ display: 'flex', fontSize: 150, fontWeight: 800, letterSpacing: -5.25, lineHeight: 0.88 }}>
+          {profile.name}
+        </div>
+        <div style={{ display: 'flex', marginTop: 44, fontSize: 38 }}>
+          <span style={{ fontWeight: 700 }}>{rolePart}</span>
+          {companyPart && <span style={{ margin: '0 10px' }}>at</span>}
+          {companyPart && <span style={{ fontWeight: 700 }}>{companyPart}</span>}
+          <span style={{ marginLeft: 10 }}>{`· ${profile.location}`}</span>
+        </div>
+        <div style={{ display: 'flex', marginTop: 14, fontSize: 30, color: muted }}>{profile.headline.join(' · ')}</div>
+      </div>
+
       <div
         style={{
           display: 'flex',
-          fontSize: 24,
-          letterSpacing: 6,
-          textTransform: 'uppercase',
-          color: '#6b6b73',
+          justifyContent: 'center',
+          padding: '26px 0',
+          background: paperRaised,
+          fontSize: 26,
+          color: muted,
         }}
       >
-        {profile.location}
-      </div>
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'flex-end',
-            fontSize: 150,
-            letterSpacing: -6,
-            lineHeight: 1,
-          }}
-        >
-          {profile.name}
-          <div
-            style={{
-              display: 'flex',
-              width: 26,
-              height: 26,
-              borderRadius: 9999,
-              background: '#1f4bff',
-              marginLeft: 10,
-              marginBottom: 22,
-            }}
-          />
-        </div>
-        <div style={{ display: 'flex', fontSize: 40, marginTop: 28 }}>{profile.role}</div>
-        <div
-          style={{
-            display: 'flex',
-            fontSize: 26,
-            marginTop: 12,
-            color: '#6b6b73',
-          }}
-        >
-          {profile.headline.join('  /  ')}
-        </div>
+        {new URL(profile.siteUrl).host}
       </div>
     </div>,
-    size,
+    {
+      ...size,
+      fonts: [
+        { name: 'Bricolage Grotesque', data: regular, weight: 400, style: 'normal' },
+        { name: 'Bricolage Grotesque', data: bold, weight: 700, style: 'normal' },
+        { name: 'Bricolage Grotesque', data: display, weight: 800, style: 'normal' },
+      ],
+    },
   );
 }
