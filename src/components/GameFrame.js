@@ -1,7 +1,7 @@
 'use client';
 
-import { useRef, useState } from 'react';
 import Image from 'next/image';
+import { useRef, useState } from 'react';
 
 // A landscape screen for a browser game: screenshots you can swipe through, and the
 // real game loaded in place on request. Phones get a link instead, since the game
@@ -23,7 +23,8 @@ export default function GameFrame({ name, screenshots = [], demo }) {
     setIndex(Math.round(el.scrollLeft / el.clientWidth));
   };
 
-  const arrow = 'absolute top-1/2 z-10 hidden size-10 sm:grid -translate-y-1/2 place-items-center rounded-[9px] bg-black/55 text-white backdrop-blur transition enabled:hover:bg-black/75 disabled:opacity-0';
+  const arrow =
+    'absolute top-1/2 z-10 hidden size-10 sm:grid -translate-y-1/2 place-items-center rounded-[9px] bg-black/55 text-white backdrop-blur transition enabled:hover:bg-black/75 disabled:opacity-0';
 
   return (
     <figure className="w-full">
@@ -65,8 +66,24 @@ export default function GameFrame({ name, screenshots = [], demo }) {
             </section>
             {screenshots.length > 1 && (
               <>
-                <button type="button" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Previous screenshot" className={`${arrow} left-3`}>←</button>
-                <button type="button" onClick={() => goTo(index + 1)} disabled={index === screenshots.length - 1} aria-label="Next screenshot" className={`${arrow} right-3`}>→</button>
+                <button
+                  type="button"
+                  onClick={() => goTo(index - 1)}
+                  disabled={index === 0}
+                  aria-label="Previous screenshot"
+                  className={`${arrow} left-3`}
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goTo(index + 1)}
+                  disabled={index === screenshots.length - 1}
+                  aria-label="Next screenshot"
+                  className={`${arrow} right-3`}
+                >
+                  →
+                </button>
               </>
             )}
           </>

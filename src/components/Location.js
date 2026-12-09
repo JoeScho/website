@@ -1,26 +1,25 @@
 'use client';
 
 import Image from 'next/image';
-import {
-  useCallback, useEffect, useId, useRef, useState,
-} from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { exeterPhotos as photos } from '../data/exeter';
 
 // Where each photo sits in the stack, from the top card down.
-const STACK = [
-  'rotate(-2deg)',
-  'translate(10px, -8px) rotate(4deg)',
-  'translate(-10px, -4px) rotate(-6deg)',
-];
+const STACK = ['rotate(-2deg)', 'translate(10px, -8px) rotate(4deg)', 'translate(-10px, -4px) rotate(-6deg)'];
 
-const exeterTime = (date) => new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit',
-}).format(date);
+const exeterTime = (date) =>
+  new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/London',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(date);
 
 // Minutes ahead of UTC in Exeter right now (0 in winter, 60 in summer).
 const exeterOffset = (date) => {
-  const name = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', timeZoneName: 'shortOffset' })
-    .formatToParts(date).find((p) => p.type === 'timeZoneName')?.value ?? 'GMT';
+  const name =
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', timeZoneName: 'shortOffset' })
+      .formatToParts(date)
+      .find((p) => p.type === 'timeZoneName')?.value ?? 'GMT';
   const [, sign, h = '0', m = '0'] = name.match(/GMT(?:([+-])(\d+)(?::(\d+))?)?/) ?? [];
   return (sign === '-' ? -1 : 1) * (Number(h) * 60 + Number(m));
 };
@@ -33,8 +32,8 @@ const difference = (date) => {
   return minutes > 0 ? `You're ${amount} ahead.` : `You're ${amount} behind.`;
 };
 
-const reducedMotion = () => typeof window !== 'undefined'
-  && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // "Exeter, UK" in the hero. Hovering, focusing the button or tapping it opens a small
 // card with a shuffling stack of photos and the local time.
@@ -89,16 +88,25 @@ export default function Location({ label }) {
     <span
       ref={wrapper}
       className="relative inline-block"
-      onPointerEnter={(e) => { if (e.pointerType === 'mouse') schedule(true, 120); }}
-      onPointerLeave={(e) => { if (e.pointerType === 'mouse') schedule(false, 250); }}
-      onBlur={(e) => { if (!wrapper.current?.contains(e.relatedTarget)) setOpen(false); }}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') schedule(true, 120);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse') schedule(false, 250);
+      }}
+      onBlur={(e) => {
+        if (!wrapper.current?.contains(e.relatedTarget)) setOpen(false);
+      }}
     >
       <button
         ref={button}
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => { clearTimeout(timer.current); setOpen((o) => !o); }}
+        onClick={() => {
+          clearTimeout(timer.current);
+          setOpen((o) => !o);
+        }}
         className="font-semibold underline decoration-accent decoration-dotted decoration-2 underline-offset-[5px] transition hover:decoration-solid"
       >
         {label}
@@ -113,7 +121,10 @@ export default function Location({ label }) {
             <span className="flex items-baseline justify-between gap-3">
               <span className="font-semibold">Exeter, Devon</span>
               <span className="flex items-center gap-1.5 font-mono text-xs text-muted">
-                <span className="size-1.5 animate-pulse rounded-full bg-accent motion-reduce:animate-none" aria-hidden="true" />
+                <span
+                  className="size-1.5 animate-pulse rounded-full bg-accent motion-reduce:animate-none"
+                  aria-hidden="true"
+                />
                 {now ? exeterTime(now) : '--:--'}
               </span>
             </span>
@@ -139,11 +150,28 @@ export default function Location({ label }) {
               })}
             </button>
 
-            <span className="mt-5 block text-sm font-medium" aria-live="polite">{photo.caption}</span>
+            <span className="mt-5 block text-sm font-medium" aria-live="polite">
+              {photo.caption}
+            </span>
             <span className="mt-1 block text-xs text-muted">
               Photo:{' '}
-              <a href={photo.source} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">{photo.author}</a>,{' '}
-              <a href={photo.licence.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">{photo.licence.name}</a>
+              <a
+                href={photo.source}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-2 hover:text-ink"
+              >
+                {photo.author}
+              </a>
+              ,{' '}
+              <a
+                href={photo.licence.url}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-2 hover:text-ink"
+              >
+                {photo.licence.name}
+              </a>
             </span>
             {now && <span className="mt-3 block border-t border-line pt-3 text-xs text-muted">{difference(now)}</span>}
           </span>

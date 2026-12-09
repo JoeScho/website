@@ -1,14 +1,12 @@
-import {
-  profile, education, certifications,
-} from '../data/profile';
-import { formatRange } from '../lib/dates';
+import Career from '../components/Career';
 import Greeting from '../components/Greeting';
 import Location from '../components/Location';
-import SocialLinks from '../components/SocialLinks';
-import Career from '../components/Career';
-import Skills from '../components/Skills';
 import Projects from '../components/Projects';
 import { SkillFilterProvider } from '../components/SkillFilter';
+import Skills from '../components/Skills';
+import SocialLinks from '../components/SocialLinks';
+import { certifications, education, profile } from '../data/profile';
+import { formatRange } from '../lib/dates';
 
 // Refresh the npm download count once a day.
 export const revalidate = 86400;
@@ -36,9 +34,7 @@ const jsonLd = {
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Greenwich' },
 };
 
-const Section = ({
-  id, title, wide = false, children,
-}) => (
+const Section = ({ id, title, wide = false, children }) => (
   <section id={id} className={`mx-auto scroll-mt-16 px-6 pt-28 ${wide ? 'max-w-5xl' : 'max-w-3xl'}`}>
     <h2 className="display mb-8 text-4xl sm:text-5xl">{title}</h2>
     {children}
@@ -67,14 +63,18 @@ export default async function Home() {
         <SocialLinks className="mt-8" />
         <a href="#about" className="mt-16 text-sm text-muted transition hover:text-ink">
           <span className="sr-only">Scroll to About</span>
-          <span className="block animate-bounce text-2xl motion-reduce:animate-none" aria-hidden="true">↓</span>
+          <span className="block animate-bounce text-2xl motion-reduce:animate-none" aria-hidden="true">
+            ↓
+          </span>
         </a>
       </header>
 
       <SkillFilterProvider>
         <Section id="about" title="About">
           <div className="space-y-5 text-lg leading-relaxed">
-            {[...profile.about, profile.leadership].map((p) => <p key={p}>{p}</p>)}
+            {[...profile.about, profile.leadership].map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </div>
         </Section>
 
@@ -96,13 +96,17 @@ export default async function Home() {
         {education.map((e) => (
           <div key={e.school}>
             <p className="text-sm tabular-nums text-muted">{formatRange(e.start, e.end)}</p>
-            <h3 className="mt-1 text-2xl font-bold tracking-tight">{e.course} <span className="font-normal text-muted">at</span> {e.school}</h3>
+            <h3 className="mt-1 text-2xl font-bold tracking-tight">
+              {e.course} <span className="font-normal text-muted">at</span> {e.school}
+            </h3>
             <p className="mt-2 text-lg leading-relaxed">{e.detail}</p>
           </div>
         ))}
         <h3 className="mt-10 font-semibold">Certifications and qualifications</h3>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-lg marker:text-muted">
-          {certifications.map((c) => <li key={c}>{c}</li>)}
+          {certifications.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
         </ul>
       </Section>
     </>

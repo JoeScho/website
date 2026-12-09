@@ -37,7 +37,8 @@ export const experience = [
     start: '2026-05',
     end: null,
     location: 'Remote',
-    summary: "I'm responsible for around 30 engineers across five client engagements. I line manage five directly, support the mentors who manage the rest, and act as the engineering point of contact for each client.",
+    summary:
+      "I'm responsible for around 30 engineers across five client engagements. I line manage five directly, support the mentors who manage the rest, and act as the engineering point of contact for each client.",
     points: [
       'Rewrote the interview guide used in every YLD technical interview, adding sections on AI use, unconscious bias and consulting mindset, and new question sets for Go, Python, C#/.NET, data and platform engineering',
       'Designed a Shadow, Second and Lead progression path so engineers can build up to leading interviews',
@@ -71,7 +72,8 @@ export const experience = [
     start: '2023-02',
     end: '2026-01',
     location: 'Remote',
-    summary: "I led a cross-functional team of six building Dunelm's micro-frontend architecture and experimentation platform.",
+    summary:
+      "I led a cross-functional team of six building Dunelm's micro-frontend architecture and experimentation platform.",
     points: [
       'Defined the micro-frontend architecture and standards that frontend teams adopted, and led the cross-team work that let squads release independently',
       'Cut pipeline time from over an hour to 15 minutes',
@@ -121,9 +123,7 @@ export const experience = [
     start: '2015-08',
     end: '2016-08',
     location: 'Hursley',
-    points: [
-      'Worked on IBM Integration Bus and App Connect microservices, and on an IoT project at Hursley House',
-    ],
+    points: ['Worked on IBM Integration Bus and App Connect microservices, and on an IoT project at Hursley House'],
     skills: ['Java', 'Microservices', 'Internet of Things (IoT)'],
   },
 ];
@@ -134,7 +134,8 @@ export const education = [
     course: 'BSc Computing',
     start: '2013-09',
     end: '2017-08',
-    detail: 'First Class Honours, with an additional award for Outstanding Achievement in an Undergraduate Degree. Dissertation: 95%.',
+    detail:
+      'First Class Honours, with an additional award for Outstanding Achievement in an Undergraduate Degree. Dissertation: 95%.',
   },
 ];
 
@@ -149,7 +150,15 @@ export const certifications = [
 export const skills = [
   {
     group: 'Leadership',
-    items: ['Engineering Management', 'Technical Leadership', 'Mentoring', 'Coaching', 'Technical Recruiting', 'Stakeholder Management', 'AI Adoption'],
+    items: [
+      'Engineering Management',
+      'Technical Leadership',
+      'Mentoring',
+      'Coaching',
+      'Technical Recruiting',
+      'Stakeholder Management',
+      'AI Adoption',
+    ],
   },
   {
     group: 'Languages and frameworks',
@@ -158,15 +167,27 @@ export const skills = [
   {
     group: 'Cloud and infrastructure',
     items: [
-      { name: 'AWS (ECS, EC2, Lambda, API Gateway, DynamoDB, IAM, CloudFront, CloudFormation)', filter: 'Amazon Web Services (AWS)' },
-      'Terraform', 'CDK', 'Serverless', 'CI/CD',
+      {
+        name: 'AWS (ECS, EC2, Lambda, API Gateway, DynamoDB, IAM, CloudFront, CloudFormation)',
+        filter: 'Amazon Web Services (AWS)',
+      },
+      'Terraform',
+      'CDK',
+      'Serverless',
+      'CI/CD',
     ],
   },
   {
     group: 'Architecture and practices',
     items: [
       { name: 'Micro-frontend architecture', filter: 'Micro-Frontends' },
-      'System design', 'Performance optimisation', 'Infrastructure as code', 'Experimentation platforms', 'SSR', 'TDD', 'Agentic engineering',
+      'System design',
+      'Performance optimisation',
+      'Infrastructure as code',
+      'Experimentation platforms',
+      'SSR',
+      'TDD',
+      'Agentic engineering',
     ],
   },
 ];

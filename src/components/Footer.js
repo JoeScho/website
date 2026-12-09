@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import SocialLinks from './SocialLinks';
 import BackToTop from './BackToTop';
+import SocialLinks from './SocialLinks';
 
 export default function Footer() {
   return (
@@ -9,7 +9,9 @@ export default function Footer() {
         <BackToTop />
         <SocialLinks className="mt-2" />
         <p className="text-sm text-muted">
-          <Link href="/cv" className="underline underline-offset-4 hover:text-ink">Printable CV</Link>
+          <Link href="/cv" className="underline underline-offset-4 hover:text-ink">
+            Printable CV
+          </Link>
           {' · '}Press ⌘K to jump around
         </p>
       </div>

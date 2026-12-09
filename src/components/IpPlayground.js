@@ -1,13 +1,16 @@
 'use client';
 
-import { useState } from 'react';
 import { getIPRange } from 'get-ip-range';
+import { useState } from 'react';
 
 const presets = ['192.168.1.134/29', '10.0.0.1-10.0.0.12', '::ffff:102:304/126', '10.0.0.0/8'];
 const SHOWN = 64;
 
 const run = (input) => {
-  const parts = input.split(',').map((p) => p.trim()).filter(Boolean);
+  const parts = input
+    .split(',')
+    .map((p) => p.trim())
+    .filter(Boolean);
   if (!parts.length) return { ips: [] };
   try {
     return { ips: getIPRange(...parts.slice(0, 2)) };
@@ -20,11 +23,17 @@ const run = (input) => {
 export default function IpPlayground({ downloads }) {
   const [input, setInput] = useState(presets[0]);
   const { ips, error } = run(input);
-  const call = input.split(',').map((p) => `'${p.trim()}'`).filter((p) => p !== "''").join(', ');
+  const call = input
+    .split(',')
+    .map((p) => `'${p.trim()}'`)
+    .filter((p) => p !== "''")
+    .join(', ');
 
   return (
     <div className="w-full rounded-2xl border border-line bg-paper-raised p-5 sm:p-6">
-      <label htmlFor="ip-input" className="text-sm font-semibold">Try it: type a CIDR, a range, or two IPs separated by a comma</label>
+      <label htmlFor="ip-input" className="text-sm font-semibold">
+        Try it: type a CIDR, a range, or two IPs separated by a comma
+      </label>
       <input
         id="ip-input"
         value={input}
@@ -61,7 +70,11 @@ export default function IpPlayground({ downloads }) {
               {ips.length > SHOWN && `, first ${SHOWN} shown`}
             </p>
             <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-0.5 font-mono text-xs sm:grid-cols-3">
-              {ips.slice(0, SHOWN).map((ip) => <li key={ip} className="truncate">{ip}</li>)}
+              {ips.slice(0, SHOWN).map((ip) => (
+                <li key={ip} className="truncate">
+                  {ip}
+                </li>
+              ))}
             </ul>
           </>
         )}
