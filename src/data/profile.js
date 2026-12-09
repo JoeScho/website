@@ -13,7 +13,7 @@ export const profile = {
   },
   about: [
     "I'm a Practice Lead at YLD, an engineering consultancy, responsible for around 30 engineers embedded in client teams. I line manage five directly and support the mentors who manage the rest.",
-    "I moved into leadership after about ten years as a TypeScript and JavaScript engineer and Tech Lead, building scalable web platforms and cloud-native systems on AWS across consultancy and product companies, and shaping frontend architecture across teams. I still think like an engineer. I can talk through technical decisions with client engineering leaders and tell whether a team is stuck on the code or on how it's working.",
+    "I moved into leadership after about ten years as a software engineer and Tech Lead, building scalable web platforms and cloud-native systems on AWS across consultancy and product companies, and shaping frontend architecture across teams. I still think like an engineer. I can talk through technical decisions with client engineering leaders and tell whether a team is stuck on the technical problem or on the way they work together.",
     "My work now covers mentoring and career progression, hiring and interviewer development, the health of our client engagements, and how teams adopt AI tooling. I care about balancing delivery with long-term technical health, and I'd rather build things that keep working without me (clear frameworks, light process, well-supported mentors) than be the person everything has to go through.",
   ],
   leadership:
