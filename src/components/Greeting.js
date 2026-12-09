@@ -35,29 +35,25 @@ export default function Greeting() {
     return { ...s, adjective: others[Math.floor(Math.random() * others.length)], spins: s.spins + 1 };
   });
 
+  // One line above the name. It reserves two lines on small screens so filling it in
+  // after hydration doesn't push the page down.
   return (
-    <>
-      <h1 className="display text-[clamp(3.25rem,11vw,8rem)] leading-[0.9]">
-        Good {state?.time ?? 'day'}!
-      </h1>
-      <p className="mt-5 text-xl text-muted sm:text-2xl" aria-live="polite">
-        {state ? (
-          <>
-            I hope you&apos;re having {article(state.adjective)}{' '}
-            <button
-              type="button"
-              onClick={reroll}
-              title="Pick another word"
-              className="font-semibold text-ink"
-            >
-              <span key={state.spins} className="swap-in inline-block underline decoration-accent decoration-wavy decoration-2 underline-offset-[6px]">{state.adjective}</span>
-            </button>{' '}
-            {state.day}
-          </>
-        ) : (
-          <>&nbsp;</>
-        )}
-      </p>
-    </>
+    <p className="min-h-[3.5rem] text-lg text-muted sm:min-h-0 sm:text-xl" aria-live="polite">
+      <span className="font-semibold text-ink">Good {state?.time ?? 'day'}!</span>
+      {state && (
+        <>
+          {' '}I hope you&apos;re having {article(state.adjective)}{' '}
+          <button
+            type="button"
+            onClick={reroll}
+            title="Pick another word"
+            className="font-semibold text-ink"
+          >
+            <span key={state.spins} className="swap-in inline-block underline decoration-accent decoration-wavy decoration-2 underline-offset-[6px]">{state.adjective}</span>
+          </button>{' '}
+          {state.day}
+        </>
+      )}
+    </p>
   );
 }
