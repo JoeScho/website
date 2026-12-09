@@ -64,6 +64,29 @@ export const projects = [
     demo: { url: 'https://watsonator-budget.web.app/?demo' },
   },
   {
+    id: 'watsonator',
+    name: 'Watsonator',
+    tagline: 'A 3D browser game about a black labrador looking for his family.',
+    description: [
+      'You play Watson, who has lost his Mumma and Dadda somewhere in a seaside town. The town has a high street, a pier, a harbour and a headland, with traffic that turns at junctions and people who scatter when he barks. He can run, jump and swim, and his whine gets faster as he closes in on them.',
+      'Time trial gives you two minutes to find them both and fetch all 22 biscuits. Every second left on the clock adds to the score, and every car that hits you costs four. Scores go on an online leaderboard, and there is a free roam mode with no clock.',
+      'Ten outfits unlock through achievements, such as running a mile in total or barking 250 times. It plays on phones too, with touch controls in landscape.',
+    ],
+    tech: ['Three.js', 'JavaScript', 'Web Audio', 'Supabase', 'Vercel'],
+    links: [
+      { label: 'Play it', href: 'https://watsonator.vercel.app/' },
+      { label: 'GitHub', href: 'https://github.com/JoeScho/watsonator' },
+    ],
+    screenshots: [
+      { src: '/projects/watsonator/start.jpg', alt: 'The start screen: Watson, Mumma and Dadda, and the two modes' },
+      { src: '/projects/watsonator/town.jpg', alt: 'Running through town towards the seafront, with the map in the corner' },
+      { src: '/projects/watsonator/harbour.jpg', alt: 'Swimming past the boats moored along the harbour' },
+      { src: '/projects/watsonator/wardrobe.jpg', alt: 'The wardrobe: ten outfits, each unlocked by an achievement' },
+    ],
+    demo: { url: 'https://watsonator.vercel.app/' },
+    wide: true,
+  },
+  {
     id: 'get-ip-range',
     name: 'get-ip-range',
     tagline: 'An npm package that turns CIDR notation, a range, or two IP addresses into the list of addresses between them.',

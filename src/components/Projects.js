@@ -1,13 +1,14 @@
 import { projects } from '../data/projects';
 import PhoneFrame from './PhoneFrame';
+import GameFrame from './GameFrame';
 import IpPlayground from './IpPlayground';
 
 export default function Projects({ downloads }) {
   return (
     <div className="space-y-24">
-      {projects.map((p, i) => (
-        <article key={p.id} id={`project-${p.id}`} className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-          <div className={i % 2 ? 'md:order-2' : ''}>
+      {projects.map((p, i) => {
+        const text = (
+          <>
             <p className="text-sm tabular-nums text-muted">{String(i + 1).padStart(2, '0')}</p>
             <h3 className="display mt-1 text-4xl sm:text-5xl">{p.name}</h3>
             <p className="mt-3 text-xl font-medium leading-snug">{p.tagline}</p>
@@ -33,14 +34,30 @@ export default function Projects({ downloads }) {
               ))}
               {p.private && <span className="text-sm text-muted">The code is private, but the demo is public.</span>}
             </div>
-          </div>
-          <div className={`flex justify-center ${i % 2 ? 'md:order-1' : ''}`}>
-            {p.playground
-              ? <IpPlayground downloads={downloads} />
-              : <PhoneFrame name={p.name} screenshots={p.screenshots} demo={p.demo} />}
-          </div>
-        </article>
-      ))}
+          </>
+        );
+
+        // A landscape game gets the full width: text above, the screen below.
+        if (p.wide) {
+          return (
+            <article key={p.id} id={`project-${p.id}`}>
+              <div className="max-w-2xl">{text}</div>
+              <div className="mt-10"><GameFrame name={p.name} screenshots={p.screenshots} demo={p.demo} /></div>
+            </article>
+          );
+        }
+
+        return (
+          <article key={p.id} id={`project-${p.id}`} className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+            <div className={i % 2 ? 'md:order-2' : ''}>{text}</div>
+            <div className={`flex justify-center ${i % 2 ? 'md:order-1' : ''}`}>
+              {p.playground
+                ? <IpPlayground downloads={downloads} />
+                : <PhoneFrame name={p.name} screenshots={p.screenshots} demo={p.demo} />}
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 }
