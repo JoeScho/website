@@ -35,7 +35,7 @@ const jsonLd = {
 };
 
 const Section = ({ id, title, wide = false, children }) => (
-  <section id={id} className={`mx-auto scroll-mt-16 px-6 pt-28 ${wide ? 'max-w-5xl' : 'max-w-3xl'}`}>
+  <section id={id} className={`mx-auto -scroll-mt-10 px-6 pt-28 ${wide ? 'max-w-5xl' : 'max-w-3xl'}`}>
     <h2 className="display mb-8 text-4xl sm:text-5xl">{title}</h2>
     {children}
   </section>
