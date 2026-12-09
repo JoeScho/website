@@ -32,7 +32,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="grid size-8 place-items-center rounded-full text-muted transition hover:bg-paper-raised hover:text-ink"
+      className="grid size-8 place-items-center rounded-[6px] text-paper/70 transition hover:bg-paper/15 hover:text-paper"
     >
       {dark !== null && (dark ? <Sun /> : <Moon />)}
     </button>
