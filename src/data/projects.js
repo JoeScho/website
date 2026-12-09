@@ -22,7 +22,7 @@ export const projects = [
       { src: '/projects/schoceries/shop.png', alt: 'The shopping list, merged from every recipe and sorted by supermarket aisle' },
       { src: '/projects/schoceries/week.png', alt: 'The week plan: meals dragged onto days and ticked off once cooked' },
     ],
-    demo: { url: 'https://schoceries-fa7e8.web.app/?demo', note: 'A made-up household with eight recipes. Nothing you do is saved.' },
+    demo: { url: 'https://schoceries-fa7e8.web.app/?demo' },
   },
   {
     id: 'food-diary',
@@ -41,7 +41,7 @@ export const projects = [
       { src: '/projects/food-diary/add.png', alt: 'Adding food: type it, pick a recipe or paste a link, with recent meals as one-tap chips' },
       { src: '/projects/food-diary/history.png', alt: 'History: a list of days with what was eaten and a score for each' },
     ],
-    demo: { url: 'https://food-diary-770cf.web.app/?demo', note: 'Ten weeks of made-up data. Nothing you do is saved.' },
+    demo: { url: 'https://food-diary-770cf.web.app/?demo' },
   },
   {
     id: 'boydget',
@@ -61,7 +61,7 @@ export const projects = [
       { src: '/projects/boydget/calendar.png', alt: 'Calendar: every payment and transfer for the month, colour-coded by account' },
       { src: '/projects/boydget/what-if.png', alt: 'What if: try a scenario, such as a four-day week, and see how much each person would have left' },
     ],
-    demo: { url: 'https://watsonator-budget.web.app/?demo', note: 'A made-up couple, Alex and Sam. Nothing you do is saved.' },
+    demo: { url: 'https://watsonator-budget.web.app/?demo' },
   },
   {
     id: 'get-ip-range',
