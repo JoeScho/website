@@ -1,6 +1,7 @@
 import Career from '../components/Career';
 import Greeting from '../components/Greeting';
 import Location from '../components/Location';
+import NextSection from '../components/NextSection';
 import Portrait from '../components/Portrait';
 import Projects from '../components/Projects';
 import { SkillFilterProvider } from '../components/SkillFilter';
@@ -67,7 +68,7 @@ export default async function Home() {
         </p>
         <p className="mt-2 text-muted">{profile.headline.join(' · ')}</p>
         <SocialLinks className="mt-8" />
-        <a href="#about" className="mt-16 text-sm text-muted transition hover:text-ink">
+        <a id="hero-arrow" href="#about" className="mt-16 text-sm text-muted transition hover:text-ink">
           <span className="sr-only">Scroll to About</span>
           <span className="block animate-bounce text-2xl motion-reduce:animate-none" aria-hidden="true">
             ↓
@@ -124,6 +125,8 @@ export default async function Home() {
           ))}
         </ul>
       </Section>
+
+      <NextSection />
     </>
   );
 }
