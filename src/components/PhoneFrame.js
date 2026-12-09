@@ -1,7 +1,7 @@
 'use client';
 
-import { useRef, useState } from 'react';
 import Image from 'next/image';
+import { useRef, useState } from 'react';
 
 const INNER_W = 300;
 const APP_W = 390;
@@ -113,7 +113,10 @@ export default function PhoneFrame({ name, screenshots = [], demo }) {
         {screenshots.length > 0 && (
           // Every caption sits in the same grid cell, so the block is always as tall as the
           // longest one and switching screenshots never shifts the page.
-          <div className={`grid max-w-[18rem] text-center text-sm text-muted ${live ? 'invisible' : ''}`} aria-live="polite">
+          <div
+            className={`grid max-w-[18rem] text-center text-sm text-muted ${live ? 'invisible' : ''}`}
+            aria-live="polite"
+          >
             {screenshots.map((s, i) => (
               <p
                 key={s.src}

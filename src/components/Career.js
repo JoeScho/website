@@ -1,10 +1,8 @@
 'use client';
 
-import {
-  useCallback, useEffect, useRef, useState,
-} from 'react';
-import { experience, education } from '../data/profile';
-import { formatMonth, formatRange, formatDuration } from '../lib/dates';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { education, experience } from '../data/profile';
+import { formatDuration, formatMonth, formatRange } from '../lib/dates';
 import { useSkillFilter } from './SkillFilter';
 
 const toIndex = (ym) => {
@@ -33,10 +31,14 @@ function RoleDetails({ role }) {
     <>
       {role.summary && <p className="mt-3 text-lg leading-relaxed">{role.summary}</p>}
       <ul className="mt-3 list-disc space-y-1.5 pl-5 leading-relaxed marker:text-muted">
-        {role.points.map((p) => <li key={p}>{p}</li>)}
+        {role.points.map((p) => (
+          <li key={p}>{p}</li>
+        ))}
       </ul>
       <div className="mt-4 flex flex-wrap gap-1.5">
-        {role.skills.map((s) => <SkillChip key={s} name={s} />)}
+        {role.skills.map((s) => (
+          <SkillChip key={s} name={s} />
+        ))}
       </div>
     </>
   );
@@ -49,7 +51,9 @@ export default function Career({ now }) {
   const span = max - min;
 
   const work = experience.map((r) => ({
-    ...r, s: toIndex(r.start), e: r.end ? toIndex(r.end) : max + 1,
+    ...r,
+    s: toIndex(r.start),
+    e: r.end ? toIndex(r.end) : max + 1,
   }));
   const study = education.map((e) => ({ ...e, s: toIndex(e.start), e: toIndex(e.end) }));
 
@@ -81,21 +85,27 @@ export default function Career({ now }) {
   useEffect(() => {
     const el = trackRef.current;
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || played.current) return;
-      played.current = true;
-      const started = performance.now();
-      const duration = 2600;
-      const step = (t) => {
-        const p = Math.min(1, (t - started) / duration);
-        const eased = 1 - (1 - p) ** 3;
-        setValue(Math.round(min + eased * span));
-        if (p < 1) frame.current = requestAnimationFrame(step);
-      };
-      frame.current = requestAnimationFrame(step);
-    }, { threshold: 0.6 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || played.current) return;
+        played.current = true;
+        const started = performance.now();
+        const duration = 2600;
+        const step = (t) => {
+          const p = Math.min(1, (t - started) / duration);
+          const eased = 1 - (1 - p) ** 3;
+          setValue(Math.round(min + eased * span));
+          if (p < 1) frame.current = requestAnimationFrame(step);
+        };
+        frame.current = requestAnimationFrame(step);
+      },
+      { threshold: 0.6 },
+    );
     observer.observe(el);
-    return () => { observer.disconnect(); stopPlayback(); };
+    return () => {
+      observer.disconnect();
+      stopPlayback();
+    };
   }, [min, span, stopPlayback]);
 
   const pct = (i) => `${((i - min) / span) * 100}%`;
@@ -123,7 +133,10 @@ export default function Career({ now }) {
         </p>
         <button
           type="button"
-          onClick={() => { stopPlayback(); setList((l) => !l); }}
+          onClick={() => {
+            stopPlayback();
+            setList((l) => !l);
+          }}
           className="text-sm text-muted underline underline-offset-4 hover:text-ink"
         >
           {list ? 'Back to the timeline' : 'Show as a list'}
@@ -133,7 +146,11 @@ export default function Career({ now }) {
       {skill && (
         <p className="mb-6 flex flex-wrap items-center gap-2 text-sm" aria-live="polite">
           Highlighting roles that used <strong>{skill}</strong>
-          <button type="button" onClick={() => setSkill(null)} className="rounded-full border border-line px-2 py-0.5 text-xs text-muted hover:text-ink">
+          <button
+            type="button"
+            onClick={() => setSkill(null)}
+            className="rounded-full border border-line px-2 py-0.5 text-xs text-muted hover:text-ink"
+          >
             Clear ✕
           </button>
         </p>
@@ -148,7 +165,9 @@ export default function Career({ now }) {
                 <p className="text-sm tabular-nums text-muted">
                   {formatRange(r.start, r.end)} · {r.location}
                 </p>
-                <h3 className="mt-1 text-2xl font-bold tracking-tight">{r.title} <span className="font-normal text-muted">at</span> {r.company}</h3>
+                <h3 className="mt-1 text-2xl font-bold tracking-tight">
+                  {r.title} <span className="font-normal text-muted">at</span> {r.company}
+                </h3>
                 <RoleDetails role={r} />
               </li>
             );
@@ -157,71 +176,71 @@ export default function Career({ now }) {
       ) : (
         <>
           <div className="sticky top-0 z-20 -mx-6 bg-paper/90 px-6 pb-4 pt-16 backdrop-blur-md">
-          <div ref={trackRef} className="relative select-none">
-            <div className="relative h-16">
-              {/* Work lane */}
-              {work.map((r) => (
-                <div
-                  key={r.id}
-                  className={`absolute top-1 h-8 rounded-md transition-colors duration-300 ${segmentClass(r, r === role)}`}
-                  style={{ left: pct(r.s), width: width(r.s, r.e) }}
-                  title={`${r.title}, ${r.company}`}
+            <div ref={trackRef} className="relative select-none">
+              <div className="relative h-16">
+                {/* Work lane */}
+                {work.map((r) => (
+                  <div
+                    key={r.id}
+                    className={`absolute top-1 h-8 rounded-md transition-colors duration-300 ${segmentClass(r, r === role)}`}
+                    style={{ left: pct(r.s), width: width(r.s, r.e) }}
+                    title={`${r.title}, ${r.company}`}
+                  />
+                ))}
+                {/* Study lane */}
+                {study.map((e) => (
+                  <div
+                    key={e.school}
+                    className={`absolute bottom-1 h-4 rounded-md transition-colors duration-300 ${skill ? 'bg-ink/10' : !role && e === studying ? 'bg-accent' : 'bg-ink/10'}`}
+                    style={{ left: pct(e.s), width: width(e.s, e.e) }}
+                    title={`${e.course}, ${e.school}`}
+                  />
+                ))}
+                <input
+                  type="range"
+                  className="scrubber absolute inset-0"
+                  min={min}
+                  max={max}
+                  step={1}
+                  value={value}
+                  onChange={(event) => setByUser(Number(event.target.value))}
+                  onPointerDown={stopPlayback}
+                  aria-label="Career timeline"
+                  aria-valuetext={valueText}
                 />
-              ))}
-              {/* Study lane */}
-              {study.map((e) => (
-                <div
-                  key={e.school}
-                  className={`absolute bottom-1 h-4 rounded-md transition-colors duration-300 ${skill ? 'bg-ink/10' : (!role && e === studying ? 'bg-accent' : 'bg-ink/10')}`}
-                  style={{ left: pct(e.s), width: width(e.s, e.e) }}
-                  title={`${e.course}, ${e.school}`}
-                />
-              ))}
-              <input
-                type="range"
-                className="scrubber absolute inset-0"
-                min={min}
-                max={max}
-                step={1}
-                value={value}
-                onChange={(event) => setByUser(Number(event.target.value))}
-                onPointerDown={stopPlayback}
-                aria-label="Career timeline"
-                aria-valuetext={valueText}
-              />
+              </div>
+              <div className="relative mt-2 h-5 text-xs tabular-nums text-muted" aria-hidden="true">
+                {years.map((y) => (
+                  <span
+                    key={y}
+                    className={`absolute -translate-x-1/2 ${y % 2 ? 'hidden sm:block' : ''}`}
+                    style={{ left: pct(y * 12) }}
+                  >
+                    {String(y).slice(2).padStart(3, "'")}
+                  </span>
+                ))}
+              </div>
             </div>
-            <div className="relative mt-2 h-5 text-xs tabular-nums text-muted" aria-hidden="true">
-              {years.map((y) => (
-                <span
-                  key={y}
-                  className={`absolute -translate-x-1/2 ${y % 2 ? 'hidden sm:block' : ''}`}
-                  style={{ left: pct(y * 12) }}
-                >
-                  {String(y).slice(2).padStart(3, "'")}
-                </span>
-              ))}
-            </div>
-          </div>
 
-          <div className="mt-6 flex items-center justify-between gap-3">
-            <button
-              type="button"
-              disabled={prevStop === undefined}
-              onClick={() => setByUser(prevStop)}
-              className="rounded-full border border-line px-3 py-1.5 text-sm transition enabled:hover:border-ink disabled:opacity-30"
-            >
-              ← Earlier
-            </button>
-            <p className="text-center text-sm font-semibold tabular-nums">{formatMonth(toYm(value))}</p>
-            <button
-              type="button"
-              disabled={nextStop === undefined}
-              onClick={() => setByUser(nextStop)}
-              className="rounded-full border border-line px-3 py-1.5 text-sm transition enabled:hover:border-ink disabled:opacity-30"
-            >
-              Later →
-            </button>
-          </div>
+            <div className="mt-6 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                disabled={prevStop === undefined}
+                onClick={() => setByUser(prevStop)}
+                className="rounded-full border border-line px-3 py-1.5 text-sm transition enabled:hover:border-ink disabled:opacity-30"
+              >
+                ← Earlier
+              </button>
+              <p className="text-center text-sm font-semibold tabular-nums">{formatMonth(toYm(value))}</p>
+              <button
+                type="button"
+                disabled={nextStop === undefined}
+                onClick={() => setByUser(nextStop)}
+                className="rounded-full border border-line px-3 py-1.5 text-sm transition enabled:hover:border-ink disabled:opacity-30"
+              >
+                Later →
+              </button>
+            </div>
           </div>
 
           <article className="mt-4 min-h-[22rem] border-t border-line pt-8">
@@ -230,24 +249,29 @@ export default function Career({ now }) {
                 <p className="text-sm tabular-nums text-muted">
                   {formatRange(role.start, role.end)}
                   {formatDuration(role.start, role.end) && ` · ${formatDuration(role.start, role.end)}`}
-                  {' · '}{role.location}
+                  {' · '}
+                  {role.location}
                 </p>
                 <h3 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
                   {role.title} <span className="font-normal text-muted">at</span> {role.company}
                 </h3>
                 {studying && (
-                  <p className="mt-2 text-sm text-muted">While studying for a {studying.course} at {studying.school}.</p>
+                  <p className="mt-2 text-sm text-muted">
+                    While studying for a {studying.course} at {studying.school}.
+                  </p>
                 )}
                 <RoleDetails role={role} />
               </div>
-            ) : studying && (
-              <div key={studying.school} className="swap-in">
-                <p className="text-sm tabular-nums text-muted">{formatRange(studying.start, studying.end)}</p>
-                <h3 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
-                  {studying.course} <span className="font-normal text-muted">at</span> {studying.school}
-                </h3>
-                <p className="mt-3 text-lg leading-relaxed">{studying.detail}</p>
-              </div>
+            ) : (
+              studying && (
+                <div key={studying.school} className="swap-in">
+                  <p className="text-sm tabular-nums text-muted">{formatRange(studying.start, studying.end)}</p>
+                  <h3 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
+                    {studying.course} <span className="font-normal text-muted">at</span> {studying.school}
+                  </h3>
+                  <p className="mt-3 text-lg leading-relaxed">{studying.detail}</p>
+                </div>
+              )
             )}
           </article>
         </>

@@ -1,7 +1,7 @@
 import { projects } from '../data/projects';
-import PhoneFrame from './PhoneFrame';
 import GameFrame from './GameFrame';
 import IpPlayground from './IpPlayground';
+import PhoneFrame from './PhoneFrame';
 
 export default function Projects({ downloads }) {
   return (
@@ -13,11 +13,15 @@ export default function Projects({ downloads }) {
             <h3 className="display mt-1 text-4xl sm:text-5xl">{p.name}</h3>
             <p className="mt-3 text-xl font-medium leading-snug">{p.tagline}</p>
             <div className="mt-4 space-y-3 leading-relaxed text-ink/85">
-              {p.description.map((d) => <p key={d}>{d}</p>)}
+              {p.description.map((d) => (
+                <p key={d}>{d}</p>
+              ))}
             </div>
             <ul className="mt-5 flex flex-wrap gap-1.5">
               {p.tech.map((t) => (
-                <li key={t} className="rounded-full bg-paper-raised px-2.5 py-0.5 text-xs text-muted">{t}</li>
+                <li key={t} className="rounded-full bg-paper-raised px-2.5 py-0.5 text-xs text-muted">
+                  {t}
+                </li>
               ))}
             </ul>
             <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -42,7 +46,9 @@ export default function Projects({ downloads }) {
           return (
             <article key={p.id} id={`project-${p.id}`}>
               <div className="max-w-2xl">{text}</div>
-              <div className="mt-10"><GameFrame name={p.name} screenshots={p.screenshots} demo={p.demo} /></div>
+              <div className="mt-10">
+                <GameFrame name={p.name} screenshots={p.screenshots} demo={p.demo} />
+              </div>
             </article>
           );
         }
@@ -51,9 +57,11 @@ export default function Projects({ downloads }) {
           <article key={p.id} id={`project-${p.id}`} className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
             <div className={i % 2 ? 'md:order-2' : ''}>{text}</div>
             <div className={`flex justify-center ${i % 2 ? 'md:order-1' : ''}`}>
-              {p.playground
-                ? <IpPlayground downloads={downloads} />
-                : <PhoneFrame name={p.name} screenshots={p.screenshots} demo={p.demo} />}
+              {p.playground ? (
+                <IpPlayground downloads={downloads} />
+              ) : (
+                <PhoneFrame name={p.name} screenshots={p.screenshots} demo={p.demo} />
+              )}
             </div>
           </article>
         );

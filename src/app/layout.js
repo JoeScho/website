@@ -4,8 +4,8 @@ import '@fortawesome/fontawesome-svg-core/styles.css';
 import { config } from '@fortawesome/fontawesome-svg-core';
 import CommandPalette from '../components/CommandPalette';
 import Controls from '../components/Controls';
-import HomeLogo from '../components/HomeLogo';
 import Footer from '../components/Footer';
+import HomeLogo from '../components/HomeLogo';
 import { profile } from '../data/profile';
 import { themeScript } from '../lib/theme';
 

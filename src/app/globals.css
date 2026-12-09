@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -44,7 +44,9 @@ html.dark {
 body {
   background: var(--paper);
   color: var(--ink);
-  transition: background-color 200ms ease, color 200ms ease;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
 }
 
 ::selection {
@@ -54,7 +56,9 @@ body {
 
 /* Heavy headings use the font's large optical size. */
 .display {
-  font-variation-settings: 'opsz' 96, 'wdth' 100;
+  font-variation-settings:
+    "opsz" 96,
+    "wdth" 100;
   font-weight: 800;
   letter-spacing: -0.035em;
 }
@@ -69,10 +73,20 @@ body {
   margin: 0;
   cursor: grab;
 }
-.scrubber:active { cursor: grabbing; }
-.scrubber:focus { outline: none; }
-.scrubber::-webkit-slider-runnable-track { height: 100%; background: transparent; }
-.scrubber::-moz-range-track { height: 100%; background: transparent; }
+.scrubber:active {
+  cursor: grabbing;
+}
+.scrubber:focus {
+  outline: none;
+}
+.scrubber::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+.scrubber::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
 .scrubber::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 22px;
@@ -90,26 +104,58 @@ body {
   border: 6px solid var(--paper);
   box-shadow: 0 0 0 1px var(--accent);
 }
-.scrubber:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--accent), 0 0 0 6px color-mix(in srgb, var(--accent) 35%, transparent); }
-.scrubber:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px var(--accent), 0 0 0 6px color-mix(in srgb, var(--accent) 35%, transparent); }
+.scrubber:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 0 0 6px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.scrubber:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 0 0 6px color-mix(in srgb, var(--accent) 35%, transparent);
+}
 
 @keyframes swap-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-.swap-in { animation: swap-in 260ms ease-out both; }
+.swap-in {
+  animation: swap-in 260ms ease-out both;
+}
 
-.no-scrollbar { scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .swap-in { animation: none; }
+  html {
+    scroll-behavior: auto;
+  }
+  .swap-in {
+    animation: none;
+  }
 }
 
 @media print {
-  /* biome-ignore lint/complexity/noImportantStyles: has to beat Tailwind's display utilities when printing */
-  .no-print { display: none !important; }
-  body { background: white; color: black; }
-  @page { size: A4; margin: 11mm 13mm; }
+  .no-print {
+    /* biome-ignore lint/complexity/noImportantStyles: has to beat Tailwind's display utilities when printing */
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+  @page {
+    size: A4;
+    margin: 11mm 13mm;
+  }
 }

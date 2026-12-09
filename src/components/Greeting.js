@@ -29,10 +29,11 @@ export default function Greeting() {
     });
   }, []);
 
-  const reroll = () => setState((s) => {
-    const others = adjectives.filter((a) => a !== s.adjective);
-    return { ...s, adjective: others[Math.floor(Math.random() * others.length)], spins: s.spins + 1 };
-  });
+  const reroll = () =>
+    setState((s) => {
+      const others = adjectives.filter((a) => a !== s.adjective);
+      return { ...s, adjective: others[Math.floor(Math.random() * others.length)], spins: s.spins + 1 };
+    });
 
   // One line above the name. It reserves two lines on small screens so filling it in
   // after hydration doesn't push the page down.
@@ -41,14 +42,15 @@ export default function Greeting() {
       <span className="font-semibold text-ink">Good {state?.time ?? 'day'}!</span>
       {state && (
         <>
-          {' '}I hope you&apos;re having {article(state.adjective)}{' '}
-          <button
-            type="button"
-            onClick={reroll}
-            title="Pick another word"
-            className="font-semibold text-ink"
-          >
-            <span key={state.spins} className="swap-in inline-block underline decoration-accent decoration-wavy decoration-2 underline-offset-[6px]">{state.adjective}</span>
+          {' '}
+          I hope you&apos;re having {article(state.adjective)}{' '}
+          <button type="button" onClick={reroll} title="Pick another word" className="font-semibold text-ink">
+            <span
+              key={state.spins}
+              className="swap-in inline-block underline decoration-accent decoration-wavy decoration-2 underline-offset-[6px]"
+            >
+              {state.adjective}
+            </span>
           </button>{' '}
           {state.day}
         </>

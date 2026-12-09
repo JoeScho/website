@@ -9,7 +9,8 @@ export const exeterPhotos = [
     height: 480,
     caption: 'The vaulted ceiling of Exeter Cathedral',
     author: 'Dietmar Rabich',
-    source: 'https://commons.wikimedia.org/wiki/File:Exeter_(Devon,_UK),_Cathedral_Church_of_Saint_Peter_--_2013_--_1417.jpg',
+    source:
+      'https://commons.wikimedia.org/wiki/File:Exeter_(Devon,_UK),_Cathedral_Church_of_Saint_Peter_--_2013_--_1417.jpg',
     licence: BY_SA,
   },
   {
