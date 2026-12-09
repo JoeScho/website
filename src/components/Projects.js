@@ -1,0 +1,46 @@
+import { projects } from '../data/projects';
+import PhoneFrame from './PhoneFrame';
+import IpPlayground from './IpPlayground';
+
+export default function Projects({ downloads }) {
+  return (
+    <div className="space-y-24">
+      {projects.map((p, i) => (
+        <article key={p.id} id={`project-${p.id}`} className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+          <div className={i % 2 ? 'md:order-2' : ''}>
+            <p className="text-sm tabular-nums text-muted">{String(i + 1).padStart(2, '0')}</p>
+            <h3 className="display mt-1 text-4xl sm:text-5xl">{p.name}</h3>
+            <p className="mt-3 text-xl font-medium leading-snug">{p.tagline}</p>
+            <div className="mt-4 space-y-3 leading-relaxed text-ink/85">
+              {p.description.map((d) => <p key={d}>{d}</p>)}
+            </div>
+            <ul className="mt-5 flex flex-wrap gap-1.5">
+              {p.tech.map((t) => (
+                <li key={t} className="rounded-full bg-paper-raised px-2.5 py-0.5 text-xs text-muted">{t}</li>
+              ))}
+            </ul>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              {p.links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+                >
+                  {l.label} ↗
+                </a>
+              ))}
+              {p.private && <span className="text-sm text-muted">Private app, so no public link.</span>}
+            </div>
+          </div>
+          <div className={`flex justify-center ${i % 2 ? 'md:order-1' : ''}`}>
+            {p.playground
+              ? <IpPlayground downloads={downloads} />
+              : <PhoneFrame name={p.name} screenshots={p.screenshots} demo={p.demo} />}
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}

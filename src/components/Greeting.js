@@ -2,21 +2,62 @@
 
 import { useEffect, useState } from 'react';
 
+const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const adjectives = ['awesome', 'fantastic', 'peaceful', 'relaxing', 'exciting', 'chilled'];
+
 const partOfDay = (hour) => {
-  if (hour < 5 || hour >= 22) return 'Good evening';
-  if (hour < 12) return 'Good morning';
-  if (hour < 18) return 'Good afternoon';
-  return 'Good evening';
+  if (hour <= 6 || hour >= 21) return 'night';
+  if (hour < 12) return 'morning';
+  if (hour < 18) return 'afternoon';
+  return 'evening';
 };
 
-// Uses the visitor's clock, so it is set after hydration rather than at build time.
+const article = (word) => ('aeiou'.includes(word[0]) ? 'an' : 'a');
+
+// The greeting depends on the visitor's clock, so it's filled in after hydration.
+// Clicking the adjective picks another one.
 export default function Greeting() {
-  const [text, setText] = useState('Hello');
+  const [state, setState] = useState(null);
 
   useEffect(() => {
+    const now = new Date();
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setText(partOfDay(new Date().getHours()));
+    setState({
+      time: partOfDay(now.getHours()),
+      day: days[now.getDay()],
+      adjective: adjectives[Math.floor(Math.random() * adjectives.length)],
+      spins: 0,
+    });
   }, []);
 
-  return <span>{text}</span>;
+  const reroll = () => setState((s) => {
+    const others = adjectives.filter((a) => a !== s.adjective);
+    return { ...s, adjective: others[Math.floor(Math.random() * others.length)], spins: s.spins + 1 };
+  });
+
+  return (
+    <>
+      <h1 className="display text-[clamp(3.25rem,11vw,8rem)] leading-[0.9]">
+        Good {state?.time ?? 'day'}!
+      </h1>
+      <p className="mt-5 text-xl text-muted sm:text-2xl" aria-live="polite">
+        {state ? (
+          <>
+            I hope you&apos;re having {article(state.adjective)}{' '}
+            <button
+              type="button"
+              onClick={reroll}
+              title="Pick another word"
+              className="font-semibold text-ink"
+            >
+              <span key={state.spins} className="swap-in inline-block underline decoration-accent decoration-wavy decoration-2 underline-offset-[6px]">{state.adjective}</span>
+            </button>{' '}
+            {state.day}
+          </>
+        ) : (
+          <>&nbsp;</>
+        )}
+      </p>
+    </>
+  );
 }

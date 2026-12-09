@@ -1,0 +1,129 @@
+'use client';
+
+import { useRef, useState } from 'react';
+import Image from 'next/image';
+
+const INNER_W = 300;
+const APP_W = 390;
+const APP_H = 844;
+const INNER_H = Math.round((INNER_W * APP_H) / APP_W);
+
+// Screenshots you can swipe through, with an optional live demo loaded on request.
+export default function PhoneFrame({ name, screenshots = [], demo }) {
+  const scroller = useRef(null);
+  const [index, setIndex] = useState(0);
+  const [live, setLive] = useState(false);
+
+  const goTo = (i) => {
+    const el = scroller.current;
+    if (!el) return;
+    el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' });
+  };
+
+  const onScroll = () => {
+    const el = scroller.current;
+    setIndex(Math.round(el.scrollLeft / el.clientWidth));
+  };
+
+  return (
+    <figure className="flex flex-col items-center">
+      <div className="relative">
+        <div
+          className="relative overflow-hidden rounded-[2.6rem] border-[8px] border-neutral-900 bg-neutral-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.35)] dark:border-neutral-700"
+          style={{ width: INNER_W + 16, height: INNER_H + 16 }}
+        >
+          {live ? (
+            <iframe
+              src={demo.url}
+              title={`${name} live demo`}
+              width={APP_W}
+              height={APP_H}
+              className="origin-top-left rounded-[2rem] bg-white"
+              style={{ transform: `scale(${INNER_W / APP_W})`, width: APP_W, height: APP_H }}
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+            />
+          ) : screenshots.length > 0 ? (
+            <div
+              ref={scroller}
+              onScroll={onScroll}
+              className="no-scrollbar flex h-full snap-x snap-mandatory overflow-x-auto rounded-[2rem]"
+              tabIndex={0}
+              aria-label={`${name} screenshots`}
+            >
+              {screenshots.map((s, i) => (
+                <Image
+                  key={s.src}
+                  src={s.src}
+                  alt={s.alt}
+                  width={APP_W * 2}
+                  height={APP_H * 2}
+                  sizes={`${INNER_W}px`}
+                  className="h-full w-full shrink-0 snap-center object-cover object-top"
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="grid h-full place-items-center rounded-[2rem] bg-paper-raised p-8 text-center text-sm text-muted">
+              Screenshots coming soon
+            </div>
+          )}
+        </div>
+
+        {!live && screenshots.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => goTo(Math.max(0, index - 1))}
+              disabled={index === 0}
+              aria-label="Previous screenshot"
+              className="absolute -left-14 top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-paper transition enabled:hover:border-ink disabled:opacity-30 md:grid"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              onClick={() => goTo(Math.min(screenshots.length - 1, index + 1))}
+              disabled={index === screenshots.length - 1}
+              aria-label="Next screenshot"
+              className="absolute -right-14 top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-paper transition enabled:hover:border-ink disabled:opacity-30 md:grid"
+            >
+              →
+            </button>
+          </>
+        )}
+      </div>
+
+      <figcaption className="mt-5 flex flex-col items-center gap-3">
+        {!live && screenshots.length > 1 && (
+          <div className="flex gap-2">
+            {screenshots.map((s, i) => (
+              <button
+                key={s.src}
+                type="button"
+                onClick={() => goTo(i)}
+                aria-label={`Screenshot ${i + 1} of ${screenshots.length}`}
+                aria-current={i === index}
+                className={`h-2 rounded-full transition-all ${i === index ? 'w-6 bg-accent' : 'w-2 bg-ink/20 hover:bg-ink/40'}`}
+              />
+            ))}
+          </div>
+        )}
+        {!live && screenshots[index] && (
+          <p className="max-w-[18rem] text-center text-sm text-muted">{screenshots[index].alt}</p>
+        )}
+        {demo && (
+          <div className="flex flex-col items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setLive((l) => !l)}
+              className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+            >
+              {live ? 'Back to screenshots' : 'Try it live'}
+            </button>
+            <p className="max-w-[18rem] text-center text-xs text-muted">{demo.note}</p>
+          </div>
+        )}
+      </figcaption>
+    </figure>
+  );
+}

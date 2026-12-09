@@ -16,16 +16,16 @@ export default function Image() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '72px 80px',
-          background: '#f3eee4',
-          color: '#1c1a16',
+          background: '#ffffff',
+          color: '#111113',
           position: 'relative',
         }}
       >
         <div style={{
-          position: 'absolute', right: -160, top: -160, width: 560, height: 560, borderRadius: 9999, background: 'rgba(31,92,87,0.18)', display: 'flex',
+          position: 'absolute', right: -160, top: -160, width: 560, height: 560, borderRadius: 9999, background: 'rgba(31,75,255,0.08)', display: 'flex',
         }} />
         <div style={{
-          display: 'flex', fontSize: 24, letterSpacing: 6, textTransform: 'uppercase', color: '#6b645a',
+          display: 'flex', fontSize: 24, letterSpacing: 6, textTransform: 'uppercase', color: '#6b6b73',
         }}>
           {profile.location}
         </div>
@@ -35,12 +35,12 @@ export default function Image() {
           }}>
             {profile.name}
             <div style={{
-              display: 'flex', width: 26, height: 26, borderRadius: 9999, background: '#b4502b', marginLeft: 10, marginBottom: 22,
+              display: 'flex', width: 26, height: 26, borderRadius: 9999, background: '#1f4bff', marginLeft: 10, marginBottom: 22,
             }} />
           </div>
           <div style={{ display: 'flex', fontSize: 40, marginTop: 28 }}>{profile.role}</div>
           <div style={{
-            display: 'flex', fontSize: 26, marginTop: 12, color: '#6b645a',
+            display: 'flex', fontSize: 26, marginTop: 12, color: '#6b6b73',
           }}>
             {profile.headline.join('  /  ')}
           </div>
