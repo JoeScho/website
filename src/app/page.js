@@ -9,7 +9,8 @@ import { SkillFilterProvider } from '../components/SkillFilter';
 import Skills from '../components/Skills';
 import SocialLinks from '../components/SocialLinks';
 import { certifications, education, experience, highlights, profile, skills, testimonials } from '../data/profile';
-import { formatRange } from '../lib/dates';
+import { writing } from '../data/writing';
+import { formatMonth, formatRange } from '../lib/dates';
 
 // Refresh the npm download count once a day.
 export const revalidate = 86400;
@@ -152,7 +153,40 @@ export default async function Home() {
           <Projects downloads={downloads} />
         </Section>
 
-        <Section id="skills" title="Skills">
+        <Section id="writing" title="Writing">
+          <ul className="space-y-8">
+            {writing.map((w) => (
+              <li key={w.id}>
+                <p className="text-sm tabular-nums text-muted">
+                  {formatMonth(w.date)} · {w.blog}
+                </p>
+                <h3 className="mt-1 text-xl font-bold tracking-tight">
+                  <a
+                    href={w.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-line underline-offset-4 transition hover:decoration-accent"
+                  >
+                    {w.title}
+                  </a>
+                </h3>
+                <p className="mt-1 text-lg leading-relaxed">{w.summary}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-sm text-muted">
+            <a
+              href={profile.links.medium}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-ink"
+            >
+              Everything on Medium
+            </a>
+          </p>
+        </Section>
+
+        <Section id="skills" title="Skills" band>
           <p className="-mt-4 mb-8 text-muted">
             Select a skill to see the roles where I used it, or the project that shows it.
           </p>
@@ -160,7 +194,7 @@ export default async function Home() {
         </Section>
       </SkillFilterProvider>
 
-      <Section id="education" title="Education" band>
+      <Section id="education" title="Education">
         {education.map((e) => (
           <div key={e.school}>
             <p className="text-sm tabular-nums text-muted">{formatRange(e.start, e.end)}</p>
@@ -178,7 +212,7 @@ export default async function Home() {
         </ul>
       </Section>
 
-      <Section id="contact" title="Get in touch">
+      <Section id="contact" title="Get in touch" band>
         <p className="-mt-4 mb-8 text-lg text-muted">
           Want to talk about engineering leadership, mentoring, or something on this page? Send me a message and I'll
           reply by email.
