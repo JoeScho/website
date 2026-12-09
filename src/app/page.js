@@ -87,7 +87,9 @@ export default async function Home() {
         </Section>
 
         <Section id="skills" title="Skills">
-          <p className="-mt-4 mb-8 text-muted">Outlined skills show where I used them on the career timeline.</p>
+          <p className="-mt-4 mb-8 text-muted">
+            Select a skill to see the roles where I used it, or the project that shows it.
+          </p>
           <Skills />
         </Section>
       </SkillFilterProvider>

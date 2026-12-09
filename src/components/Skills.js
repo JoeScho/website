@@ -1,39 +1,58 @@
 'use client';
 
-import { experience, skills } from '../data/profile';
+import { skillGroups } from '../lib/skills';
 import { useSkillFilter } from './SkillFilter';
 
-const roleSkills = new Set(experience.flatMap((role) => role.skills));
-const normalise = (item) => (typeof item === 'string' ? { name: item, filter: item } : item);
+const pill = 'rounded-full border px-3 py-1 text-left text-sm transition';
+const idle = 'border-ink/40 hover:border-accent hover:text-accent';
 
-export default function Skills() {
+function SkillLink({ item }) {
   const { skill, setSkill } = useSkillFilter();
 
-  const show = (filter) => {
-    setSkill(filter);
-    document.getElementById('career')?.scrollIntoView();
-  };
+  if (item.roles.length) {
+    const on = skill?.tag === item.tag;
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          setSkill(item);
+          document.getElementById('career')?.scrollIntoView();
+        }}
+        title="Show where I used this on the timeline"
+        className={`${pill} ${on ? 'border-accent bg-accent text-paper' : idle}`}
+      >
+        {item.name} <span aria-hidden="true">↗</span>
+      </button>
+    );
+  }
 
+  const project = item.projects[0];
+  const href = item.href ?? (project && `#project-${project.id}`);
+  if (!href) return <span className={`block ${pill} border-line text-muted`}>{item.name}</span>;
+
+  const external = href.startsWith('http');
+  return (
+    <a
+      href={href}
+      title={project ? `See ${project.name}` : undefined}
+      {...(external && { target: '_blank', rel: 'noreferrer' })}
+      className={`block ${pill} ${idle}`}
+    >
+      {item.name} <span aria-hidden="true">{external ? '↗' : '↑'}</span>
+    </a>
+  );
+}
+
+export default function Skills() {
   return (
     <div className="grid gap-8 sm:grid-cols-2">
-      {skills.map(({ group, items }) => (
+      {skillGroups.map(({ group, items }) => (
         <div key={group}>
           <h3 className="mb-3 font-semibold">{group}</h3>
           <ul className="flex flex-wrap gap-1.5">
-            {items.map(normalise).map(({ name, filter }) => (
-              <li key={name}>
-                {roleSkills.has(filter) ? (
-                  <button
-                    type="button"
-                    onClick={() => show(filter)}
-                    title="Show where I used this on the timeline"
-                    className={`rounded-full border px-3 py-1 text-left text-sm transition ${skill === filter ? 'border-accent bg-accent text-paper' : 'border-ink/40 hover:border-accent hover:text-accent'}`}
-                  >
-                    {name} <span aria-hidden="true">↗</span>
-                  </button>
-                ) : (
-                  <span className="block rounded-full border border-line px-3 py-1 text-sm text-muted">{name}</span>
-                )}
+            {items.map((item) => (
+              <li key={item.name}>
+                <SkillLink item={item} />
               </li>
             ))}
           </ul>

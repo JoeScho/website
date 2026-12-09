@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { education, experience } from '../data/profile';
 import { formatDuration, formatMonth, formatRange } from '../lib/dates';
+import { skillForTag } from '../lib/skills';
 import { useSkillFilter } from './SkillFilter';
 
 const toIndex = (ym) => {
@@ -13,11 +14,11 @@ const toYm = (i) => `${Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0
 
 function SkillChip({ name }) {
   const { skill, setSkill } = useSkillFilter();
-  const on = skill === name;
+  const on = skill?.tag === name;
   return (
     <button
       type="button"
-      onClick={() => setSkill(on ? null : name)}
+      onClick={() => setSkill(on ? null : skillForTag(name))}
       aria-pressed={on}
       className={`rounded-full border px-2.5 py-0.5 text-xs transition ${on ? 'border-accent bg-accent text-paper' : 'border-line text-muted hover:border-ink hover:text-ink'}`}
     >
@@ -119,7 +120,7 @@ export default function Career({ now }) {
 
   const segmentClass = (item, active) => {
     if (skill && item.skills) {
-      return item.skills.includes(skill) ? 'bg-accent' : 'bg-ink/10';
+      return skill.roles.includes(item.id) ? 'bg-accent' : 'bg-ink/10';
     }
     if (skill) return 'bg-ink/10';
     return active ? 'bg-accent' : 'bg-ink/20';
@@ -145,7 +146,20 @@ export default function Career({ now }) {
 
       {skill && (
         <p className="mb-6 flex flex-wrap items-center gap-2 text-sm" aria-live="polite">
-          Highlighting roles that used <strong>{skill}</strong>
+          Highlighting roles that used <strong>{skill.name}</strong>
+          {skill.projects.length > 0 && (
+            <span className="text-muted">
+              {' · also in '}
+              {skill.projects.map((p, i) => (
+                <span key={p.id}>
+                  {i > 0 && ', '}
+                  <a href={`#project-${p.id}`} className="underline underline-offset-4 hover:text-ink">
+                    {p.name}
+                  </a>
+                </span>
+              ))}
+            </span>
+          )}
           <button
             type="button"
             onClick={() => setSkill(null)}
@@ -159,7 +173,7 @@ export default function Career({ now }) {
       {list ? (
         <ol className="space-y-10">
           {experience.map((r) => {
-            const dim = skill && !r.skills.includes(skill);
+            const dim = skill && !skill.roles.includes(r.id);
             return (
               <li key={r.id} className={dim ? 'opacity-40' : ''}>
                 <p className="text-sm tabular-nums text-muted">
