@@ -31,7 +31,7 @@ export default function Projects({ downloads }) {
                   {l.label} ↗
                 </a>
               ))}
-              {p.private && <span className="text-sm text-muted">Private app, so no public link.</span>}
+              {p.private && <span className="text-sm text-muted">The code is private, but the demo is public.</span>}
             </div>
           </div>
           <div className={`flex justify-center ${i % 2 ? 'md:order-1' : ''}`}>
