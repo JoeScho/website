@@ -29,7 +29,7 @@ export default function CV() {
         <h1 className="font-display text-5xl font-medium tracking-tight print:text-[20pt] print:leading-none">{profile.name}</h1>
         <p className="mt-1 text-lg print:text-[10pt]">{profile.role} · {profile.headline.join(' · ')}</p>
         <p className="mt-1 font-mono text-xs text-muted print:text-black/70">
-          {profile.location} · linkedin.com/in/joescho · github.com/JoeScho · medium.com/@joescho · joescho.uk
+          {profile.location} · linkedin.com/in/joescho · github.com/JoeScho · medium.com/@joescho · {profile.siteUrl.replace(/^https:\/\//, '')}
         </p>
       </header>
 
