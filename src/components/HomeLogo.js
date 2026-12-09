@@ -22,7 +22,7 @@ export default function HomeLogo() {
       onClick={onClick}
       aria-label="Joe Schofield, home"
       title="Home"
-      className="no-print fixed left-3 top-3 z-40 block size-10 overflow-hidden rounded-[9px] bg-ink text-paper shadow-sm transition hover:-rotate-6 motion-reduce:hover:rotate-0"
+      className="no-print fixed left-3 top-3 z-40 block size-10 overflow-hidden rounded-[9px] bg-ink text-paper transition hover:-rotate-6 motion-reduce:hover:rotate-0"
     >
       <span aria-hidden="true" className="display absolute -bottom-[0.2rem] right-[0.2rem] text-[1.45rem] leading-none tracking-[-0.03em]">
         JS
