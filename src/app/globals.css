@@ -110,5 +110,5 @@ body {
 @media print {
   .no-print { display: none !important; }
   body { background: white; color: black; }
-  @page { margin: 14mm 16mm; }
+  @page { size: A4; margin: 11mm 13mm; }
 }
