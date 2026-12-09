@@ -12,7 +12,7 @@ export default function NotFound() {
         <Link href="/" className="text-ink underline underline-offset-4">
           home page
         </Link>
-        , or press ⌘K.
+        <span className="hidden sm:inline">, or press ⌘K</span>.
       </p>
     </div>
   );

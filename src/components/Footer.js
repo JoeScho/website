@@ -10,7 +10,7 @@ export default function Footer() {
           <Link href="/cv" className="underline underline-offset-4 hover:text-ink">
             Printable CV
           </Link>
-          {' · '}Press ⌘K to jump around
+          <span className="hidden sm:inline">{' · '}Press ⌘K to jump around</span>
         </p>
       </div>
     </footer>
