@@ -1,4 +1,4 @@
-export default [
+const education = [
   {
     school: 'MHFA England',
     level: 'Mental Health First Aid Course',
@@ -134,3 +134,5 @@ export default [
     ],
   },
 ];
+
+export default education;

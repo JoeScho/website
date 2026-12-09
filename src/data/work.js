@@ -39,7 +39,7 @@ export const tech = {
   TYPESCRIPT: 'Typescript',
 };
 
-export default [
+const workHistory = [
   {
     company: 'Dunelm',
     title: 'Tech Lead',
@@ -284,3 +284,5 @@ export default [
     ],
   },
 ];
+
+export default workHistory;
