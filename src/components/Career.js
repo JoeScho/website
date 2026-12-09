@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { education, experience } from '../data/profile';
+import { writing } from '../data/writing';
 import { formatDuration, formatMonth, formatRange } from '../lib/dates';
 import { skillForTag } from '../lib/skills';
 import { useSkillFilter } from './SkillFilter';
@@ -36,6 +37,26 @@ function RoleDetails({ role }) {
           <li key={p}>{p}</li>
         ))}
       </ul>
+      {writing.some((w) => w.role === role.id) && (
+        <p className="mt-4 text-sm text-muted">
+          I wrote about this:{' '}
+          {writing
+            .filter((w) => w.role === role.id)
+            .map((w, i) => (
+              <span key={w.id}>
+                {i > 0 && ' · '}
+                <a
+                  href={w.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ink underline underline-offset-4 hover:text-accent"
+                >
+                  {w.title}
+                </a>
+              </span>
+            ))}
+        </p>
+      )}
       <div className="mt-4 flex flex-wrap gap-1.5">
         {role.skills.map((s) => (
           <SkillChip key={s} name={s} />

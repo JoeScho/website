@@ -58,6 +58,12 @@ body {
 /* A full-width raised band behind a centred column. The shadow paints the colour out to
    the window edges and the clip-path trims it top and bottom; neither widens the page
    the way a 100vw element would. */
+/* When the page ends on a band, the footer joins it, with a rule between them. */
+main:has(> section.band:last-child) + footer {
+  margin-top: 0;
+  border-top: 1px solid var(--line);
+}
+
 .band {
   background: var(--paper-raised);
   box-shadow: 0 0 0 100vmax var(--paper-raised);
