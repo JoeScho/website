@@ -80,7 +80,7 @@ export default async function Home() {
           {/* The photo floats right with its top level with the heading's, and the text
               wraps round it. */}
           <div className="flow-root">
-            <div className="float-right -mt-[4.5rem] ml-3 w-36 sm:-mt-32 sm:ml-6 sm:w-80">
+            <div className="float-right -mt-[4.5rem] ml-3 w-[min(10.5rem,40vw)] sm:-mt-32 sm:ml-6 sm:w-80">
               <Portrait src="/joe.jpg" alt={`Photo of ${profile.name}`} />
             </div>
             <div className="space-y-5 text-lg leading-relaxed">
