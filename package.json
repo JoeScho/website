@@ -14,22 +14,19 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@chakra-ui/react": "^2.10.10",
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",
-    "framer-motion": "^11.18.2",
-    "match-sorter": "^8.3.2",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@tailwindcss/turbopack": "^4.3.5",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
-    "husky": "^9.1.7"
+    "husky": "^9.1.7",
+    "tailwindcss": "^4.3.5"
   }
 }
