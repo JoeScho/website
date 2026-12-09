@@ -40,7 +40,7 @@ export default function PhoneFrame({ name, screenshots = [], demo }) {
               height={APP_H}
               className="origin-top-left rounded-[2rem] bg-white"
               style={{ transform: `scale(${INNER_W / APP_W})`, width: APP_W, height: APP_H }}
-              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+              sandbox="allow-scripts allow-same-origin allow-forms"
             />
           ) : screenshots.length > 0 ? (
             <div
