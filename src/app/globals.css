@@ -157,17 +157,17 @@ main:has(> section.band:last-child) + footer {
   stroke-dashoffset: 0;
 }
 .sketch-drawn .sketch-loops {
-  transition: stroke-dashoffset 2.2s cubic-bezier(0.45, 0.05, 0.4, 1) 0.1s;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.45, 0.05, 0.4, 1) 0.1s;
 }
 .sketch-drawn .sketch-text {
   clip-path: inset(0 -10% 0 0);
-  transition: clip-path 0.8s steps(8, end) 2.2s;
+  transition: clip-path 0.55s steps(8, end) 1.45s;
 }
 .sketch-drawn .sketch-arrow {
-  transition: stroke-dashoffset 0.5s ease-in 3.05s;
+  transition: stroke-dashoffset 0.35s ease-in 2s;
 }
 .sketch-drawn .sketch-head {
-  transition: stroke-dashoffset 0.2s ease-out 3.55s;
+  transition: stroke-dashoffset 0.15s ease-out 2.35s;
 }
 
 .no-scrollbar {
