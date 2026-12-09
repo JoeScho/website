@@ -146,7 +146,14 @@ export const certifications = [
   'Mental Health First Aid trained',
 ];
 
-// `filter` links a skill to the matching tag on experience entries, where the names differ.
+// Each skill links to the roles tagged with it (`tag`, when the tag's name differs) or
+// listed in `roles`, and to side projects whose tech list includes it or that `projects` names.
+const DAZN = 'yld-engineer-2017';
+const DUNELM = ['dunelm-engineer', 'dunelm-tech-lead'];
+const YLD_2026 = 'yld-engineer-2026';
+const PRACTICE_LEAD = 'yld-practice-lead';
+const aws = (name, roles = [DAZN]) => ({ name, tag: `AWS ${name}`, roles });
+
 export const skills = [
   {
     group: 'Leadership',
@@ -156,38 +163,80 @@ export const skills = [
       'Mentoring',
       'Coaching',
       'Technical Recruiting',
-      'Stakeholder Management',
+      { name: 'Stakeholder Management', roles: [PRACTICE_LEAD, 'dunelm-tech-lead'] },
       'AI Adoption',
+      { name: 'Public speaking', roles: ['dunelm-tech-lead'] },
     ],
   },
   {
     group: 'Languages and frameworks',
-    items: ['TypeScript', 'JavaScript', 'React', 'Node.js', 'Express', 'Electron', 'MongoDB', 'HTML', 'CSS'],
+    items: [
+      'TypeScript',
+      { name: 'JavaScript', roles: [DAZN, ...DUNELM, YLD_2026], projects: ['watsonator'] },
+      'React',
+      'Node.js',
+      { name: 'Express', roles: [DAZN] },
+      'Electron',
+      { name: 'Next.js', href: 'https://github.com/JoeScho/website' },
+      'Three.js',
+      {
+        name: 'HTML',
+        roles: [DAZN, ...DUNELM, YLD_2026],
+        projects: ['schoceries', 'food-diary', 'boydget', 'watsonator'],
+      },
+      {
+        name: 'CSS',
+        roles: [DAZN, ...DUNELM, YLD_2026],
+        projects: ['schoceries', 'food-diary', 'boydget', 'watsonator'],
+      },
+      'Java',
+    ],
   },
   {
-    group: 'Cloud and infrastructure',
+    group: 'Data and APIs',
+    items: [{ name: 'MongoDB', roles: [DAZN] }, 'Firebase', 'Supabase', 'Search', 'OpenAI API'],
+  },
+  {
+    group: 'AWS',
     items: [
-      {
-        name: 'AWS (ECS, EC2, Lambda, API Gateway, DynamoDB, IAM, CloudFront, CloudFormation)',
-        filter: 'Amazon Web Services (AWS)',
-      },
+      aws('ECS'),
+      aws('EC2'),
+      aws('Lambda'),
+      aws('API Gateway'),
+      aws('DynamoDB'),
+      aws('CloudFront'),
+      aws('IAM', [DAZN, ...DUNELM]),
+      aws('CloudFormation', [DAZN, ...DUNELM]),
+      aws('CDK', [DAZN, ...DUNELM]),
+      aws('Organizations', [PRACTICE_LEAD]),
+    ],
+  },
+  {
+    group: 'Infrastructure and delivery',
+    items: [
       'Terraform',
-      'CDK',
-      'Serverless',
+      { name: 'Infrastructure as code', roles: [DAZN] },
+      { name: 'Serverless', roles: [DAZN, ...DUNELM] },
       'CI/CD',
+      { name: 'DroneCI', roles: [DAZN] },
+      { name: 'Load testing', tag: 'Load Testing' },
+      { name: 'Feature flags', roles: ['dunelm-tech-lead'] },
+      'Vercel',
     ],
   },
   {
     group: 'Architecture and practices',
     items: [
-      { name: 'Micro-frontend architecture', filter: 'Micro-Frontends' },
-      'System design',
-      'Performance optimisation',
-      'Infrastructure as code',
-      'Experimentation platforms',
-      'SSR',
-      'TDD',
-      'Agentic engineering',
+      { name: 'Micro-frontend architecture', tag: 'Micro-Frontends' },
+      'Microservices',
+      { name: 'System design', roles: [DAZN, 'dunelm-tech-lead'] },
+      { name: 'Performance optimisation', roles: [DAZN, 'dunelm-tech-lead'] },
+      { name: 'Experimentation platforms', tag: 'A/B Testing' },
+      { name: 'SSR', roles: [DAZN, ...DUNELM, YLD_2026] },
+      { name: 'TDD', roles: [DAZN, ...DUNELM, YLD_2026] },
+      { name: 'Agentic engineering', tag: 'AI Agents', roles: ['dunelm-tech-lead'] },
+      { name: 'Progressive web apps', tag: 'PWA' },
+      'Open source',
     ],
   },
 ];
