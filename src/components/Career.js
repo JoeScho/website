@@ -45,6 +45,42 @@ function RoleDetails({ role }) {
   );
 }
 
+function RolePanel({ role }) {
+  const during = education.find((e) => e.start <= role.start && role.end && role.end <= e.end);
+  const duration = formatDuration(role.start, role.end);
+  return (
+    <>
+      <p className="text-sm tabular-nums text-muted">
+        {formatRange(role.start, role.end)}
+        {duration && ` · ${duration}`}
+        {' · '}
+        {role.location}
+      </p>
+      <h3 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
+        {role.title} <span className="font-normal text-muted">at</span> {role.company}
+      </h3>
+      {during && (
+        <p className="mt-2 text-sm text-muted">
+          While studying for a {during.course} at {during.school}.
+        </p>
+      )}
+      <RoleDetails role={role} />
+    </>
+  );
+}
+
+function StudyPanel({ study }) {
+  return (
+    <>
+      <p className="text-sm tabular-nums text-muted">{formatRange(study.start, study.end)}</p>
+      <h3 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
+        {study.course} <span className="font-normal text-muted">at</span> {study.school}
+      </h3>
+      <p className="mt-3 text-lg leading-relaxed">{study.detail}</p>
+    </>
+  );
+}
+
 export default function Career({ now }) {
   const { skill, setSkill } = useSkillFilter();
   const min = toIndex(education[0].start);
@@ -67,6 +103,27 @@ export default function Career({ now }) {
   const role = work.find((r) => r.s <= value && value < r.e);
   const studying = study.find((e) => e.s <= value && value <= e.e);
   const current = role ?? studying;
+
+  // One panel per role and per course, oldest first.
+  const panels = [
+    ...work.map((r) => ({ key: r.id, kind: 'role', item: r, s: r.s })),
+    ...study.map((e) => ({ key: e.school, kind: 'study', item: e, s: e.s })),
+  ].sort((a, b) => a.s - b.s);
+  const activeKey = role ? role.id : studying?.school;
+  const activeIndex = Math.max(
+    0,
+    panels.findIndex((p) => p.key === activeKey),
+  );
+
+  const panelRefs = useRef({});
+  const [height, setHeight] = useState(null);
+  useEffect(() => {
+    const el = panelRefs.current[activeKey];
+    if (!el) return undefined;
+    const observer = new ResizeObserver(() => setHeight(el.offsetHeight));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [activeKey]);
 
   const stops = [...new Set([...work, ...study].map((x) => x.s))].sort((a, b) => a - b);
   const prevStop = [...stops].reverse().find((s) => s < (current?.s ?? value));
@@ -257,37 +314,34 @@ export default function Career({ now }) {
             </div>
           </div>
 
-          <article className="mt-4 min-h-[22rem] border-t border-line pt-8">
-            {role ? (
-              <div key={role.id} className="swap-in">
-                <p className="text-sm tabular-nums text-muted">
-                  {formatRange(role.start, role.end)}
-                  {formatDuration(role.start, role.end) && ` · ${formatDuration(role.start, role.end)}`}
-                  {' · '}
-                  {role.location}
-                </p>
-                <h3 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
-                  {role.title} <span className="font-normal text-muted">at</span> {role.company}
-                </h3>
-                {studying && (
-                  <p className="mt-2 text-sm text-muted">
-                    While studying for a {studying.course} at {studying.school}.
-                  </p>
-                )}
-                <RoleDetails role={role} />
-              </div>
-            ) : (
-              studying && (
-                <div key={studying.school} className="swap-in">
-                  <p className="text-sm tabular-nums text-muted">{formatRange(studying.start, studying.end)}</p>
-                  <h3 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
-                    {studying.course} <span className="font-normal text-muted">at</span> {studying.school}
-                  </h3>
-                  <p className="mt-3 text-lg leading-relaxed">{studying.detail}</p>
-                </div>
-              )
-            )}
-          </article>
+          {/* Every role is in the HTML, side by side; the track slides to the selected one.
+              Panels off screen are inert, and the window takes the height of the one shown. */}
+          <div
+            className="-mx-2 mt-4 overflow-hidden border-t border-line px-2 transition-[height] duration-300 motion-reduce:transition-none"
+            style={height ? { height } : undefined}
+          >
+            <div
+              className="flex items-start gap-6 transition-transform duration-500 ease-out motion-reduce:transition-none"
+              style={{ transform: `translateX(calc(-${activeIndex} * (100% + 1.5rem)))` }}
+            >
+              {panels.map((p) => {
+                const active = p.key === activeKey;
+                return (
+                  <article
+                    key={p.key}
+                    ref={(el) => {
+                      panelRefs.current[p.key] = el;
+                    }}
+                    inert={!active}
+                    aria-hidden={!active}
+                    className="w-full shrink-0 pb-1 pt-8"
+                  >
+                    {p.kind === 'role' ? <RolePanel role={p.item} /> : <StudyPanel study={p.item} />}
+                  </article>
+                );
+              })}
+            </div>
+          </div>
         </>
       )}
     </div>
