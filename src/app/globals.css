@@ -153,6 +153,31 @@ body {
   animation: caret-blink 1s step-end infinite;
 }
 
+.sketch {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.sketch-text {
+  clip-path: inset(0 100% 0 0);
+}
+/* Loops, then the words, then the arrow, then its head. */
+.sketch-drawn .sketch {
+  stroke-dashoffset: 0;
+}
+.sketch-drawn .sketch-loops {
+  transition: stroke-dashoffset 2.2s cubic-bezier(0.45, 0.05, 0.4, 1) 0.1s;
+}
+.sketch-drawn .sketch-text {
+  clip-path: inset(0 -10% 0 0);
+  transition: clip-path 0.8s steps(8, end) 2.2s;
+}
+.sketch-drawn .sketch-arrow {
+  transition: stroke-dashoffset 0.5s ease-in 3.05s;
+}
+.sketch-drawn .sketch-head {
+  transition: stroke-dashoffset 0.2s ease-out 3.55s;
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }
@@ -166,6 +191,12 @@ body {
   }
   .swap-in {
     animation: none;
+  }
+  .sketch {
+    stroke-dashoffset: 0;
+  }
+  .sketch-text {
+    clip-path: none;
   }
 }
 

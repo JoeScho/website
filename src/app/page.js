@@ -1,6 +1,7 @@
 import Career from '../components/Career';
 import Greeting from '../components/Greeting';
 import Location from '../components/Location';
+import Portrait from '../components/Portrait';
 import Projects from '../components/Projects';
 import { SkillFilterProvider } from '../components/SkillFilter';
 import Skills from '../components/Skills';
@@ -76,10 +77,17 @@ export default async function Home() {
 
       <SkillFilterProvider>
         <Section id="about" title="About">
-          <div className="space-y-5 text-lg leading-relaxed">
-            {[...profile.about, profile.leadership].map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+          {/* The photo floats right with its top level with the heading's, and the text
+              wraps round it. */}
+          <div className="flow-root">
+            <div className="float-right -mt-[4.5rem] ml-3 w-36 sm:-mt-32 sm:ml-6 sm:w-80">
+              <Portrait src="/joe.jpg" alt={`Photo of ${profile.name}`} />
+            </div>
+            <div className="space-y-5 text-lg leading-relaxed">
+              {[...profile.about, profile.leadership].map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
           </div>
         </Section>
 
