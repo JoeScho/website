@@ -34,8 +34,13 @@ const jsonLd = {
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Greenwich' },
 };
 
-const Section = ({ id, title, wide = false, children }) => (
-  <section id={id} className={`mx-auto -scroll-mt-10 px-6 pt-28 ${wide ? 'max-w-5xl' : 'max-w-3xl'}`}>
+// The scroll margin offsets the top padding, so a jump lands with the heading just under
+// the logo. `flush` drops the bottom padding for a section whose content brings its own.
+const Section = ({ id, title, wide = false, band = false, flush = false, children }) => (
+  <section
+    id={id}
+    className={`mx-auto scroll-mt-2 px-6 pt-16 sm:-scroll-mt-6 sm:pt-24 ${flush ? '' : 'pb-16 sm:pb-24'} ${wide ? 'max-w-5xl' : 'max-w-3xl'} ${band ? 'band' : ''}`}
+  >
     <h2 className="display mb-8 text-4xl sm:text-5xl">{title}</h2>
     {children}
   </section>
@@ -78,15 +83,15 @@ export default async function Home() {
           </div>
         </Section>
 
-        <Section id="career" title="Career">
+        <Section id="career" title="Career" band>
           <Career now={now} />
         </Section>
 
-        <Section id="projects" title="Things I've built" wide>
+        <Section id="projects" title="Things I've built" wide flush>
           <Projects downloads={downloads} />
         </Section>
 
-        <Section id="skills" title="Skills">
+        <Section id="skills" title="Skills" band>
           <p className="-mt-4 mb-8 text-muted">
             Select a skill to see the roles where I used it, or the project that shows it.
           </p>
@@ -94,7 +99,7 @@ export default async function Home() {
         </Section>
       </SkillFilterProvider>
 
-      <Section id="education" title="Education">
+      <Section id="education" title="Education" flush>
         {education.map((e) => (
           <div key={e.school}>
             <p className="text-sm tabular-nums text-muted">{formatRange(e.start, e.end)}</p>

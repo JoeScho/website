@@ -189,7 +189,7 @@ export default function Career({ now }) {
         </ol>
       ) : (
         <>
-          <div className="sticky top-0 z-20 -mx-6 bg-paper/90 px-6 pb-4 pt-16 backdrop-blur-md">
+          <div className="sticky top-0 z-20 -mx-6 bg-paper-raised/90 px-6 pb-4 pt-16 backdrop-blur-md">
             <div ref={trackRef} className="relative select-none">
               <div className="relative h-16">
                 {/* Work lane */}
