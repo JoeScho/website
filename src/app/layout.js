@@ -4,6 +4,7 @@ import '@fortawesome/fontawesome-svg-core/styles.css';
 import { config } from '@fortawesome/fontawesome-svg-core';
 import CommandPalette from '../components/CommandPalette';
 import Controls from '../components/Controls';
+import HomeLogo from '../components/HomeLogo';
 import Footer from '../components/Footer';
 import { profile } from '../data/profile';
 import { themeScript } from '../lib/theme';
@@ -49,6 +50,7 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
+        <HomeLogo />
         <Controls />
         <main id="main">{children}</main>
         <Footer />
