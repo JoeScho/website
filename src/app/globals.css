@@ -186,7 +186,7 @@ body {
 }
 
 /* On mobile the hero's down arrow turns into the fixed next-section button once you
-   scroll (see NextSection.js), so it hides while the button stands in for it. */
+   scroll (see ScrollButton.js), so it hides while the button stands in for it. */
 @media (max-width: 639.98px) {
   html[data-arrow-docked] #hero-arrow {
     visibility: hidden;

@@ -6,6 +6,7 @@ import CommandPalette from '../components/CommandPalette';
 import Controls from '../components/Controls';
 import Footer from '../components/Footer';
 import HomeLogo from '../components/HomeLogo';
+import ScrollButton from '../components/ScrollButton';
 import { profile } from '../data/profile';
 import { themeScript } from '../lib/theme';
 
@@ -55,6 +56,7 @@ export default function RootLayout({ children }) {
         <Controls />
         <main id="main">{children}</main>
         <Footer />
+        <ScrollButton />
         <CommandPalette />
       </body>
     </html>
