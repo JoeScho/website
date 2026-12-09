@@ -53,6 +53,7 @@ export default async function Home() {
     <>
       <script
         type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: our own JSON-LD, with < escaped
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
@@ -64,7 +65,8 @@ export default async function Home() {
         </p>
         <p className="mt-2 text-muted">{profile.headline.join(' · ')}</p>
         <SocialLinks className="mt-8" />
-        <a href="#about" className="mt-16 text-sm text-muted transition hover:text-ink" aria-label="Scroll to About">
+        <a href="#about" className="mt-16 text-sm text-muted transition hover:text-ink">
+          <span className="sr-only">Scroll to About</span>
           <span className="block animate-bounce text-2xl motion-reduce:animate-none" aria-hidden="true">↓</span>
         </a>
       </header>

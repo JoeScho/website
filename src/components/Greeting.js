@@ -21,7 +21,6 @@ export default function Greeting() {
 
   useEffect(() => {
     const now = new Date();
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setState({
       time: partOfDay(now.getHours()),
       day: days[now.getDay()],

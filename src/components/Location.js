@@ -84,6 +84,8 @@ export default function Location({ label }) {
   const photo = photos[index];
 
   return (
+    // Hover is a mouse-only shortcut; the button inside opens it for keyboard and touch.
+    // biome-ignore lint/a11y/noStaticElementInteractions: the button handles keyboard and touch
     <span
       ref={wrapper}
       className="relative inline-block"
@@ -105,8 +107,6 @@ export default function Location({ label }) {
       {open && (
         <span
           id={panelId}
-          role="group"
-          aria-label={`Photos of ${label.split(',')[0]}`}
           className="absolute left-1/2 top-full z-30 block w-[min(20rem,calc(100vw-2rem))] -translate-x-1/2 pt-3 text-left text-base font-normal"
         >
           <span className="block rounded-2xl border border-line bg-paper-raised p-4 shadow-2xl shadow-black/15 transition duration-200 ease-out starting:-translate-y-1 starting:opacity-0">
