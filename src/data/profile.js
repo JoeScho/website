@@ -81,6 +81,7 @@ export const experience = [
       'Cut pipeline time from over an hour to 15 minutes',
       'Co-owned the technical roadmap and sprint planning, weighing delivery against long-term architecture',
       'Ran the evaluation of 12 feature-flagging platforms against technical and budget constraints',
+      'The micro-frontend programme, with my team at its core, was Highly Commended for Best Tech Refresh Project at the UK IT Awards 2023',
       'Mentored engineers through 1:1s and 360 feedback, and interviewed 20+ candidates for frontend and platform roles',
       'Introduced AI-assisted development (Claude Code and MCP workflows) to the team',
       'Gave engineering-wide talks on experimentation, build tooling and mental wellbeing',
