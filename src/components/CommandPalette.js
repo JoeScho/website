@@ -5,6 +5,7 @@ import {
 } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { profile } from '../data/profile';
+import { projects } from '../data/projects';
 import { sections, OPEN_PALETTE_EVENT } from '../lib/sections';
 import { toggleTheme } from '../lib/theme';
 
@@ -39,6 +40,9 @@ export default function CommandPalette() {
   const commands = useMemo(() => [
     ...sections.map(({ id, label }) => ({
       id: `go-${id}`, group: 'Go to', label, run: () => goToSection(id),
+    })),
+    ...projects.map((p) => ({
+      id: `project-${p.id}`, group: 'Projects', label: p.name, run: () => goToSection(`project-${p.id}`),
     })),
     { id: 'cv', group: 'Go to', label: 'CV (printable)', run: () => router.push('/cv') },
     { id: 'linkedin', group: 'Links', label: 'LinkedIn', run: () => window.open(profile.links.linkedin, '_blank', 'noopener') },
@@ -120,7 +124,7 @@ export default function CommandPalette() {
           value={query}
           onChange={(event) => { setQuery(event.target.value); setActive(0); }}
           onKeyDown={onInputKeyDown}
-          className="h-14 w-full bg-transparent font-display text-lg outline-none placeholder:text-muted"
+          className="h-14 w-full bg-transparent text-lg outline-none placeholder:text-muted"
         />
       </div>
       <ul id="command-list" role="listbox" aria-label="Commands" className="max-h-80 overflow-y-auto p-2">

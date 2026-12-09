@@ -1,18 +1,16 @@
-import { Fraunces, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
+import { Bricolage_Grotesque } from 'next/font/google';
 import './globals.css';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { config } from '@fortawesome/fontawesome-svg-core';
-import Nav from '../components/Nav';
-import Footer from '../components/Footer';
 import CommandPalette from '../components/CommandPalette';
+import Controls from '../components/Controls';
+import Footer from '../components/Footer';
 import { profile } from '../data/profile';
 import { themeScript } from '../lib/theme';
 
 config.autoAddCss = false;
 
-const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', axes: ['opsz', 'SOFT'] });
-const instrument = Instrument_Sans({ subsets: ['latin'], variable: '--font-instrument' });
-const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains' });
+const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', axes: ['opsz', 'wdth'] });
 
 const description = `${profile.role}. ${profile.headline.join(' · ')}. Based in ${profile.location}.`;
 
@@ -33,20 +31,15 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f3eee4' },
-    { media: '(prefers-color-scheme: dark)', color: '#121517' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0e0e10' },
   ],
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en-GB"
-      suppressHydrationWarning
-      className={`${fraunces.variable} ${instrument.variable} ${jetbrains.variable}`}
-    >
+    <html lang="en-GB" suppressHydrationWarning className={bricolage.variable}>
       <head>
-        { }
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-screen font-sans antialiased">
@@ -56,7 +49,7 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
-        <Nav />
+        <Controls />
         <main id="main">{children}</main>
         <Footer />
         <CommandPalette />

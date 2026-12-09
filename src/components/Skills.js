@@ -4,36 +4,35 @@ import { experience, skills } from '../data/profile';
 import { useSkillFilter } from './SkillFilter';
 
 const roleSkills = new Set(experience.flatMap((role) => role.skills));
-
 const normalise = (item) => (typeof item === 'string' ? { name: item, filter: item } : item);
 
 export default function Skills() {
-  const { setSkill } = useSkillFilter();
+  const { skill, setSkill } = useSkillFilter();
 
-  const showRoles = (filter) => {
+  const show = (filter) => {
     setSkill(filter);
-    document.getElementById('experience')?.scrollIntoView();
+    document.getElementById('career')?.scrollIntoView();
   };
 
   return (
-    <div className="grid gap-10 sm:grid-cols-2 md:ml-[13rem]">
+    <div className="grid gap-8 sm:grid-cols-2">
       {skills.map(({ group, items }) => (
         <div key={group}>
-          <h3 className="mb-4 border-b border-line pb-2 font-mono text-xs uppercase tracking-[0.2em] text-muted">{group}</h3>
-          <ul className="flex flex-wrap gap-x-4 gap-y-2 font-display text-xl leading-snug">
+          <h3 className="mb-3 font-semibold">{group}</h3>
+          <ul className="flex flex-wrap gap-1.5">
             {items.map(normalise).map(({ name, filter }) => (
               <li key={name}>
                 {roleSkills.has(filter) ? (
                   <button
                     type="button"
-                    onClick={() => showRoles(filter)}
-                    title="Show the roles where I used this"
-                    className="text-left underline decoration-clay decoration-dotted decoration-2 underline-offset-[6px] transition hover:text-clay"
+                    onClick={() => show(filter)}
+                    title="Show where I used this on the timeline"
+                    className={`rounded-full border px-3 py-1 text-left text-sm transition ${skill === filter ? 'border-accent bg-accent text-paper' : 'border-ink/40 hover:border-accent hover:text-accent'}`}
                   >
-                    {name}
+                    {name} <span aria-hidden="true">↗</span>
                   </button>
                 ) : (
-                  <span>{name}</span>
+                  <span className="block rounded-full border border-line px-3 py-1 text-sm text-muted">{name}</span>
                 )}
               </li>
             ))}
