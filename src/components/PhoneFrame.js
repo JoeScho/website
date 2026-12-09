@@ -124,16 +124,13 @@ export default function PhoneFrame({ name, screenshots = [], demo }) {
           </div>
         )}
         {demo && (
-          <div className="flex flex-col items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setLive((l) => !l)}
-              className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90"
-            >
-              {live ? 'Back to screenshots' : 'Try it live'}
-            </button>
-            <p className="max-w-[18rem] text-center text-xs text-muted">{demo.note}</p>
-          </div>
+          <button
+            type="button"
+            onClick={() => setLive((l) => !l)}
+            className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+          >
+            {live ? 'Back to screenshots' : 'Try it live'}
+          </button>
         )}
       </figcaption>
     </figure>
