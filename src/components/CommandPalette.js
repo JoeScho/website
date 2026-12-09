@@ -43,6 +43,7 @@ export default function CommandPalette() {
     { id: 'cv', group: 'Go to', label: 'CV (printable)', run: () => router.push('/cv') },
     { id: 'linkedin', group: 'Links', label: 'LinkedIn', run: () => window.open(profile.links.linkedin, '_blank', 'noopener') },
     { id: 'github', group: 'Links', label: 'GitHub', run: () => window.open(profile.links.github, '_blank', 'noopener') },
+    { id: 'medium', group: 'Links', label: 'Medium', run: () => window.open(profile.links.medium, '_blank', 'noopener') },
     {
       id: 'copy',
       group: 'Actions',

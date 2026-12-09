@@ -1,15 +1,16 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+import { faGithub, faLinkedin, faMedium } from '@fortawesome/free-brands-svg-icons';
 import { profile } from '../data/profile';
 
 const items = [
   { label: 'LinkedIn', href: profile.links.linkedin, icon: faLinkedin },
   { label: 'GitHub', href: profile.links.github, icon: faGithub },
+  { label: 'Medium', href: profile.links.medium, icon: faMedium },
 ];
 
 export default function SocialLinks({ className = '' }) {
   return (
-    <ul className={`flex items-center gap-2 ${className}`}>
+    <ul className={`flex flex-wrap items-center gap-2 ${className}`}>
       {items.map(({ label, href, icon }) => (
         <li key={label}>
           <a

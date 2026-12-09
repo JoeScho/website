@@ -9,6 +9,7 @@ export const profile = {
   links: {
     linkedin: 'https://www.linkedin.com/in/joescho/',
     github: 'https://github.com/JoeScho',
+    medium: 'https://medium.com/@joescho',
   },
   about: [
     "I'm a Practice Lead at YLD, an engineering consultancy, responsible for around 30 engineers embedded in client teams. I line manage five directly and support the mentors who manage the rest.",
