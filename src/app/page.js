@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Career from '../components/Career';
 import ContactForm from '../components/ContactForm';
 import Greeting from '../components/Greeting';
@@ -7,7 +8,7 @@ import Projects from '../components/Projects';
 import { SkillFilterProvider } from '../components/SkillFilter';
 import Skills from '../components/Skills';
 import SocialLinks from '../components/SocialLinks';
-import { certifications, education, profile } from '../data/profile';
+import { certifications, education, experience, highlights, profile, skills } from '../data/profile';
 import { formatRange } from '../lib/dates';
 
 // Refresh the npm download count once a day.
@@ -33,7 +34,18 @@ const jsonLd = {
   address: { '@type': 'PostalAddress', addressLocality: 'Exeter', addressCountry: 'GB' },
   url: profile.siteUrl,
   sameAs: Object.values(profile.links),
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Greenwich' },
+  image: `${profile.siteUrl}/joe.jpg`,
+  description: profile.about[0],
+  hasOccupation: { '@type': 'Occupation', name: 'Practice Lead', skills: profile.headline.join(', ') },
+  knowsAbout: skills.flatMap(({ group, items }) =>
+    items.map((i) => `${group === 'AWS' ? 'AWS ' : ''}${typeof i === 'string' ? i : i.name}`),
+  ),
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'University of Greenwich' },
+    ...[...new Set(experience.map((r) => r.company))]
+      .filter((c) => c !== 'YLD')
+      .map((name) => ({ '@type': 'Organization', name })),
+  ],
 };
 
 // The scroll margin offsets the top padding, so a jump lands with the heading just under
@@ -67,7 +79,23 @@ export default async function Home() {
           <strong>Practice Lead</strong> at <strong>YLD</strong>, based in <Location label={profile.location} /> 🧑‍💻
         </p>
         <p className="mt-2 text-muted">{profile.headline.join(' · ')}</p>
-        <SocialLinks className="mt-8" />
+        <dl className="mt-10 grid w-full grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
+          {highlights.map((h) => (
+            <div key={h.label} className="flex flex-col-reverse justify-end">
+              <dt className="mt-1 text-sm leading-snug text-muted">{h.label}</dt>
+              <dd className="whitespace-nowrap text-2xl font-bold tracking-tight tabular-nums">{h.figure}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+          <SocialLinks />
+          <Link
+            href="/cv"
+            className="rounded-full border border-line px-4 py-2 text-sm font-semibold transition hover:border-ink"
+          >
+            View CV
+          </Link>
+        </div>
         <a id="hero-arrow" href="#about" className="mt-16 text-sm text-muted transition hover:text-ink">
           <span className="sr-only">Scroll to About</span>
           <span className="block animate-bounce text-2xl motion-reduce:animate-none" aria-hidden="true">
