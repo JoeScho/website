@@ -5,7 +5,7 @@ import PhoneFrame from './PhoneFrame';
 
 export default function Projects({ downloads }) {
   return (
-    <div className="space-y-24">
+    <div>
       {projects.map((p, i) => {
         const text = (
           <>
@@ -19,7 +19,7 @@ export default function Projects({ downloads }) {
             </div>
             <ul className="mt-5 flex flex-wrap gap-1.5">
               {p.tech.map((t) => (
-                <li key={t} className="rounded-full bg-paper-raised px-2.5 py-0.5 text-xs text-muted">
+                <li key={t} className="rounded-full bg-ink/5 px-2.5 py-0.5 text-xs text-muted">
                   {t}
                 </li>
               ))}
@@ -41,10 +41,15 @@ export default function Projects({ downloads }) {
           </>
         );
 
+        // Every other project sits on a raised band that runs the full width of the window.
+        // The shadow paints the band past the column and the clip-path trims it top and
+        // bottom; neither widens the page the way a 100vw element would.
+        const band = `py-20 ${i % 2 ? 'bg-paper-raised shadow-[0_0_0_100vmax_var(--paper-raised)] [clip-path:inset(0_-100vmax)]' : ''}`;
+
         // A landscape game gets the full width: text above, the screen below.
         if (p.wide) {
           return (
-            <article key={p.id} id={`project-${p.id}`}>
+            <article key={p.id} id={`project-${p.id}`} className={band}>
               <div className="max-w-2xl">{text}</div>
               <div className="mt-10">
                 <GameFrame name={p.name} screenshots={p.screenshots} demo={p.demo} />
@@ -57,7 +62,7 @@ export default function Projects({ downloads }) {
           <article
             key={p.id}
             id={`project-${p.id}`}
-            className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16"
+            className={`grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16 ${band}`}
           >
             <div className={i % 2 ? 'md:order-2' : ''}>{text}</div>
             <div className={`flex justify-center ${i % 2 ? 'md:order-1' : ''}`}>
