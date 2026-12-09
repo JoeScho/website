@@ -1,7 +1,6 @@
 import Career from '../components/Career';
 import Greeting from '../components/Greeting';
 import Location from '../components/Location';
-import NextSection from '../components/NextSection';
 import Portrait from '../components/Portrait';
 import Projects from '../components/Projects';
 import { SkillFilterProvider } from '../components/SkillFilter';
@@ -125,8 +124,6 @@ export default async function Home() {
           ))}
         </ul>
       </Section>
-
-      <NextSection />
     </>
   );
 }

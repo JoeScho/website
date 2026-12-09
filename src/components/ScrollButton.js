@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { sections } from '../lib/sections';
 
@@ -9,24 +10,30 @@ const PASSED = 80; // a section whose top is above this counts as reached
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile = () => !window.matchMedia('(min-width: 640px)').matches;
 
-// Mobile only: a solid button fixed bottom right that jumps to the next section. Once
-// you start scrolling, the hero's down arrow flies into the corner and becomes it, and
-// flies back if you return to the top. It hides once there's no section left.
-export default function NextSection() {
+// A solid button fixed bottom right, shown once you've scrolled a little. While there's
+// a section below, it's a down arrow that jumps to it (mobile only): on the homepage the
+// hero's down arrow flies into the corner to become it, and flies back at the top. Past
+// the last section, or on a page without sections, the arrow turns round and it takes
+// you back to the top, on every screen size.
+export default function ScrollButton() {
+  const pathname = usePathname();
   const ref = useRef(null);
   const loaded = useRef(false);
   const [docked, setDocked] = useState(false);
   const [shown, setShown] = useState(false);
   const [next, setNext] = useState(sections[0]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-measure after client-side navigation, which may not scroll
   useEffect(() => {
     let frame = 0;
     const update = () => {
       frame = 0;
       setDocked(window.scrollY > DOCK_AT);
-      setNext(
-        sections.find(({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? 0) > PASSED) ?? null,
-      );
+      // At the bottom of the page there's nowhere further to jump, even if the last
+      // section is too short to reach the top.
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const below = ({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? 0) > PASSED;
+      setNext(atBottom ? null : (sections.find(below) ?? null));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -39,7 +46,7 @@ export default function NextSection() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -85,16 +92,29 @@ export default function NextSection() {
     return () => flight.cancel();
   }, [docked]);
 
-  const visible = shown && next;
+  const toTop = (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    if (window.location.hash) window.history.replaceState(null, '', window.location.pathname);
+  };
+
+  // Hidden with visibility as well as opacity so it drops out of the tab order. On desktop
+  // only the back-to-top form shows.
+  const hidden = 'pointer-events-none invisible opacity-0';
   return (
     <a
       ref={ref}
-      href={next ? `#${next.id}` : '#'}
-      inert={!visible}
-      className={`no-print fixed right-3 bottom-3 z-40 flex size-10 items-center justify-center rounded-[9px] bg-ink text-xl text-paper transition-opacity sm:hidden ${visible ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+      href={next ? `#${next.id}` : '#main'}
+      onClick={next ? undefined : toTop}
+      className={`no-print fixed right-3 bottom-3 z-40 flex size-10 items-center justify-center rounded-[9px] bg-ink text-xl text-paper transition-[opacity,visibility] ${shown ? '' : hidden} ${next ? 'sm:pointer-events-none sm:invisible sm:opacity-0' : ''}`}
     >
-      <span className="sr-only">Next section: {next?.label}</span>
-      <span aria-hidden="true">↓</span>
+      <span className="sr-only">{next ? `Next section: ${next.label}` : 'Back to top'}</span>
+      <span
+        aria-hidden="true"
+        className={`transition-transform duration-500 ease-[cubic-bezier(0.5,0,0.2,1.4)] motion-reduce:transition-none ${next ? '' : 'rotate-180'}`}
+      >
+        ↓
+      </span>
     </a>
   );
 }
