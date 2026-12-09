@@ -5,7 +5,7 @@ export const profile = {
   role: 'Practice Lead at YLD',
   headline: ['Engineering Leadership', 'People Development', 'TypeScript, AWS'],
   location: 'Exeter, UK',
-  siteUrl: 'https://joescho.uk',
+  siteUrl: 'https://joeschofield.vercel.app',
   links: {
     linkedin: 'https://www.linkedin.com/in/joescho/',
     github: 'https://github.com/JoeScho',
