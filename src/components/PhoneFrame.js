@@ -94,8 +94,8 @@ export default function PhoneFrame({ name, screenshots = [], demo }) {
       </div>
 
       <figcaption className="mt-5 flex flex-col items-center gap-3">
-        {!live && screenshots.length > 1 && (
-          <div className="flex gap-2">
+        {screenshots.length > 1 && (
+          <div className={`flex gap-2 ${live ? 'invisible' : ''}`}>
             {screenshots.map((s, i) => (
               <button
                 key={s.src}
@@ -108,8 +108,20 @@ export default function PhoneFrame({ name, screenshots = [], demo }) {
             ))}
           </div>
         )}
-        {!live && screenshots[index] && (
-          <p className="max-w-[18rem] text-center text-sm text-muted">{screenshots[index].alt}</p>
+        {screenshots.length > 0 && (
+          // Every caption sits in the same grid cell, so the block is always as tall as the
+          // longest one and switching screenshots never shifts the page.
+          <div className={`grid max-w-[18rem] text-center text-sm text-muted ${live ? 'invisible' : ''}`} aria-live="polite">
+            {screenshots.map((s, i) => (
+              <p
+                key={s.src}
+                aria-hidden={i !== index}
+                className={`col-start-1 row-start-1 transition-opacity duration-200 ${i === index ? 'opacity-100' : 'invisible opacity-0'}`}
+              >
+                {s.alt}
+              </p>
+            ))}
+          </div>
         )}
         {demo && (
           <div className="flex flex-col items-center gap-1">
