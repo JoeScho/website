@@ -1,4 +1,5 @@
 import Career from '../components/Career';
+import ContactForm from '../components/ContactForm';
 import Greeting from '../components/Greeting';
 import Location from '../components/Location';
 import Portrait from '../components/Portrait';
@@ -123,6 +124,13 @@ export default async function Home() {
             <li key={c}>{c}</li>
           ))}
         </ul>
+      </Section>
+
+      <Section id="contact" title="Get in touch">
+        <p className="-mt-4 mb-8 text-lg text-muted">
+          Hiring, a project, or a question about something on this page? Send me a message and I'll reply by email.
+        </p>
+        <ContactForm />
       </Section>
     </>
   );

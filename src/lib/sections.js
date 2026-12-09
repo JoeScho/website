@@ -4,6 +4,7 @@ export const sections = [
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 export const OPEN_PALETTE_EVENT = 'open-command-palette';
