@@ -8,7 +8,7 @@ import Projects from '../components/Projects';
 import { SkillFilterProvider } from '../components/SkillFilter';
 import Skills from '../components/Skills';
 import SocialLinks from '../components/SocialLinks';
-import { certifications, education, experience, highlights, profile, skills } from '../data/profile';
+import { certifications, education, experience, highlights, profile, skills, testimonials } from '../data/profile';
 import { formatRange } from '../lib/dates';
 
 // Refresh the npm download count once a day.
@@ -78,7 +78,7 @@ export default async function Home() {
         <p className="mt-8 text-lg sm:text-xl">
           <strong>Practice Lead</strong> at <strong>YLD</strong>, based in <Location label={profile.location} /> 🧑‍💻
         </p>
-        <p className="mt-2 text-muted">{profile.headline.join(' · ')}</p>
+        <p className="mt-3 max-w-xl text-balance text-muted">{profile.intro}</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
           <SocialLinks />
           <Link
@@ -123,11 +123,36 @@ export default async function Home() {
           <Career now={now} />
         </Section>
 
-        <Section id="projects" title="Things I've built" wide flush>
+        <Section id="recommendations" title="Recommendations">
+          <div className="space-y-10">
+            {testimonials.map((t) => (
+              <figure key={t.name}>
+                <blockquote className="border-l-2 border-accent pl-5 text-lg leading-relaxed">
+                  <p>{t.quote}</p>
+                </blockquote>
+                <figcaption className="mt-3 pl-5 text-sm text-muted">
+                  <span className="font-semibold text-ink">{t.name}</span>, {t.context}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-8 text-sm text-muted">
+            <a
+              href={`${profile.links.linkedin}details/recommendations/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-ink"
+            >
+              Full recommendations on LinkedIn
+            </a>
+          </p>
+        </Section>
+
+        <Section id="projects" title="Things I've built" wide flush band>
           <Projects downloads={downloads} />
         </Section>
 
-        <Section id="skills" title="Skills" band>
+        <Section id="skills" title="Skills">
           <p className="-mt-4 mb-8 text-muted">
             Select a skill to see the roles where I used it, or the project that shows it.
           </p>
@@ -135,7 +160,7 @@ export default async function Home() {
         </Section>
       </SkillFilterProvider>
 
-      <Section id="education" title="Education" flush>
+      <Section id="education" title="Education" band>
         {education.map((e) => (
           <div key={e.school}>
             <p className="text-sm tabular-nums text-muted">{formatRange(e.start, e.end)}</p>
@@ -155,7 +180,8 @@ export default async function Home() {
 
       <Section id="contact" title="Get in touch">
         <p className="-mt-4 mb-8 text-lg text-muted">
-          Hiring, a project, or a question about something on this page? Send me a message and I'll reply by email.
+          Want to talk about engineering leadership, mentoring, or something on this page? Send me a message and I'll
+          reply by email.
         </p>
         <ContactForm />
       </Section>
