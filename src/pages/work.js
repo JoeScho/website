@@ -1,4 +1,3 @@
-/* eslint-disable max-len */
 import React from 'react';
 import {
   Flex,
@@ -10,200 +9,150 @@ import {
   AccordionPanel,
   AccordionIcon,
   Tag,
+  TagCloseButton,
   Box,
+  Text,
   useColorModeValue,
   Input,
-  TagCloseButton,
 } from '@chakra-ui/react';
 import { matchSorter } from 'match-sorter';
-import workHistory, { tech as autocompleteOpts } from '../data/work';
+import workHistory, { tech } from '../data/work';
 import HeadingWithBackButton from '../components/HeadingWithBackButton';
 
-const autocompleteOptions = [...new Set(Object.values(autocompleteOpts))];
+const allTech = [...new Set(Object.values(tech))];
+const columnWidth = { base: '90%', md: '60%' };
+
+const getMatchingRoleIndexes = (searchTags) => workHistory
+  .map((role, index) => (searchTags.every((t) => role.tech.includes(t)) ? index : -1))
+  .filter((index) => index !== -1);
 
 export default function Work() {
   const tagHoverBackground = useColorModeValue('gray.300', 'gray.500');
 
   const [searchTags, setSearchTags] = React.useState([]);
-  const [matches, setMatches] = React.useState([]);
+  const [query, setQuery] = React.useState('');
+  const [expanded, setExpanded] = React.useState([]);
+
+  const suggestions = query.length > 1
+    ? matchSorter(allTech.filter((t) => !searchTags.includes(t)), query)
+    : [];
+
+  const updateTags = (tags) => {
+    setSearchTags(tags);
+    setExpanded(tags.length ? getMatchingRoleIndexes(tags) : []);
+  };
 
   const addTag = (tag) => {
-    if (!searchTags.includes(tag)) {
-      setSearchTags([...searchTags, tag]);
+    if (!searchTags.includes(tag)) updateTags([...searchTags, tag]);
+    setQuery('');
+  };
+
+  const removeTag = (tag) => updateTags(searchTags.filter((t) => t !== tag));
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'Backspace' && query === '' && searchTags.length) {
+      updateTags(searchTags.slice(0, -1));
+    } else if (event.key === 'Enter' && suggestions.length) {
+      event.preventDefault();
+      addTag(suggestions[0]);
     }
   };
 
-  const handleSubmit = (event) => {
-    const { value } = event.target;
-
-    if (event.keyCode === 8 && (!value || value === '')) {
-      setSearchTags(searchTags.slice(0, searchTags.length - 1));
-    }
-  };
-
-  const handleChange = (event) => {
-    const { value } = event.target;
-    // eslint-disable-next-line no-unused-expressions
-    value.length > 1
-      ? setMatches(matchSorter(autocompleteOptions, value))
-      : setMatches([]);
-  };
-
-  const removeTag = (tag) => {
-    setSearchTags(searchTags.filter((t) => t !== tag));
-  };
-
-  const renderTags = () => (
-    <Flex direction='row'>
-      {searchTags.map(
-        (tech) => <Tag
-          mx={1}
-          py={1}
-          mb={2}
-          cursor='pointer'
-          _hover={{
-            backgroundColor: tagHoverBackground,
-          }}
-          key={tech}
-        >
-          {tech}
-          <TagCloseButton onClick={() => removeTag(tech)} />
-        </Tag>,
-      )}
-    </Flex>
-  );
-
-  const getSelectedRoleIndexes = () => {
-    if (!searchTags.length) return [];
-
-    const selectedRoles = workHistory.filter((role) => {
-      let allMatched = true;
-
-      // eslint-disable-next-line consistent-return
-      searchTags.forEach((searchTag) => {
-        if (!role.tech.includes(searchTag)) {
-          allMatched = false;
-        }
-      });
-
-      return allMatched;
-    });
-
-    const selectedIndexes = [];
-
-    selectedRoles.map((role) => selectedIndexes.push(workHistory.indexOf(role)));
-
-    return selectedIndexes;
-  };
-
-  const clearInputField = () => {
-    document.getElementById('user-input').value = '';
-  };
+  const noMatches = searchTags.length > 0 && getMatchingRoleIndexes(searchTags).length === 0;
 
   return (
-    <Flex minHeight='90vh' mx="5%" alignItems='center' justifyContent='center' flexDirection='column'>
+    <Flex as="main" minHeight='90vh' mx="5%" alignItems='center' justifyContent='center' flexDirection='column'>
       <HeadingWithBackButton title='Work History' />
 
-      <Flex
-        width="60%"
-        borderBottom="1px"
-        mb={2}
-        flexDirection="row"
-        sx={{
-          '@media only screen and (max-width: 600px)': {
-            width: '90%',
-          },
-        }}
-      >
-        {renderTags()}
+      <Flex width={columnWidth} borderBottom="1px" mb={2} flexWrap="wrap" alignItems="center">
+        {searchTags.map((t) => (
+          <Tag mx={1} py={1} mb={2} key={t}>
+            {t}
+            <TagCloseButton aria-label={`Remove ${t}`} onClick={() => removeTag(t)} />
+          </Tag>
+        ))}
         <Input
-          id="user-input"
-          width="100%"
+          flex="1"
+          minWidth="150px"
           variant="unstyled"
+          aria-label="Filter roles by technology"
           placeholder={searchTags.length ? '' : "Search for technologies I've used. E.g. 'NodeJS'"}
-          onKeyDown={handleSubmit}
-          onChange={handleChange}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          onKeyDown={handleKeyDown}
           mb={2}
           ml={1}
         />
       </Flex>
-      <Flex width="60%" mb={2} flexDirection="row">
-        {matches.length > 0 && matches.map((match) => <Tag
-          mx={1}
-          mb={2}
-          cursor='pointer'
-          _hover={{
-            backgroundColor: tagHoverBackground,
-          }}
-          key={match}
-          onClick={() => {
-            addTag(match);
-            setMatches([]);
-            clearInputField();
-          }}
-        >{match}</Tag>)}
+
+      <Flex width={columnWidth} mb={2} flexWrap="wrap">
+        {suggestions.map((match) => (
+          <Tag
+            as="button"
+            type="button"
+            mx={1}
+            mb={2}
+            cursor='pointer'
+            _hover={{ backgroundColor: tagHoverBackground }}
+            key={match}
+            onClick={() => addTag(match)}
+          >
+            {match}
+          </Tag>
+        ))}
       </Flex>
 
+      {noMatches && (
+        <Text mb={4}>No roles use all of those together. Try removing a tag.</Text>
+      )}
+
       <Accordion
-        width="60%"
+        width={columnWidth}
         mb={30}
         allowMultiple
-        {...(searchTags.length ? { index: getSelectedRoleIndexes() } : {})}
-        sx={{
-          '@media only screen and (max-width: 600px)': {
-            width: '90%',
-          },
-        }}
+        index={expanded}
+        onChange={setExpanded}
       >
-        {
-          workHistory.map((role) => (
-            <AccordionItem key={`${role.title}${role.company}`} >
-              <h2>
-                <AccordionButton key={role.title}>
-                  <Box flex="1" textAlign="left" mr={5}>
-                    <strong>{role.title}</strong> @ {role.company}
-                  </Box>
-                  <Tag
-                    marginLeft='auto'
-                    py={1}
-                    sx={{
-                      '@media only screen and (max-width: 600px)': {
-                        width: '30%',
-                      },
-                    }}
-                  >
-                    {role.date}
-                  </Tag>
-                  <AccordionIcon />
-                </AccordionButton>
-              </h2>
+        {workHistory.map((role) => (
+          <AccordionItem key={`${role.title}${role.company}${role.date}`}>
+            <h2>
+              <AccordionButton>
+                <Box flex="1" textAlign="left" mr={5}>
+                  <strong>{role.title}</strong> @ {role.company}
+                </Box>
+                <Tag marginLeft='auto' py={1} width={{ base: '30%', md: 'auto' }}>
+                  {role.date}
+                </Tag>
+                <AccordionIcon />
+              </AccordionButton>
+            </h2>
 
-              <AccordionPanel pb={4}>
-                <UnorderedList mb={4}>
-                  {role.description.map(
-                    (description) => <ListItem key={description}>{description}</ListItem>,
-                  )}
-                </UnorderedList>
-                {role.tech.map(
-                  (tech) => <Tag
+            <AccordionPanel pb={4}>
+              <UnorderedList mb={4}>
+                {role.description.map(
+                  (description) => <ListItem key={description}>{description}</ListItem>,
+                )}
+              </UnorderedList>
+              {role.tech.map((t) => {
+                const selected = searchTags.includes(t);
+                return (
+                  <Tag
                     mx={1}
                     mb={2}
                     cursor='pointer'
-                    _hover={{
-                      backgroundColor: tagHoverBackground,
-                    }}
-                    key={tech}
-                    backgroundColor={searchTags.includes(tech) ? tagHoverBackground : ''}
-                    onClick={() => addTag(tech)}
+                    _hover={{ backgroundColor: tagHoverBackground }}
+                    key={t}
+                    backgroundColor={selected ? tagHoverBackground : undefined}
+                    onClick={() => (selected ? removeTag(t) : addTag(t))}
                   >
-                    {tech}
-                    {searchTags.includes(tech) && <TagCloseButton onClick={() => removeTag(tech)} />}
-                  </Tag>,
-                )}
-              </AccordionPanel>
-            </AccordionItem>
-          ))
-        }
+                    {t}
+                    {selected && <TagCloseButton aria-label={`Remove ${t}`} />}
+                  </Tag>
+                );
+              })}
+            </AccordionPanel>
+          </AccordionItem>
+        ))}
       </Accordion>
     </Flex>
   );

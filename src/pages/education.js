@@ -20,9 +20,9 @@ import {
 import educationHistory from '../data/education';
 import HeadingWithBackButton from '../components/HeadingWithBackButton';
 
-export default function Work() {
+export default function Education() {
   return (
-    <Flex minH='90vh' mx="5%" alignItems='center' justifyContent='center' flexDirection='column'>
+    <Flex as="main" minH='90vh' mx="5%" alignItems='center' justifyContent='center' flexDirection='column'>
       <HeadingWithBackButton title='Education History' />
 
       <Accordion
@@ -36,7 +36,7 @@ export default function Work() {
         }}>
         {
           educationHistory.map((education) => (
-            <AccordionItem key={education.level}>
+            <AccordionItem key={`${education.level}${education.school}`}>
               <h2>
                 <AccordionButton>
                   <Box flex="1" textAlign="left" mr={5}>
@@ -58,11 +58,13 @@ export default function Work() {
               </h2>
 
               <AccordionPanel pb={4}>
-                <UnorderedList>
-                  {education.description.map(
-                    (description) => <ListItem key={description}>{description}</ListItem>,
-                  )}
-                </UnorderedList>
+                {education.description.length > 0 && (
+                  <UnorderedList>
+                    {education.description.map(
+                      (description) => <ListItem key={description}>{description}</ListItem>,
+                    )}
+                  </UnorderedList>
+                )}
 
                 <Table mt='5' size='sm'>
                   <Thead>

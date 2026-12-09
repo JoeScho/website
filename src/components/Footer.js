@@ -10,38 +10,44 @@ import {
   useColorModeValue,
 } from '@chakra-ui/react';
 
+const links = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/joescho/', icon: faLinkedin },
+  { label: 'GitHub', href: 'https://github.com/JoeScho', icon: faGithub },
+  { label: 'Medium', href: 'https://medium.com/@joescho', icon: faMedium },
+];
+
 const Footer = () => {
   const { toggleColorMode, colorMode } = useColorMode();
   const footerBackground = useColorModeValue('gray.100', 'gray.700');
 
   return (
-    <Flex height="10vh" alignItems="center" justifyContent="center" bgColor={footerBackground}>
-      <a href="https://www.linkedin.com/in/joescho/" target="_blank" >
+    <Flex
+      as="footer"
+      position="relative"
+      minHeight="10vh"
+      alignItems="center"
+      justifyContent="center"
+      gap={4}
+      bgColor={footerBackground}
+    >
+      {links.map(({ label, href, icon }) => (
         <IconButton
-          icon={<FontAwesomeIcon icon={faLinkedin} size="3x" />}
-          backgroundColor={footerBackground}
+          key={label}
+          as="a"
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={label}
+          variant="ghost"
+          size="lg"
+          icon={<FontAwesomeIcon icon={icon} size="2x" />}
         />
-      </a>
-      <a href="https://github.com/JoeScho" target="_blank" style={{ margin: 10 }} >
+      ))}
+      <Box position="absolute" right="2%">
         <IconButton
-          icon={<FontAwesomeIcon icon={faGithub} size="3x" />}
-          backgroundColor={footerBackground}
-        />
-      </a>
-      <a href="https://medium.com/@joescho" target="_blank" >
-        <IconButton
-          icon={<FontAwesomeIcon icon={faMedium} size="3x" />}
-          backgroundColor={footerBackground}
-        />
-      </a>
-      <Box position='absolute' right='2%'>
-
-        <IconButton
-          icon={colorMode === 'light'
-            ? <FontAwesomeIcon icon={faSun} />
-            : <FontAwesomeIcon icon={faMoon} />
-          }
-          backgroundColor={footerBackground}
+          aria-label={colorMode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          icon={<FontAwesomeIcon icon={colorMode === 'light' ? faSun : faMoon} />}
+          variant="ghost"
           onClick={toggleColorMode}
           size="sm"
         />
