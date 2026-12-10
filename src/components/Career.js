@@ -326,6 +326,25 @@ export default function Career({ title, now }) {
         </ol>
       ) : (
         <>
+          {/* The carousel below shows one role at a time and hides the rest from assistive
+              tech, so screen readers and browser agents get every role here as plain text.
+              Nothing in it is focusable, so keyboard users don't tab into invisible content. */}
+          <ol className="sr-only" aria-label="Every role, newest first">
+            {experience.map((r) => (
+              <li key={r.id}>
+                <p>
+                  {r.title} at {r.company}, {formatRange(r.start, r.end)}, {r.location}.
+                </p>
+                {r.summary && <p>{r.summary}</p>}
+                <ul>
+                  {r.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+                <p>Skills: {r.skills.join(', ')}.</p>
+              </li>
+            ))}
+          </ol>
           <div className="sticky top-0 z-20 -mx-6 bg-paper-raised/90 px-6 pb-4 pt-16 backdrop-blur-md">
             <div ref={trackRef} className="relative select-none">
               <div className="relative h-16">
