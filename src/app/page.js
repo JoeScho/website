@@ -186,7 +186,7 @@ export default async function Home() {
           </p>
         </Section>
 
-        <Section id="projects" title="Things I've built" wide flush band>
+        <Section id="projects" title="Things I've built" wide band>
           <Projects downloads={downloads} />
         </Section>
 

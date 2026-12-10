@@ -1,31 +1,48 @@
 import { projects } from '../data/projects';
+import Expandable from './Expandable';
 import GameFrame from './GameFrame';
 import IpPlayground from './IpPlayground';
 import PhoneFrame from './PhoneFrame';
 import Squiggle from './Squiggle';
 
+// Each project shows its name, tagline, tech and links. The full description and the
+// demo (phone mockup, game or playground) fold away under "Read more and try it", so
+// the section stays short but nothing interactive is lost.
 export default function Projects({ downloads }) {
   return (
     <div>
       {projects.map((p, i) => {
-        const text = (
-          <>
+        const id = `project-${p.id}`;
+        const description = (
+          <div className="space-y-3 leading-relaxed text-ink/85">
+            {p.description.map((d) => (
+              <p key={d}>{d}</p>
+            ))}
+            {p.private && <p className="text-sm text-muted">The code is private, but the demo is public.</p>}
+          </div>
+        );
+        const demo = p.playground ? (
+          <IpPlayground downloads={downloads} />
+        ) : p.wide ? (
+          <GameFrame name={p.name} screenshots={p.screenshots} demo={p.demo} />
+        ) : (
+          <PhoneFrame name={p.name} screenshots={p.screenshots} demo={p.demo} />
+        );
+
+        return (
+          <article key={p.id} id={id} className="scroll-mt-24">
+            {i > 0 && <Squiggle className="mx-auto my-12 block sm:my-16" />}
             <p className="text-sm tabular-nums text-muted">{String(i + 1).padStart(2, '0')}</p>
-            <h3 className="display mt-1 text-4xl sm:text-5xl">{p.name}</h3>
-            <p className="mt-3 text-xl font-medium leading-snug">{p.tagline}</p>
-            <div className="mt-4 space-y-3 leading-relaxed text-ink/85">
-              {p.description.map((d) => (
-                <p key={d}>{d}</p>
-              ))}
-            </div>
-            <ul className="mt-5 flex flex-wrap gap-1.5">
+            <h3 className="display mt-1 text-3xl sm:text-4xl">{p.name}</h3>
+            <p className="mt-2 max-w-2xl text-lg font-medium leading-snug">{p.tagline}</p>
+            <ul className="mt-4 flex flex-wrap gap-1.5">
               {p.tech.map((t) => (
                 <li key={t} className="rounded-full bg-ink/5 px-2.5 py-0.5 text-xs text-muted">
                   {t}
                 </li>
               ))}
             </ul>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
+            <div className="mt-4 flex flex-wrap items-center gap-4">
               {p.links.map((l) => (
                 <a
                   key={l.href}
@@ -37,45 +54,26 @@ export default function Projects({ downloads }) {
                   {l.label} ↗
                 </a>
               ))}
-              {p.private && <span className="text-sm text-muted">The code is private, but the demo is public.</span>}
-            </div>
-          </>
-        );
-
-        // Every other project sits on a raised band that runs the full width of the window.
-        // The top padding is 12px more than the bottom so the squiggle, whose top edge sits on
-        // the line between projects, is centred in the gap.
-        const band = `relative pt-[70px] pb-[58px] first:pt-0 sm:pt-[86px] sm:pb-[74px] sm:first:pt-0 ${i % 2 ? 'band' : ''}`;
-        const squiggle = i > 0 && <Squiggle className="absolute left-1/2 top-0 -translate-x-1/2" />;
-
-        // A landscape game gets the full width: text above, the screen below.
-        if (p.wide) {
-          return (
-            <article key={p.id} id={`project-${p.id}`} className={band}>
-              {squiggle}
-              <div className="max-w-2xl">{text}</div>
-              <div className="mt-10">
-                <GameFrame name={p.name} screenshots={p.screenshots} demo={p.demo} />
-              </div>
-            </article>
-          );
-        }
-
-        return (
-          <article
-            key={p.id}
-            id={`project-${p.id}`}
-            className={`grid grid-cols-1 items-start gap-10 md:grid-cols-2 md:gap-16 ${band}`}
-          >
-            {squiggle}
-            <div className={i % 2 ? 'md:order-2' : ''}>{text}</div>
-            <div className={`flex justify-center ${i % 2 ? 'md:order-1' : ''}`}>
-              {p.playground ? (
-                <IpPlayground downloads={downloads} />
-              ) : (
-                <PhoneFrame name={p.name} screenshots={p.screenshots} demo={p.demo} />
+              {p.playground && downloads && (
+                <span className="text-sm text-muted">
+                  <strong className="text-accent">{downloads.toLocaleString('en-GB')}</strong> downloads in the last
+                  month
+                </span>
               )}
             </div>
+            <Expandable label="Read more and try it" className="mt-6" openFor={id}>
+              {p.wide ? (
+                <div className="pb-8 pt-2">
+                  <div className="max-w-2xl">{description}</div>
+                  <div className="mt-8">{demo}</div>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 items-start gap-10 pb-8 pt-2 md:grid-cols-2 md:gap-16">
+                  {description}
+                  <div className="flex justify-center">{demo}</div>
+                </div>
+              )}
+            </Expandable>
           </article>
         );
       })}
