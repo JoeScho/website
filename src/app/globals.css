@@ -170,6 +170,18 @@ main:has(> section.band:last-child) + footer {
   transition: stroke-dashoffset 0.15s ease-out 2.35s;
 }
 
+/* The phone top bar (TopBar.js): solid behind the logo and controls, then a fade.
+   Registering the colour lets it animate between sections; a gradient alone can't. */
+@property --top-bar {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+.top-bar {
+  background: linear-gradient(to bottom, var(--top-bar) 60px, transparent);
+  transition: --top-bar 200ms ease;
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }
