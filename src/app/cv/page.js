@@ -34,7 +34,7 @@ export default function CV() {
         </p>
         <p className="mt-1 font-mono text-xs text-muted print:text-black/70">
           {profile.location} · linkedin.com/in/joescho · github.com/JoeScho · medium.com/@joescho ·{' '}
-          {profile.siteUrl.replace(/^https:\/\//, '')}
+          {profile.siteUrl.replace(/^https:\/\/(www\.)?/, '')}
         </p>
       </header>
 
