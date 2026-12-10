@@ -106,16 +106,18 @@ export default function Greeting() {
       return { ...s, deleting: true };
     });
 
-  // One line above the name. It reserves two lines on small screens so filling it in
-  // after hydration doesn't push the page down. Screen readers get the whole word
-  // rather than each keystroke.
+  // One line above the name. On narrow screens it breaks before the adjective, so the
+  // word always starts the second line instead of hopping between lines as it types
+  // and deletes; the two lines are reserved so filling it in after hydration doesn't
+  // push the page down. Screen readers get the whole word rather than each keystroke.
   return (
-    <p className="min-h-[3.5rem] text-lg text-muted sm:min-h-0 sm:text-xl">
+    <p className="min-h-12 text-base text-muted sm:min-h-14 sm:text-xl md:min-h-0">
       <span className="font-semibold text-ink">Good {state?.time ?? 'day'}!</span>
       {state && (
         <>
           {' '}
           I hope you&apos;re having {article(state.target)}{' '}
+          <br className="md:hidden" />
           <button type="button" onClick={next} title="Pick another word" className="font-semibold text-ink">
             <span className="sr-only">{state.target}</span>
             <span aria-hidden="true">
