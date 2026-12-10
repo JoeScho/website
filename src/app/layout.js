@@ -7,6 +7,7 @@ import Controls from '../components/Controls';
 import Footer from '../components/Footer';
 import HomeLogo from '../components/HomeLogo';
 import ScrollButton from '../components/ScrollButton';
+import TopBar from '../components/TopBar';
 import { profile } from '../data/profile';
 import { themeScript } from '../lib/theme';
 
@@ -52,6 +53,7 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
+        <TopBar />
         <HomeLogo />
         <Controls />
         <main id="main">{children}</main>
