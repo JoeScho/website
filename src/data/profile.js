@@ -7,7 +7,7 @@ export const profile = {
   intro:
     "I lead around 30 engineers working in YLD's client teams. Before that I was Tech Lead of Dunelm's micro-frontend and experimentation platform.",
   location: 'Exeter, UK',
-  siteUrl: 'https://joeschofield.vercel.app',
+  siteUrl: 'https://www.joescho.co.uk',
   links: {
     linkedin: 'https://www.linkedin.com/in/joescho/',
     github: 'https://github.com/JoeScho',

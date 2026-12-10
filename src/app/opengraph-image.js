@@ -100,7 +100,7 @@ export default function Image() {
           color: muted,
         }}
       >
-        {new URL(profile.siteUrl).host}
+        {new URL(profile.siteUrl).host.replace(/^www\./, '')}
       </div>
     </div>,
     {
