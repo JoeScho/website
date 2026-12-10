@@ -1,15 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 // A pill outline with a calm wavy edge, like the squiggles between projects, sized to a
-// width × height box. The ripples drift round the edge, one ripple every 2.5s, by
-// morphing between a few phases of the same path. Still with reduced motion.
+// width × height box. While its button is hovered or focused the ripples drift round
+// the edge, one ripple every 2.5s. Still with reduced motion.
 const AMP = 2; // ripple depth either side of the edge
 const INSET = 4; // keeps the ripples and stroke inside the box
 const SPACING = 20; // roughly the distance between ripples
 const POINTS = 180;
-const FRAMES = 8;
+const PERIOD = 2500; // ms for the ripples to move one ripple along
 
 function outline(width, height, phase) {
   const r = (height - 2 * INSET) / 2;
@@ -45,18 +45,47 @@ function outline(width, height, phase) {
 }
 
 export default function WavyOutline({ width, height, className = '' }) {
-  const [still, setStill] = useState(true);
-  useEffect(() => {
-    setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }, []);
+  const path = useRef(null);
 
-  const frames = Array.from({ length: FRAMES + 1 }, (_, i) => outline(width, height, (2 * Math.PI * i) / FRAMES));
+  // Ripple while the button (the svg's parent) is hovered or focused, and stop where it
+  // is on leaving, so it never snaps back.
+  useEffect(() => {
+    const el = path.current;
+    const button = el?.closest('svg')?.parentElement;
+    if (!el || !button || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let phase = 0;
+    let frame = 0;
+    let last = 0;
+    const step = (t) => {
+      phase += ((t - (last || t)) / PERIOD) * 2 * Math.PI;
+      last = t;
+      el.setAttribute('d', outline(width, height, phase));
+      frame = requestAnimationFrame(step);
+    };
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(step);
+    };
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      last = 0;
+    };
+    const events = [
+      ['pointerenter', start],
+      ['pointerleave', stop],
+      ['focus', start],
+      ['blur', stop],
+    ];
+    for (const [name, fn] of events) button.addEventListener(name, fn);
+    return () => {
+      stop();
+      for (const [name, fn] of events) button.removeEventListener(name, fn);
+    };
+  }, [width, height]);
 
   return (
     <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" className="absolute inset-0 size-full">
-      <path d={frames[0]} className={className} strokeWidth="2" strokeLinejoin="round">
-        {!still && <animate attributeName="d" values={frames.join(';')} dur="2.5s" repeatCount="indefinite" />}
-      </path>
+      <path ref={path} d={outline(width, height, 0)} className={className} strokeWidth="2" strokeLinejoin="round" />
     </svg>
   );
 }
