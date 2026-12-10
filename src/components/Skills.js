@@ -1,5 +1,6 @@
 'use client';
 
+import { featuredSkills } from '../data/profile';
 import { skillGroups } from '../lib/skills';
 import { useSkillFilter } from './SkillFilter';
 
@@ -59,5 +60,23 @@ export default function Skills() {
         </div>
       ))}
     </div>
+  );
+}
+
+const allSkills = skillGroups.flatMap((g) => g.items);
+
+export function FeaturedSkills() {
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {featuredSkills.map((name) => {
+        const item = allSkills.find((s) => s.name === name);
+        if (!item) throw new Error(`Featured skill "${name}" is not in the skills list`);
+        return (
+          <li key={name}>
+            <SkillLink item={item} />
+          </li>
+        );
+      })}
+    </ul>
   );
 }

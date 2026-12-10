@@ -149,6 +149,19 @@ const YLD_2026 = 'yld-engineer-2026';
 const PRACTICE_LEAD = 'yld-practice-lead';
 const aws = (name, roles = [DAZN]) => ({ name, tag: `AWS ${name}`, roles });
 
+// The strongest few, shown above the full list (which starts collapsed). Names must match
+// entries in `skills` below.
+export const featuredSkills = [
+  'Engineering Management',
+  'Technical Leadership',
+  'Coaching',
+  'TypeScript',
+  'React',
+  'Node.js',
+  'Micro-frontend architecture',
+  'Serverless',
+];
+
 export const skills = [
   {
     group: 'Leadership',

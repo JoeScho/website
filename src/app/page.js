@@ -6,11 +6,12 @@ import Location from '../components/Location';
 import Portrait from '../components/Portrait';
 import Projects from '../components/Projects';
 import { SkillFilterProvider } from '../components/SkillFilter';
-import Skills from '../components/Skills';
+import Skills, { FeaturedSkills } from '../components/Skills';
 import SocialLinks from '../components/SocialLinks';
 import { certifications, education, experience, profile, skills, testimonials } from '../data/profile';
 import { writing } from '../data/writing';
 import { formatMonth, formatRange } from '../lib/dates';
+import { skillGroups } from '../lib/skills';
 
 // Refresh the npm download count once a day.
 export const revalidate = 86400;
@@ -60,6 +61,48 @@ const Section = ({ id, title, wide = false, band = false, flush = false, childre
     {children}
   </section>
 );
+
+// One post in the Writing section: date and blog, linked title, one-line summary.
+const Post = ({ post }) => (
+  <article>
+    <p className="text-sm tabular-nums text-muted">
+      {formatMonth(post.date)} · {post.blog}
+    </p>
+    <h3 className="mt-1 text-xl font-bold tracking-tight">
+      <a
+        href={post.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline decoration-line underline-offset-4 transition hover:decoration-accent"
+      >
+        {post.title}
+      </a>
+    </h3>
+    <p className="mt-1 text-lg leading-relaxed">{post.summary}</p>
+  </article>
+);
+
+// A closed-by-default area with a full-width row to open it. The contents are still in
+// the HTML, so search engines and AI readers see them without opening anything.
+const Expandable = ({ label, className = '', children }) => (
+  <details className={`group border-y border-line ${className}`}>
+    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg [&::-webkit-details-marker]:hidden">
+      <span className="font-semibold">{label}</span>
+      <span
+        aria-hidden="true"
+        className="text-muted transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+      >
+        ↓
+      </span>
+    </summary>
+    {children}
+  </details>
+);
+
+const skillCount = skillGroups.reduce((n, g) => n + g.items.length, 0);
+
+// The newest post is always shown; the rest fold away under it.
+const older = writing.slice(1);
 
 export default async function Home() {
   const downloads = await getDownloads();
@@ -147,27 +190,19 @@ export default async function Home() {
         </Section>
 
         <Section id="writing" title="Writing">
-          <ul className="space-y-8">
-            {writing.map((w) => (
-              <li key={w.id}>
-                <p className="text-sm tabular-nums text-muted">
-                  {formatMonth(w.date)} · {w.blog}
-                </p>
-                <h3 className="mt-1 text-xl font-bold tracking-tight">
-                  <a
-                    href={w.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline decoration-line underline-offset-4 transition hover:decoration-accent"
-                  >
-                    {w.title}
-                  </a>
-                </h3>
-                <p className="mt-1 text-lg leading-relaxed">{w.summary}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-sm text-muted">
+          <Post post={writing[0]} />
+          {older.length > 0 && (
+            <Expandable label={`See ${older.length} more ${older.length === 1 ? 'post' : 'posts'}`} className="mt-8">
+              <ul className="space-y-8 pb-8 pt-3">
+                {older.map((w) => (
+                  <li key={w.id}>
+                    <Post post={w} />
+                  </li>
+                ))}
+              </ul>
+            </Expandable>
+          )}
+          <p className="mt-6 text-sm text-muted">
             <a
               href={profile.links.medium}
               target="_blank"
@@ -180,10 +215,15 @@ export default async function Home() {
         </Section>
 
         <Section id="skills" title="Skills" band>
-          <p className="-mt-4 mb-8 text-muted">
-            Select a skill to see the roles where I used it, or the project that shows it.
-          </p>
-          <Skills />
+          <FeaturedSkills />
+          <Expandable label={`See all ${skillCount} skills`} className="mt-8">
+            <p className="pb-6 pt-1 text-muted">
+              Select a skill to see the roles where I used it, or the project that shows it.
+            </p>
+            <div className="pb-8">
+              <Skills />
+            </div>
+          </Expandable>
         </Section>
       </SkillFilterProvider>
 
