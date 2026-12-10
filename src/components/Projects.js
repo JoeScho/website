@@ -60,7 +60,7 @@ export default function Projects({ downloads }) {
           <article
             key={p.id}
             id={`project-${p.id}`}
-            className={`grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16 ${band}`}
+            className={`grid grid-cols-1 items-start gap-10 md:grid-cols-2 md:gap-16 ${band}`}
           >
             <div className={i % 2 ? 'md:order-2' : ''}>{text}</div>
             <div className={`flex justify-center ${i % 2 ? 'md:order-1' : ''}`}>
