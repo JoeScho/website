@@ -1,7 +1,23 @@
-// Side projects. Descriptions are drawn from each project's README; health details are
-// kept general on purpose.
+// Side projects, in the order shown. get-ip-range leads because it has real outside users.
+// Descriptions are drawn from each project's README; health details are kept general on
+// purpose.
 
 export const projects = [
+  {
+    id: 'get-ip-range',
+    name: 'get-ip-range',
+    tagline:
+      'An npm package that turns CIDR notation, a range, or two IP addresses into the list of addresses between them.',
+    description: [
+      'Works with IPv4 and IPv6, including shorthand IPv6. It throws if a range holds more than 10,000 addresses, and that limit can be changed per call.',
+    ],
+    tech: ['TypeScript', 'Node.js', 'npm', 'Open source'],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/JoeScho/get-ip-range' },
+      { label: 'npm', href: 'https://www.npmjs.com/package/get-ip-range' },
+    ],
+    playground: true,
+  },
   {
     id: 'schoceries',
     name: 'Schoceries',
@@ -124,20 +140,5 @@ export const projects = [
     ],
     demo: { url: 'https://watsonator.vercel.app/' },
     wide: true,
-  },
-  {
-    id: 'get-ip-range',
-    name: 'get-ip-range',
-    tagline:
-      'An npm package that turns CIDR notation, a range, or two IP addresses into the list of addresses between them.',
-    description: [
-      'Works with IPv4 and IPv6, including shorthand IPv6. It throws if a range holds more than 10,000 addresses, and that limit can be changed per call.',
-    ],
-    tech: ['TypeScript', 'Node.js', 'npm', 'Open source'],
-    links: [
-      { label: 'GitHub', href: 'https://github.com/JoeScho/get-ip-range' },
-      { label: 'npm', href: 'https://www.npmjs.com/package/get-ip-range' },
-    ],
-    playground: true,
   },
 ];
