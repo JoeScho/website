@@ -132,9 +132,12 @@ export default async function Home() {
             View CV
           </Link>
         </div>
-        <a id="hero-arrow" href="#about" className="mt-16 text-sm text-muted transition hover:text-ink">
+        <a id="hero-arrow" href="#about" className="mt-16 animate-bounce rounded-full motion-reduce:animate-none">
           <span className="sr-only">Scroll to About</span>
-          <span className="block animate-bounce text-2xl motion-reduce:animate-none" aria-hidden="true">
+          <span
+            className="grid size-11 place-items-center rounded-full border border-line bg-paper-raised text-lg transition hover:border-ink"
+            aria-hidden="true"
+          >
             ↓
           </span>
         </a>
