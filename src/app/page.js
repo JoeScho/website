@@ -41,7 +41,7 @@ const jsonLd = {
   url: profile.siteUrl,
   sameAs: Object.values(profile.links),
   image: `${profile.siteUrl}/joe.jpg`,
-  description: profile.about[0],
+  description: profile.intro,
   hasOccupation: { '@type': 'Occupation', name: 'Practice Lead', skills: profile.headline.join(', ') },
   knowsAbout: skills.flatMap(({ group, items }) =>
     items.map((i) => `${group === 'AWS' ? 'AWS ' : ''}${typeof i === 'string' ? i : i.name}`),
