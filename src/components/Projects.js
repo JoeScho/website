@@ -3,6 +3,25 @@ import GameFrame from './GameFrame';
 import IpPlayground from './IpPlayground';
 import PhoneFrame from './PhoneFrame';
 
+// A short wavy rule between projects, in the accent blue of the greeting's underline.
+const Squiggle = () => (
+  <svg
+    viewBox="0 0 72 12"
+    width="72"
+    height="12"
+    aria-hidden="true"
+    className="absolute left-1/2 top-0 -translate-x-1/2 text-accent"
+  >
+    <path
+      d="M2 6 q 7 -6 14 0 t 14 0 t 14 0 t 14 0 t 14 0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
 export default function Projects({ downloads }) {
   return (
     <div>
@@ -42,12 +61,16 @@ export default function Projects({ downloads }) {
         );
 
         // Every other project sits on a raised band that runs the full width of the window.
-        const band = `py-16 first:pt-0 sm:py-20 sm:first:pt-0 ${i % 2 ? 'band' : ''}`;
+        // The top padding is 12px more than the bottom so the squiggle, whose top edge sits on
+        // the line between projects, is centred in the gap.
+        const band = `relative pt-[70px] pb-[58px] first:pt-0 sm:pt-[86px] sm:pb-[74px] sm:first:pt-0 ${i % 2 ? 'band' : ''}`;
+        const squiggle = i > 0 && <Squiggle />;
 
         // A landscape game gets the full width: text above, the screen below.
         if (p.wide) {
           return (
             <article key={p.id} id={`project-${p.id}`} className={band}>
+              {squiggle}
               <div className="max-w-2xl">{text}</div>
               <div className="mt-10">
                 <GameFrame name={p.name} screenshots={p.screenshots} demo={p.demo} />
@@ -62,6 +85,7 @@ export default function Projects({ downloads }) {
             id={`project-${p.id}`}
             className={`grid grid-cols-1 items-start gap-10 md:grid-cols-2 md:gap-16 ${band}`}
           >
+            {squiggle}
             <div className={i % 2 ? 'md:order-2' : ''}>{text}</div>
             <div className={`flex justify-center ${i % 2 ? 'md:order-1' : ''}`}>
               {p.playground ? (
