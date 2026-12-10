@@ -124,6 +124,7 @@ export default async function Home() {
         <p className="mt-8 text-lg sm:text-xl">
           <strong>Practice Lead</strong> at <strong>YLD</strong>, based in <Location label={profile.location} /> 🧑‍💻
         </p>
+        <p className="mt-3 max-w-xl text-balance text-muted">{profile.hook}</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
           <SocialLinks />
           <Link

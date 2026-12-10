@@ -6,6 +6,8 @@ export const profile = {
   headline: ['Engineering Leadership', 'People Development', 'TypeScript, AWS'],
   intro:
     "I lead around 30 engineers working in YLD's client teams. Before that I was Tech Lead of Dunelm's micro-frontend and experimentation platform.",
+  // One line under the role in the hero: what sets this site apart.
+  hook: 'I look after around 30 engineers and still build software in my spare time.',
   location: 'Exeter, UK',
   siteUrl: 'https://www.joescho.co.uk',
   links: {
