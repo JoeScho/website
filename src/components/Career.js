@@ -102,6 +102,13 @@ function StudyPanel({ study }) {
   );
 }
 
+// "2017–2021", "2026" or "2026–now" for the role list.
+const yearSpan = (start, end) => {
+  const from = start.slice(0, 4);
+  const to = end ? end.slice(0, 4) : 'now';
+  return from === to ? from : `${from}–${to}`;
+};
+
 export default function Career({ title, now }) {
   const { skill, setSkill } = useSkillFilter();
   const min = toIndex(education[0].start);
@@ -326,6 +333,34 @@ export default function Career({ title, now }) {
         </ol>
       ) : (
         <>
+          {/* Every role at a glance, newest first; picking one glides the timeline to it.
+              Screen readers get the full roles from the list after this one. */}
+          <ul
+            className="mb-8 grid gap-x-8 sm:grid-flow-col sm:grid-cols-2"
+            style={{ gridTemplateRows: `repeat(${Math.ceil(work.length / 2)}, auto)` }}
+            aria-label="Jump to a role"
+          >
+            {work.map((r) => {
+              const active = r === role;
+              const dim = skill && !skill.roles.includes(r.id);
+              return (
+                <li key={r.id}>
+                  <button
+                    type="button"
+                    onClick={() => goTo(r.s)}
+                    aria-current={active ? 'true' : undefined}
+                    className={`flex w-full items-baseline justify-between gap-3 border-b border-line py-2 text-left transition ${dim ? 'opacity-40' : ''} ${active ? 'text-accent' : 'hover:text-accent'}`}
+                  >
+                    <span>
+                      <span className="font-semibold">{r.title}</span>{' '}
+                      <span className={active ? '' : 'text-muted'}>{r.company}</span>
+                    </span>
+                    <span className="shrink-0 text-sm tabular-nums text-muted">{yearSpan(r.start, r.end)}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
           {/* The carousel below shows one role at a time and hides the rest from assistive
               tech, so screen readers and browser agents get every role here as plain text.
               Nothing in it is focusable, so keyboard users don't tab into invisible content. */}
