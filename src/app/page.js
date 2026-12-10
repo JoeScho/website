@@ -62,6 +62,21 @@ const Section = ({ id, title, wide = false, band = false, flush = false, childre
   </section>
 );
 
+// The hero arrow: a straight down arrow in a plain accent-blue circle.
+const HeroArrow = () => (
+  <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" className="text-ink">
+    <circle cx="24" cy="24" r="22.5" fill="none" stroke="var(--accent)" strokeWidth="2" />
+    <path
+      d="M24 14 L24 34 M18.5 28.5 L24 34 L29.5 28.5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 // One post in the Writing section: date and blog, linked title, one-line summary.
 const Post = ({ post }) => (
   <article>
@@ -133,12 +148,7 @@ export default async function Home() {
         </div>
         <a id="hero-arrow" href="#about" className="mt-16 animate-bounce rounded-full motion-reduce:animate-none">
           <span className="sr-only">Scroll to About</span>
-          <span
-            className="grid size-11 place-items-center rounded-full border border-line bg-paper-raised text-lg transition hover:border-ink"
-            aria-hidden="true"
-          >
-            ↓
-          </span>
+          <HeroArrow />
         </a>
       </header>
 

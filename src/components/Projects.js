@@ -4,20 +4,21 @@ import IpPlayground from './IpPlayground';
 import PhoneFrame from './PhoneFrame';
 
 // A short wavy rule between projects, in the accent blue of the greeting's underline.
+// The wave drifts sideways and its ends fade out.
 const Squiggle = () => (
   <svg
     viewBox="0 0 72 12"
     width="72"
     height="12"
     aria-hidden="true"
-    className="absolute left-1/2 top-0 -translate-x-1/2 text-accent"
+    className="squiggle absolute left-1/2 top-0 -translate-x-1/2 text-accent"
   >
+    {/* Longer than the box by a wavelength each side, so it can slide (see .squiggle). */}
     <path
-      d="M2 6 q 7 -6 14 0 t 14 0 t 14 0 t 14 0 t 14 0"
+      d="M-28 6 q 7 -6 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0"
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
-      strokeLinecap="round"
     />
   </svg>
 );
