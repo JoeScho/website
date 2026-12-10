@@ -22,14 +22,6 @@ export const profile = {
     "I lead with a strong focus on wellbeing. My Level 2 counselling qualification shapes how I run coaching conversations: I listen closely, ask open questions and help people reach their own answers instead of handing them mine. I build psychologically safe teams where people raise problems early and the workload is honest, because that's what lets teams deliver well over the long run.",
 };
 
-// Figures taken from the experience entries below.
-export const highlights = [
-  { figure: '~30', label: 'engineers in my practice at YLD' },
-  { figure: '1 hr → 15 min', label: 'pipeline time at Dunelm' },
-  { figure: '20,000+', label: 'requests per second through a geolocation service I designed' },
-  { figure: '8.4%', label: 'rise in mattress sales linked to search work at Dunelm' },
-];
-
 // start/end are YYYY-MM; end: null means present.
 export const experience = [
   {

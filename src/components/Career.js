@@ -102,7 +102,7 @@ function StudyPanel({ study }) {
   );
 }
 
-export default function Career({ now }) {
+export default function Career({ title, now }) {
   const { skill, setSkill } = useSkillFilter();
   const min = toIndex(education[0].start);
   const max = toIndex(now);
@@ -116,13 +116,19 @@ export default function Career({ now }) {
   const study = education.map((e) => ({ ...e, s: toIndex(e.start), e: toIndex(e.end) }));
 
   const [value, setValue] = useState(max);
+  // Where the handle is heading while it animates to a role. The panels and
+  // highlight switch to it straight away; the handle catches up.
+  const [target, setTarget] = useState(null);
+  const valueRef = useRef(max);
+  valueRef.current = value;
   const [list, setList] = useState(false);
   const played = useRef(false);
   const frame = useRef(null);
   const trackRef = useRef(null);
 
-  const role = work.find((r) => r.s <= value && value < r.e);
-  const studying = study.find((e) => e.s <= value && value <= e.e);
+  const at = target ?? value;
+  const role = work.find((r) => r.s <= at && at < r.e);
+  const studying = study.find((e) => e.s <= at && at <= e.e);
   const current = role ?? studying;
 
   // One panel per role and per course, oldest first.
@@ -147,8 +153,8 @@ export default function Career({ now }) {
   }, [activeKey]);
 
   const stops = [...new Set([...work, ...study].map((x) => x.s))].sort((a, b) => a - b);
-  const prevStop = [...stops].reverse().find((s) => s < (current?.s ?? value));
-  const nextStop = stops.find((s) => s > value);
+  const prevStop = [...stops].reverse().find((s) => s < (current?.s ?? at));
+  const nextStop = stops.find((s) => s > at);
 
   const stopPlayback = useCallback(() => {
     if (frame.current) cancelAnimationFrame(frame.current);
@@ -157,8 +163,63 @@ export default function Career({ now }) {
 
   const setByUser = (v) => {
     stopPlayback();
+    setTarget(null);
     setValue(v);
   };
+
+  // Arrows and swipes glide the handle to the next role instead of jumping.
+  const goTo = (to) => {
+    stopPlayback();
+    const from = valueRef.current;
+    if (from === to || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTarget(null);
+      setValue(to);
+      return;
+    }
+    setTarget(to);
+    const started = performance.now();
+    const duration = 450;
+    const step = (t) => {
+      const p = Math.min(1, (t - started) / duration);
+      const eased = 1 - (1 - p) ** 3;
+      setValue(Math.round(from + eased * (to - from)));
+      if (p < 1) {
+        frame.current = requestAnimationFrame(step);
+      } else {
+        frame.current = null;
+        setTarget(null);
+      }
+    };
+    frame.current = requestAnimationFrame(step);
+  };
+
+  // Touch swipe on the panels: the track follows the finger, then settles on the
+  // neighbouring role if the swipe went far enough. Vertical scrolling is left to the browser.
+  const swipe = useRef(null);
+  const [drag, setDrag] = useState(0);
+  const onSwipeStart = (event) => {
+    if (event.pointerType !== 'touch') return;
+    stopPlayback();
+    swipe.current = { x: event.clientX, id: event.pointerId };
+  };
+  const onSwipeMove = (event) => {
+    if (swipe.current?.id !== event.pointerId) return;
+    const dx = event.clientX - swipe.current.x;
+    const blocked = (dx > 0 && prevStop === undefined) || (dx < 0 && nextStop === undefined);
+    setDrag(blocked ? dx / 4 : dx);
+  };
+  const onSwipeEnd = (event) => {
+    if (swipe.current?.id !== event.pointerId) return;
+    const dx = event.clientX - swipe.current.x;
+    swipe.current = null;
+    setDrag(0);
+    if (event.type === 'pointercancel') return;
+    if (dx < -50 && nextStop !== undefined) goTo(nextStop);
+    else if (dx > 50 && prevStop !== undefined) goTo(prevStop);
+  };
+
+  const arrowClass =
+    'grid size-11 place-items-center rounded-full border border-line bg-paper-raised text-lg transition enabled:hover:border-ink disabled:opacity-30';
 
   // The first time the timeline scrolls into view, play through the career once.
   useEffect(() => {
@@ -206,10 +267,8 @@ export default function Career({ now }) {
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-muted">
-          {list ? 'Everything, newest first.' : 'Drag through the years, or focus the handle and use the arrow keys.'}
-        </p>
+      <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h2 className="display text-4xl sm:text-5xl">{title}</h2>
         <button
           type="button"
           onClick={() => {
@@ -318,8 +377,8 @@ export default function Career({ now }) {
               <button
                 type="button"
                 disabled={prevStop === undefined}
-                onClick={() => setByUser(prevStop)}
-                className="rounded-full border border-line px-3 py-1.5 text-sm transition enabled:hover:border-ink disabled:opacity-30"
+                onClick={() => goTo(prevStop)}
+                className="rounded-full border border-line px-3 py-1.5 text-sm transition enabled:hover:border-ink disabled:opacity-30 lg:invisible"
               >
                 ← Earlier
               </button>
@@ -327,8 +386,8 @@ export default function Career({ now }) {
               <button
                 type="button"
                 disabled={nextStop === undefined}
-                onClick={() => setByUser(nextStop)}
-                className="rounded-full border border-line px-3 py-1.5 text-sm transition enabled:hover:border-ink disabled:opacity-30"
+                onClick={() => goTo(nextStop)}
+                className="rounded-full border border-line px-3 py-1.5 text-sm transition enabled:hover:border-ink disabled:opacity-30 lg:invisible"
               >
                 Later →
               </button>
@@ -337,30 +396,59 @@ export default function Career({ now }) {
 
           {/* Every role is in the HTML, side by side; the track slides to the selected one.
               Panels off screen are inert, and the window takes the height of the one shown. */}
-          <div
-            className="-mx-2 mt-4 overflow-hidden border-t border-line px-2 transition-[height] duration-300 motion-reduce:transition-none"
-            style={height ? { height } : undefined}
-          >
+          <div className="relative">
+            {/* Desktop arrows sit outside the text column and follow the reader down long roles. */}
+            <div className="absolute inset-y-0 -left-20 hidden lg:block">
+              <button
+                type="button"
+                disabled={prevStop === undefined}
+                onClick={() => goTo(prevStop)}
+                aria-label="Earlier role"
+                className={`sticky top-[calc(50vh-1.375rem)] mt-24 ${arrowClass}`}
+              >
+                ←
+              </button>
+            </div>
+            <div className="absolute inset-y-0 -right-20 hidden lg:block">
+              <button
+                type="button"
+                disabled={nextStop === undefined}
+                onClick={() => goTo(nextStop)}
+                aria-label="Later role"
+                className={`sticky top-[calc(50vh-1.375rem)] mt-24 ${arrowClass}`}
+              >
+                →
+              </button>
+            </div>
             <div
-              className="flex items-start gap-6 transition-transform duration-500 ease-out motion-reduce:transition-none"
-              style={{ transform: `translateX(calc(-${activeIndex} * (100% + 1.5rem)))` }}
+              className="-mx-2 mt-4 touch-pan-y overflow-hidden border-t border-line px-2 transition-[height] duration-300 motion-reduce:transition-none"
+              style={height ? { height } : undefined}
+              onPointerDown={onSwipeStart}
+              onPointerMove={onSwipeMove}
+              onPointerUp={onSwipeEnd}
+              onPointerCancel={onSwipeEnd}
             >
-              {panels.map((p) => {
-                const active = p.key === activeKey;
-                return (
-                  <article
-                    key={p.key}
-                    ref={(el) => {
-                      panelRefs.current[p.key] = el;
-                    }}
-                    inert={!active}
-                    aria-hidden={!active}
-                    className="w-full shrink-0 pb-1 pt-8"
-                  >
-                    {p.kind === 'role' ? <RolePanel role={p.item} /> : <StudyPanel study={p.item} />}
-                  </article>
-                );
-              })}
+              <div
+                className={`flex items-start gap-6 ${drag ? '' : 'transition-transform duration-500 ease-out motion-reduce:transition-none'}`}
+                style={{ transform: `translateX(calc(-${activeIndex} * (100% + 1.5rem) + ${drag}px))` }}
+              >
+                {panels.map((p) => {
+                  const active = p.key === activeKey;
+                  return (
+                    <article
+                      key={p.key}
+                      ref={(el) => {
+                        panelRefs.current[p.key] = el;
+                      }}
+                      inert={!active}
+                      aria-hidden={!active}
+                      className="w-full shrink-0 pb-1 pt-8"
+                    >
+                      {p.kind === 'role' ? <RolePanel role={p.item} /> : <StudyPanel study={p.item} />}
+                    </article>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </>

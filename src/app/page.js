@@ -8,7 +8,7 @@ import Projects from '../components/Projects';
 import { SkillFilterProvider } from '../components/SkillFilter';
 import Skills from '../components/Skills';
 import SocialLinks from '../components/SocialLinks';
-import { certifications, education, experience, highlights, profile, skills, testimonials } from '../data/profile';
+import { certifications, education, experience, profile, skills, testimonials } from '../data/profile';
 import { writing } from '../data/writing';
 import { formatMonth, formatRange } from '../lib/dates';
 
@@ -56,7 +56,7 @@ const Section = ({ id, title, wide = false, band = false, flush = false, childre
     id={id}
     className={`mx-auto scroll-mt-2 px-6 pt-16 sm:-scroll-mt-6 sm:pt-24 ${flush ? '' : 'pb-16 sm:pb-24'} ${wide ? 'max-w-5xl' : 'max-w-3xl'} ${band ? 'band' : ''}`}
   >
-    <h2 className="display mb-8 text-4xl sm:text-5xl">{title}</h2>
+    {title && <h2 className="display mb-8 text-4xl sm:text-5xl">{title}</h2>}
     {children}
   </section>
 );
@@ -113,15 +113,8 @@ export default async function Home() {
           </div>
         </Section>
 
-        <Section id="career" title="Career" band>
-          <ul className="-mt-2 mb-10 grid gap-x-8 gap-y-2 text-lg leading-snug sm:grid-cols-2">
-            {highlights.map((h) => (
-              <li key={h.label}>
-                <strong className="font-semibold">{h.figure}</strong> <span className="text-muted">{h.label}</span>
-              </li>
-            ))}
-          </ul>
-          <Career now={now} />
+        <Section id="career" band>
+          <Career title="Career" now={now} />
         </Section>
 
         <Section id="recommendations" title="Recommendations">
