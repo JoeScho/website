@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react';
 import { sendMessage } from '../app/actions/contact';
+import WavyOutline from './WavyOutline';
 
 const inputClass =
   'mt-1.5 w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-base text-ink transition placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 aria-[invalid=true]:border-red-500';
@@ -92,9 +93,14 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-full bg-ink px-5 py-2.5 font-semibold text-paper transition hover:bg-accent disabled:opacity-50"
+          className="group relative grid h-[52px] w-[180px] place-items-center font-semibold text-ink transition-colors hover:text-paper disabled:opacity-50"
         >
-          {pending ? 'Sending…' : 'Send message'}
+          <WavyOutline
+            width={180}
+            height={52}
+            className="fill-paper stroke-accent transition-colors group-hover:fill-accent"
+          />
+          <span className="relative">{pending ? 'Sending…' : 'Send message'}</span>
         </button>
         {notices[state.status] && (
           <p className="text-sm text-muted" role="alert">

@@ -2,26 +2,7 @@ import { projects } from '../data/projects';
 import GameFrame from './GameFrame';
 import IpPlayground from './IpPlayground';
 import PhoneFrame from './PhoneFrame';
-
-// A short wavy rule between projects, in the accent blue of the greeting's underline.
-// The wave drifts sideways and its ends fade out.
-const Squiggle = () => (
-  <svg
-    viewBox="0 0 72 12"
-    width="72"
-    height="12"
-    aria-hidden="true"
-    className="squiggle absolute left-1/2 top-0 -translate-x-1/2 text-accent"
-  >
-    {/* Longer than the box by a wavelength each side, so it can slide (see .squiggle). */}
-    <path
-      d="M-28 6 q 7 -6 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-    />
-  </svg>
-);
+import Squiggle from './Squiggle';
 
 export default function Projects({ downloads }) {
   return (
@@ -65,7 +46,7 @@ export default function Projects({ downloads }) {
         // The top padding is 12px more than the bottom so the squiggle, whose top edge sits on
         // the line between projects, is centred in the gap.
         const band = `relative pt-[70px] pb-[58px] first:pt-0 sm:pt-[86px] sm:pb-[74px] sm:first:pt-0 ${i % 2 ? 'band' : ''}`;
-        const squiggle = i > 0 && <Squiggle />;
+        const squiggle = i > 0 && <Squiggle className="absolute left-1/2 top-0 -translate-x-1/2" />;
 
         // A landscape game gets the full width: text above, the screen below.
         if (p.wide) {

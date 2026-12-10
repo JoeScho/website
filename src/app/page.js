@@ -1,13 +1,17 @@
 import Link from 'next/link';
 import Career from '../components/Career';
 import ContactForm from '../components/ContactForm';
+import Expandable from '../components/Expandable';
 import Greeting from '../components/Greeting';
 import Location from '../components/Location';
 import Portrait from '../components/Portrait';
 import Projects from '../components/Projects';
 import { SkillFilterProvider } from '../components/SkillFilter';
 import Skills, { FeaturedSkills } from '../components/Skills';
-import SocialLinks from '../components/SocialLinks';
+import SocialLinks, { MediumLogo } from '../components/SocialLinks';
+import Squiggle from '../components/Squiggle';
+import WavingHand from '../components/WavingHand';
+import WavyOutline from '../components/WavyOutline';
 import { certifications, education, experience, profile, skills, testimonials } from '../data/profile';
 import { writing } from '../data/writing';
 import { formatMonth, formatRange } from '../lib/dates';
@@ -97,23 +101,6 @@ const Post = ({ post }) => (
   </article>
 );
 
-// A closed-by-default area with a full-width row to open it. The contents are still in
-// the HTML, so search engines and AI readers see them without opening anything.
-const Expandable = ({ label, className = '', children }) => (
-  <details className={`group border-y border-line ${className}`}>
-    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg [&::-webkit-details-marker]:hidden">
-      <span className="font-semibold">{label}</span>
-      <span
-        aria-hidden="true"
-        className="text-muted transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
-      >
-        ↓
-      </span>
-    </summary>
-    {children}
-  </details>
-);
-
 const skillCount = skillGroups.reduce((n, g) => n + g.items.length, 0);
 
 // The newest post is always shown; the rest fold away under it.
@@ -173,9 +160,10 @@ export default async function Home() {
         </Section>
 
         <Section id="recommendations" title="Recommendations">
-          <div className="space-y-10">
-            {testimonials.map((t) => (
+          <div>
+            {testimonials.map((t, i) => (
               <figure key={t.name}>
+                {i > 0 && <Squiggle className="mx-auto my-10 block" />}
                 <blockquote className="border-l-2 border-accent pl-5 text-lg leading-relaxed">
                   <p>{t.quote}</p>
                 </blockquote>
@@ -214,14 +202,25 @@ export default async function Home() {
               </ul>
             </Expandable>
           )}
-          <p className="mt-6 text-sm text-muted">
+          <p className="mt-6">
             <a
               href={profile.links.medium}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:text-ink"
+              className="group relative inline-grid h-11 w-44 place-items-center text-sm font-semibold transition-colors hover:text-paper"
             >
-              Everything on Medium
+              <WavyOutline
+                width={176}
+                height={44}
+                className="fill-paper stroke-accent transition-colors group-hover:fill-accent"
+              />
+              <span className="relative inline-flex items-center gap-1.5">
+                Read more on
+                <span className="text-[1.25em] leading-none">
+                  <MediumLogo size="1x" />
+                </span>
+                <span className="sr-only"> Medium</span>
+              </span>
             </a>
           </p>
         </Section>
@@ -246,18 +245,35 @@ export default async function Home() {
             <h3 className="mt-1 text-2xl font-bold tracking-tight">
               {e.course} <span className="font-normal text-muted">at</span> {e.school}
             </h3>
-            <p className="mt-2 text-lg leading-relaxed">{e.detail}</p>
+            <p className="mt-2 text-lg leading-relaxed">
+              {e.highlight && e.detail.startsWith(e.highlight) ? (
+                <>
+                  <span className="wavy-underline font-semibold">{e.highlight}</span>
+                  {e.detail.slice(e.highlight.length)}
+                </>
+              ) : (
+                e.detail
+              )}
+            </p>
           </div>
         ))}
         <h3 className="mt-10 font-semibold">Certifications and qualifications</h3>
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-lg marker:text-muted">
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-lg marker:text-accent">
           {certifications.map((c) => (
             <li key={c}>{c}</li>
           ))}
         </ul>
       </Section>
 
-      <Section id="contact" title="Get in touch" band>
+      <Section
+        id="contact"
+        title={
+          <>
+            Get in touch <WavingHand />
+          </>
+        }
+        band
+      >
         <p className="-mt-4 mb-8 text-lg text-muted">
           Want to talk about engineering leadership, mentoring, or something on this page? Send me a message and I'll
           reply by email.
