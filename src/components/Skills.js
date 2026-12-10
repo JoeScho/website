@@ -6,8 +6,11 @@ import { useSkillFilter } from './SkillFilter';
 
 const pill = 'rounded-full border px-3 py-1 text-left text-sm transition';
 const idle = 'border-ink/40 hover:border-accent hover:text-accent';
+// Headline skills: tinted accent so they stand out above the full list.
+const featured = 'border-accent/60 bg-accent/10 hover:border-accent hover:text-accent';
 
-function SkillLink({ item }) {
+function SkillLink({ item, highlight = false }) {
+  const rest = highlight ? featured : idle;
   const { skill, setSkill } = useSkillFilter();
 
   if (item.roles.length) {
@@ -20,7 +23,7 @@ function SkillLink({ item }) {
           document.getElementById('career')?.scrollIntoView();
         }}
         title="Show where I used this on the timeline"
-        className={`${pill} ${on ? 'border-accent bg-accent text-paper' : idle}`}
+        className={`${pill} ${on ? 'border-accent bg-accent text-paper' : rest}`}
       >
         {item.name} <span aria-hidden="true">↗</span>
       </button>
@@ -37,7 +40,7 @@ function SkillLink({ item }) {
       href={href}
       title={project ? `See ${project.name}` : undefined}
       {...(external && { target: '_blank', rel: 'noreferrer' })}
-      className={`block ${pill} ${idle}`}
+      className={`block ${pill} ${rest}`}
     >
       {item.name} <span aria-hidden="true">{external ? '↗' : '↑'}</span>
     </a>
@@ -73,7 +76,7 @@ export function FeaturedSkills() {
         if (!item) throw new Error(`Featured skill "${name}" is not in the skills list`);
         return (
           <li key={name}>
-            <SkillLink item={item} />
+            <SkillLink item={item} highlight />
           </li>
         );
       })}

@@ -2,7 +2,7 @@ import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 // Font Awesome 7's Medium glyph looks clipped at small sizes, so draw the three-ellipse logo.
-const MediumLogo = ({ size }) => (
+export const MediumLogo = ({ size }) => (
   <svg
     viewBox="0 0 1043.63 592.71"
     fill="currentColor"

@@ -129,6 +129,8 @@ export const education = [
     course: 'BSc Computing',
     start: '2013-09',
     end: '2017-08',
+    // Shown with the drifting wave underline.
+    highlight: 'First Class Honours',
     detail:
       'First Class Honours, with an additional award for Outstanding Achievement in an Undergraduate Degree. Dissertation: 95%.',
   },
