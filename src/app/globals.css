@@ -130,6 +130,50 @@ main:has(> section.band:last-child) + footer {
     0 0 0 6px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
+/* The greeting's adjective underline. The browser's own wavy underline has a fixed, tight
+   wave, so this draws the same calm 28px wave as the squiggles between projects. The
+   wave is a mask, so it takes the accent colour in light and dark mode. */
+.wavy-underline {
+  position: relative;
+}
+.wavy-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.45em;
+  height: 8px;
+  background: var(--accent);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 8'%3E%3Cpath d='M0 4q7-6 14 0t14 0' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E")
+    left center / 28px 8px repeat-x;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 8'%3E%3Cpath d='M0 4q7-6 14 0t14 0' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E")
+    left center / 28px 8px repeat-x;
+  animation: wave-drift 2.5s linear infinite;
+}
+
+/* The calm waves drift sideways, one wavelength (28px) per loop, so the loop is seamless.
+   The underline moves its mask; the project squiggle moves its path. */
+@keyframes wave-drift {
+  to {
+    -webkit-mask-position: 28px center;
+    mask-position: 28px center;
+  }
+}
+@keyframes wave-slide {
+  to {
+    transform: translateX(28px);
+  }
+}
+.squiggle {
+  /* Fade the ends so the wave slides in and out instead of being cut off. */
+  mask-image: linear-gradient(to right, transparent, black 25%, black 75%, transparent);
+}
+.squiggle path {
+  animation: wave-slide 2.5s linear infinite;
+}
+
 @keyframes caret-blink {
   50% {
     opacity: 0;
@@ -200,6 +244,10 @@ main:has(> section.band:last-child) + footer {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .wavy-underline::after,
+  .squiggle path {
+    animation: none;
   }
   .swap-in {
     animation: none;

@@ -116,14 +116,11 @@ export default function Greeting() {
       {state && (
         <>
           {' '}
-          I hope you&apos;re having {article(state.target)}{' '}
-          <br className="md:hidden" />
+          I hope you&apos;re having {article(state.target)} <br className="md:hidden" />
           <button type="button" onClick={next} title="Pick another word" className="font-semibold text-ink">
             <span className="sr-only">{state.target}</span>
             <span aria-hidden="true">
-              <span className="underline decoration-accent decoration-wavy decoration-2 underline-offset-[6px]">
-                {state.text}
-              </span>
+              <span className="wavy-underline">{state.text}</span>
               {!state.reduced && <span className="type-caret" />}
             </span>
           </button>{' '}
