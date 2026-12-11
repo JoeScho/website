@@ -286,9 +286,25 @@ main:has(> section.band:last-child) + footer {
     /* biome-ignore lint/complexity/noImportantStyles: has to beat Tailwind's display utilities when printing */
     display: none !important;
   }
+  /* Print in the light theme whatever the screen is set to, with the pill backgrounds kept. */
+  :root,
+  .dark {
+    --paper: #ffffff;
+    --paper-raised: #f4f4f5;
+    --ink: #111113;
+    --muted: #6b6b73;
+    --line: #e4e4e7;
+    --accent: #1f4bff;
+    color-scheme: light;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
   body {
-    background: white;
-    color: black;
+    background: var(--paper);
+  }
+  /* Animations would print mid-frame; show the waves at rest. */
+  .squiggle path {
+    animation: none;
   }
   @page {
     size: A4;

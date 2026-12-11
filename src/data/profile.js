@@ -21,6 +21,9 @@ export const profile = {
     'I moved into leadership after about ten years as a software engineer and Tech Lead, building scalable web platforms and cloud-native systems on AWS across consultancy and product companies. I still think like an engineer. I can talk through technical decisions with client engineering leaders and tell whether a team is stuck on the technical problem or on the way they work together.',
     "I care about balancing delivery with long-term technical health, and I'd rather build things that keep working without me (clear frameworks, light process, well-supported mentors) than be the person everything has to go through.",
   ],
+  // The CV's short opening, in place of the About paragraphs.
+  cvSummary:
+    'I lead around 30 engineers across five client teams at YLD, five of them directly – building on a decade of experience as a software engineer and Tech Lead creating cloud-native platforms on AWS. I build psychologically safe teams, and my Level 2 counselling qualification shapes how I coach.',
   leadership:
     "I lead with a strong focus on wellbeing. My Level 2 counselling qualification shapes how I run coaching conversations: I listen closely, ask open questions and help people reach their own answers instead of handing them mine. I build psychologically safe teams where people raise problems early and the workload is honest, because that's what lets teams deliver well over the long run.",
 };
@@ -31,13 +34,13 @@ export const experience = [
     id: 'yld-practice-lead',
     company: 'YLD',
     title: 'Practice Lead',
-    start: '2026-05',
+    start: '2026-01',
     end: null,
     location: 'Remote',
     summary:
       "I'm responsible for around 30 engineers across five client engagements. I line manage five directly, support the mentors who manage the rest, and act as the engineering point of contact for each client.",
     points: [
-      'Rewrote the interview guide used in every YLD technical interview, adding sections on AI use, unconscious bias and consulting mindset, and new question sets for Go, Python, C#/.NET, data and platform engineering',
+      "Drawing on around 100 interviews I've run across YLD and Dunelm, rewrote the interview guide used in every YLD technical interview, adding sections on AI use, unconscious bias and consulting mindset, and new question sets for Go, Python, C#/.NET, data and platform engineering",
       'Designed a Shadow, Second and Lead progression path so engineers can build up to leading interviews',
       'Hold regular check-ins with engineers across my client teams to spot unsustainable workloads early, then work with clients and teams to rebalance work before it affects people or delivery',
       "Support engineers through probation and impact reviews, including two probations and five impact reviews with my direct reports this year, and cover for another Practice Lead's mentees",
@@ -46,21 +49,18 @@ export const experience = [
       "Make sure consultants have the training and tools to do their best work, through coaching, workshops and preparation projects before new placements. On AI, I set up YLD's first AI enablement workshop for a client team (YLD now offers it to clients) and got AI tool access working for engineers who couldn't use their accounts.",
     ],
     skills: ['Engineering Management', 'Mentoring', 'Technical Recruiting', 'Coaching', 'AI Adoption'],
-  },
-  {
-    id: 'yld-engineer-2026',
-    company: 'YLD',
-    title: 'Software Engineer',
-    start: '2026-01',
-    end: '2026-05',
-    location: 'Remote',
-    summary:
-      "I rejoined YLD as a Software Engineer while I interviewed for the Practice Lead role, knowing I'd likely move into it.",
-    points: [
-      'Contributed to a desktop AI assistant for a client, built with Electron, React and the OpenAI API using an agentic engineering workflow',
-      'Built internal tools to improve how YLD works, including a client knowledge base that uses AI to find industry news relevant to each client',
-    ],
-    skills: ['Electron', 'OpenAI API', 'React', 'AI Agents', 'Amazon Web Services (AWS)'],
+    // I rejoined YLD as a Software Engineer and moved up to Practice Lead in May 2026. One
+    // entry with the earlier title inside reads as the progression it was.
+    earlier: {
+      title: 'Software Engineer',
+      start: '2026-01',
+      end: '2026-05',
+      points: [
+        'Contributed to a desktop AI assistant for a client, built with Electron, React and the OpenAI API using an agentic engineering workflow',
+        'Built internal tools to improve how YLD works, including a client knowledge base that uses AI to find industry news relevant to each client',
+      ],
+      skills: ['Electron', 'OpenAI API', 'React', 'AI Agents', 'Amazon Web Services (AWS)'],
+    },
   },
   {
     id: 'dunelm-tech-lead',
@@ -109,7 +109,9 @@ export const experience = [
       'Rebuilt a Java monolith as TypeScript microservices for DAZN',
       'Designed and load-tested a geolocation service handling 20,000+ requests per second in production',
       'Designed and maintained Terraform infrastructure on AWS (ECS, EC2, Lambda, API Gateway, DynamoDB, CloudFront) and built CI pipelines in DroneCI',
+      'Built client relationships that led to extended engagements',
       'Line managed two engineers',
+      "Contributed to YLD's marketing through meetups and blog posts",
       "Founded the YLD Green Team to measure and reduce the company's environmental impact",
     ],
     skills: ['Amazon Web Services (AWS)', 'Terraform', 'Microservices', 'Load Testing', 'TypeScript'],
@@ -150,7 +152,6 @@ export const certifications = [
 // listed in `roles`, and to side projects whose tech list includes it or that `projects` names.
 const DAZN = 'yld-engineer-2017';
 const DUNELM = ['dunelm-engineer', 'dunelm-tech-lead'];
-const YLD_2026 = 'yld-engineer-2026';
 const PRACTICE_LEAD = 'yld-practice-lead';
 const aws = (name, roles = [DAZN]) => ({ name, tag: `AWS ${name}`, roles });
 
@@ -165,6 +166,22 @@ export const featuredSkills = [
   'Node.js',
   'Micro-frontend architecture',
   'Serverless',
+];
+
+// Left out of the CV's skills list to keep it on what matters for engineering-manager
+// roles; mostly side-project tech.
+export const cvLeaveOut = [
+  'Electron',
+  'Next.js',
+  'Three.js',
+  'Firebase',
+  'Supabase',
+  'Search',
+  'OpenAI API',
+  'Organizations',
+  'Vercel',
+  'Progressive web apps',
+  'Open source',
 ];
 
 export const skills = [
@@ -185,18 +202,27 @@ export const skills = [
     group: 'Languages and frameworks',
     items: [
       'TypeScript',
-      { name: 'JavaScript', roles: [DAZN, ...DUNELM, YLD_2026], projects: ['watsonator'] },
+      { name: 'JavaScript', roles: [DAZN, ...DUNELM, PRACTICE_LEAD], projects: ['watsonator'] },
       'React',
       'Node.js',
       { name: 'Express', roles: [DAZN] },
       'Electron',
       { name: 'Next.js', href: 'https://github.com/JoeScho/website' },
       'Three.js',
+      { name: 'HTML', roles: [...DUNELM, PRACTICE_LEAD] },
+      { name: 'CSS', roles: [...DUNELM, PRACTICE_LEAD] },
     ],
   },
   {
     group: 'Data and APIs',
-    items: [{ name: 'MongoDB', roles: [DAZN] }, 'Firebase', 'Supabase', 'Search', 'OpenAI API'],
+    items: [
+      { name: 'MongoDB', roles: [DAZN] },
+      'Firebase',
+      'Supabase',
+      'Search',
+      'OpenAI API',
+      { name: 'Google Analytics', roles: DUNELM },
+    ],
   },
   {
     group: 'AWS',
@@ -224,6 +250,9 @@ export const skills = [
       { name: 'Load testing', tag: 'Load Testing' },
       { name: 'Feature flags', roles: ['dunelm-tech-lead'] },
       'Vercel',
+      { name: 'Agile', roles: [DAZN, ...DUNELM, PRACTICE_LEAD] },
+      { name: 'Scrum', roles: [DAZN, ...DUNELM, PRACTICE_LEAD] },
+      { name: 'Kanban', roles: [DAZN, ...DUNELM, PRACTICE_LEAD] },
     ],
   },
   {
@@ -234,8 +263,8 @@ export const skills = [
       { name: 'System design', roles: [DAZN, 'dunelm-tech-lead'] },
       { name: 'Performance optimisation', roles: [DAZN, 'dunelm-tech-lead'] },
       { name: 'Experimentation platforms', tag: 'A/B Testing' },
-      { name: 'SSR', roles: [DAZN, ...DUNELM, YLD_2026] },
-      { name: 'TDD', roles: [DAZN, ...DUNELM, YLD_2026] },
+      { name: 'SSR', roles: [DAZN, ...DUNELM, PRACTICE_LEAD] },
+      { name: 'TDD', roles: [DAZN, ...DUNELM, PRACTICE_LEAD] },
       { name: 'Agentic engineering', tag: 'AI Agents', roles: ['dunelm-tech-lead'] },
       { name: 'Progressive web apps', tag: 'PWA' },
       'Open source',

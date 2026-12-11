@@ -62,9 +62,32 @@ function RoleDetails({ role }) {
           <SkillChip key={s} name={s} />
         ))}
       </div>
+      {role.earlier && (
+        <>
+          <h4 className="mt-8 text-xl font-bold tracking-tight">
+            {role.earlier.title}{' '}
+            <span className="text-base font-normal text-muted">
+              · {formatRange(role.earlier.start, role.earlier.end)}
+            </span>
+          </h4>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 leading-relaxed marker:text-muted">
+            {role.earlier.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {role.earlier.skills.map((s) => (
+              <SkillChip key={s} name={s} />
+            ))}
+          </div>
+        </>
+      )}
     </>
   );
 }
+
+// "Practice Lead since May 2026" for a role that grew out of an earlier title.
+const since = (role) => (role.earlier ? ` · ${role.title} since ${formatMonth(role.earlier.end)}` : '');
 
 function RolePanel({ role }) {
   const during = education.find((e) => e.start <= role.start && role.end && role.end <= e.end);
@@ -76,6 +99,7 @@ function RolePanel({ role }) {
         {duration && ` · ${duration}`}
         {' · '}
         {role.location}
+        {since(role)}
       </p>
       <h3 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
         {role.title} <span className="font-normal text-muted">at</span> {role.company}
@@ -322,6 +346,7 @@ export default function Career({ title, now }) {
               <li key={r.id} className={dim ? 'opacity-40' : ''}>
                 <p className="text-sm tabular-nums text-muted">
                   {formatRange(r.start, r.end)} · {r.location}
+                  {since(r)}
                 </p>
                 <h3 className="mt-1 text-2xl font-bold tracking-tight">
                   {r.title} <span className="font-normal text-muted">at</span> {r.company}
@@ -377,6 +402,19 @@ export default function Career({ title, now }) {
                   ))}
                 </ul>
                 <p>Skills: {r.skills.join(', ')}.</p>
+                {r.earlier && (
+                  <>
+                    <p>
+                      Before that, {r.earlier.title}, {formatRange(r.earlier.start, r.earlier.end)}.
+                    </p>
+                    <ul>
+                      {r.earlier.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                    <p>Skills: {r.earlier.skills.join(', ')}.</p>
+                  </>
+                )}
               </li>
             ))}
           </ol>
