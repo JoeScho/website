@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { sections } from '../lib/sections';
+import Arrow from './Arrow';
 
 const DOCK_AT = 48; // px scrolled before the hero arrow flies to the corner
 const PASSED = 80; // a section whose top is above this counts as reached
@@ -106,14 +107,14 @@ export default function ScrollButton() {
       ref={ref}
       href={next ? `#${next.id}` : '#main'}
       onClick={next ? undefined : toTop}
-      className={`no-print fixed right-3 bottom-3 z-40 flex size-10 items-center justify-center rounded-[9px] bg-ink text-xl text-paper transition-[opacity,visibility] ${shown ? '' : hidden} ${next ? 'sm:pointer-events-none sm:invisible sm:opacity-0' : ''}`}
+      className={`arrow-button no-print fixed right-3 bottom-3 z-40 flex size-10 items-center justify-center rounded-[9px] bg-ink text-xl text-paper transition-[opacity,visibility] ${shown ? '' : hidden} ${next ? 'sm:pointer-events-none sm:invisible sm:opacity-0' : ''}`}
     >
       <span className="sr-only">{next ? `Next section: ${next.label}` : 'Back to top'}</span>
       <span
         aria-hidden="true"
         className={`transition-transform duration-500 ease-[cubic-bezier(0.5,0,0.2,1.4)] motion-reduce:transition-none ${next ? '' : 'rotate-180'}`}
       >
-        ↓
+        <Arrow direction="down" className="size-[1em]" />
       </span>
     </a>
   );

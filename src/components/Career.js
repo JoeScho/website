@@ -5,6 +5,7 @@ import { education, experience } from '../data/profile';
 import { writing } from '../data/writing';
 import { formatDuration, formatMonth, formatRange } from '../lib/dates';
 import { skillForTag } from '../lib/skills';
+import Arrow from './Arrow';
 import { useSkillFilter } from './SkillFilter';
 
 const toIndex = (ym) => {
@@ -250,7 +251,7 @@ export default function Career({ title, now }) {
   };
 
   const arrowClass =
-    'grid size-11 place-items-center rounded-full border border-line bg-paper-raised text-lg transition enabled:hover:border-ink disabled:opacity-30';
+    'arrow-button grid size-11 place-items-center rounded-full border border-line bg-paper-raised text-lg transition enabled:hover:border-ink disabled:opacity-30';
 
   // The first time the timeline scrolls into view, play through the career once.
   useEffect(() => {
@@ -470,18 +471,18 @@ export default function Career({ title, now }) {
                 type="button"
                 disabled={prevStop === undefined}
                 onClick={() => goTo(prevStop)}
-                className="rounded-full border border-line px-3 py-1.5 text-sm transition enabled:hover:border-ink disabled:opacity-30 lg:invisible"
+                className="arrow-button rounded-full border border-line px-3 py-1.5 text-sm transition enabled:hover:border-ink disabled:opacity-30 lg:invisible"
               >
-                ← Earlier
+                <Arrow direction="left" className="inline-block size-[1em] align-[-0.15em]" /> Earlier
               </button>
               <p className="text-center text-sm font-semibold tabular-nums">{formatMonth(toYm(value))}</p>
               <button
                 type="button"
                 disabled={nextStop === undefined}
                 onClick={() => goTo(nextStop)}
-                className="rounded-full border border-line px-3 py-1.5 text-sm transition enabled:hover:border-ink disabled:opacity-30 lg:invisible"
+                className="arrow-button rounded-full border border-line px-3 py-1.5 text-sm transition enabled:hover:border-ink disabled:opacity-30 lg:invisible"
               >
-                Later →
+                Later <Arrow direction="right" className="inline-block size-[1em] align-[-0.15em]" />
               </button>
             </div>
           </div>
@@ -498,7 +499,7 @@ export default function Career({ title, now }) {
                 aria-label="Earlier role"
                 className={`sticky top-[calc(50vh-1.375rem)] mt-24 ${arrowClass}`}
               >
-                ←
+                <Arrow direction="left" className="size-[1em]" />
               </button>
             </div>
             <div className="absolute inset-y-0 -right-20 hidden lg:block">
@@ -509,7 +510,7 @@ export default function Career({ title, now }) {
                 aria-label="Later role"
                 className={`sticky top-[calc(50vh-1.375rem)] mt-24 ${arrowClass}`}
               >
-                →
+                <Arrow direction="right" className="size-[1em]" />
               </button>
             </div>
             <div

@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useRef, useState } from 'react';
+import Arrow from './Arrow';
 
 const INNER_W = 300;
 const APP_W = 390;
@@ -78,18 +79,18 @@ export default function PhoneFrame({ name, screenshots = [], demo }) {
               onClick={() => goTo(Math.max(0, index - 1))}
               disabled={index === 0}
               aria-label="Previous screenshot"
-              className="absolute -left-14 top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-paper transition enabled:hover:border-ink disabled:opacity-30 md:grid"
+              className="arrow-button absolute -left-14 top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-paper transition enabled:hover:border-ink disabled:opacity-30 md:grid"
             >
-              ←
+              <Arrow direction="left" className="size-[1em]" />
             </button>
             <button
               type="button"
               onClick={() => goTo(Math.min(screenshots.length - 1, index + 1))}
               disabled={index === screenshots.length - 1}
               aria-label="Next screenshot"
-              className="absolute -right-14 top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-paper transition enabled:hover:border-ink disabled:opacity-30 md:grid"
+              className="arrow-button absolute -right-14 top-1/2 hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-paper transition enabled:hover:border-ink disabled:opacity-30 md:grid"
             >
-              →
+              <Arrow direction="right" className="size-[1em]" />
             </button>
           </>
         )}
