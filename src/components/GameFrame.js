@@ -31,7 +31,10 @@ export default function GameFrame({ name, screenshots = [], demo }) {
     <figure className="w-full">
       <div
         ref={screen}
-        className="relative aspect-video w-full overflow-hidden rounded-2xl border-[6px] border-neutral-900 bg-neutral-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.35)] dark:border-neutral-700"
+        // As wide as the column, unless that would make it taller than the window allows
+        // (see --demo-height in globals.css).
+        style={{ width: 'min(100%, calc(var(--demo-height) * 16 / 9))' }}
+        className="relative mx-auto aspect-video overflow-hidden rounded-2xl border-[6px] border-neutral-900 bg-neutral-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.35)] dark:border-neutral-700"
       >
         {live ? (
           <iframe

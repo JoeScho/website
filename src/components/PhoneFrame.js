@@ -1,19 +1,46 @@
 'use client';
 
 import Image from 'next/image';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Arrow from './Arrow';
 
 const INNER_W = 300;
 const APP_W = 390;
 const APP_H = 844;
 const INNER_H = Math.round((INNER_W * APP_H) / APP_W);
+const BEZEL = 6;
+const FRAME_W = INNER_W + BEZEL * 2;
+const FRAME_H = INNER_H + BEZEL * 2;
+// Full size where there's room; narrower on small screens, and shorter than the
+// browser window (see --demo-height in globals.css). The height follows the width.
+const width = `min(${FRAME_W}px, calc(100vw - 48px), calc(var(--demo-height) * ${(FRAME_W / FRAME_H).toFixed(4)}))`;
+// Corners round off by 8% of the width, like a current iPhone's screen, so they keep
+// their shape as the phone shrinks and don't cut into the app. The frame clips its
+// contents, so the screen inside takes the same curve less the bezel.
+const frameSize = {
+  width,
+  aspectRatio: `${FRAME_W} / ${FRAME_H}`,
+  borderRadius: `calc(${width} * 0.08 + ${BEZEL}px)`,
+};
 
 // Screenshots you can swipe through, with an optional live demo loaded on request.
 export default function PhoneFrame({ name, screenshots = [], demo }) {
   const scroller = useRef(null);
   const [index, setIndex] = useState(0);
   const [live, setLive] = useState(false);
+  const frame = useRef(null);
+  const [scale, setScale] = useState(INNER_W / APP_W);
+
+  // The live app renders at a real phone's size and is shrunk to fill the screen,
+  // which changes size with the window. The bezel doesn't shrink, so the screen's
+  // shape drifts a little from the phone's; filling it trims a few pixels off a side.
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return undefined;
+    const observer = new ResizeObserver(() => setScale(Math.max(el.clientWidth / APP_W, el.clientHeight / APP_H)));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const goTo = (i) => {
     const el = scroller.current;
@@ -30,8 +57,9 @@ export default function PhoneFrame({ name, screenshots = [], demo }) {
     <figure className="flex flex-col items-center">
       <div className="relative">
         <div
-          className="relative overflow-hidden rounded-[2.6rem] border-[8px] border-neutral-900 bg-neutral-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.35)] dark:border-neutral-700"
-          style={{ width: INNER_W + 16, height: INNER_H + 16 }}
+          ref={frame}
+          className="relative overflow-hidden border-[6px] border-neutral-900 bg-neutral-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.35)] dark:border-neutral-700"
+          style={frameSize}
         >
           {live ? (
             <iframe
@@ -39,15 +67,15 @@ export default function PhoneFrame({ name, screenshots = [], demo }) {
               title={`${name} live demo`}
               width={APP_W}
               height={APP_H}
-              className="origin-top-left rounded-[2rem] bg-white"
-              style={{ transform: `scale(${INNER_W / APP_W})`, width: APP_W, height: APP_H }}
+              className="origin-top-left bg-white"
+              style={{ transform: `scale(${scale})`, width: APP_W, height: APP_H }}
               sandbox="allow-scripts allow-same-origin allow-forms"
             />
           ) : screenshots.length > 0 ? (
             <section
               ref={scroller}
               onScroll={onScroll}
-              className="no-scrollbar flex h-full snap-x snap-mandatory overflow-x-auto rounded-[2rem]"
+              className="no-scrollbar flex h-full snap-x snap-mandatory overflow-x-auto"
               // Scrollable, so it has to be reachable by keyboard to scroll with the arrow keys.
               // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be focusable
               tabIndex={0}
@@ -66,7 +94,7 @@ export default function PhoneFrame({ name, screenshots = [], demo }) {
               ))}
             </section>
           ) : (
-            <div className="grid h-full place-items-center rounded-[2rem] bg-paper-raised p-8 text-center text-sm text-muted">
+            <div className="grid h-full place-items-center bg-paper-raised p-8 text-center text-sm text-muted">
               Screenshots coming soon
             </div>
           )}
