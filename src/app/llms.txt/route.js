@@ -23,7 +23,7 @@ Headline skills: ${featuredSkills.join(', ')}.
 
 ## Experience
 
-${experience.map((r) => `- ${r.title} at ${r.company}, ${formatRange(r.start, r.end)}`).join('\n')}
+${experience.map((r) => `- ${r.title} at ${r.company}, ${formatRange(r.start, r.end)}${r.earlier ? ` (${r.earlier.title}, ${formatRange(r.earlier.start, r.earlier.end)})` : ''}`).join('\n')}
 
 ## Projects
 

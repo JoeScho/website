@@ -9,7 +9,9 @@ const resolve = ({ name, tag = name, roles = [], projects: extra = [], href }) =
   name,
   tag,
   href,
-  roles: experience.filter((r) => roles.includes(r.id) || r.skills.includes(tag)).map((r) => r.id),
+  roles: experience
+    .filter((r) => roles.includes(r.id) || [...r.skills, ...(r.earlier?.skills ?? [])].includes(tag))
+    .map((r) => r.id),
   projects: projects
     .filter((p) => extra.includes(p.id) || p.tech.includes(tag))
     .map(({ id, name: projectName }) => ({ id, name: projectName })),
