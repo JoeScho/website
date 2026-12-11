@@ -1,10 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { prefersReducedMotion, slide } from '../lib/slide';
 import Arrow from './Arrow';
-
-const DURATION = 300;
-const EASING = 'cubic-bezier(0.2, 0, 0, 1)';
 
 // A closed-by-default area with a full-width row to open it. It's a native <details>,
 // so it works before JavaScript loads and screen readers announce it as collapsed,
@@ -30,30 +28,16 @@ export default function Expandable({ label, className = '', openFor, children })
   const onClick = (event) => {
     const el = details.current;
     const content = body.current;
-    if (!el || !content || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!el || !content || prefersReducedMotion()) return;
     event.preventDefault();
-
-    const opening = !el.open;
-    // Start from wherever an animation in progress has got to.
-    const from = running.current ? content.getBoundingClientRect().height : opening ? 0 : content.scrollHeight;
-    running.current?.cancel();
-    if (opening) el.open = true;
-    const to = opening ? content.scrollHeight : 0;
-
-    const animation = content.animate(
-      [
-        { height: `${from}px`, opacity: opening ? 0 : 1 },
-        { height: `${to}px`, opacity: opening ? 1 : 0 },
-      ],
-      { duration: DURATION, easing: EASING },
-    );
-    content.style.overflow = 'hidden';
-    running.current = animation;
-    animation.onfinish = () => {
-      running.current = null;
-      content.style.overflow = '';
-      if (!opening) el.open = false;
-    };
+    slide(content, !el.open, running, {
+      show: () => {
+        el.open = true;
+      },
+      hide: () => {
+        el.open = false;
+      },
+    });
   };
 
   return (

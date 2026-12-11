@@ -1,9 +1,9 @@
 import Image from 'next/image';
 import { projects } from '../data/projects';
-import Expandable from './Expandable';
 import GameFrame from './GameFrame';
 import IpPlayground from './IpPlayground';
 import PhoneFrame from './PhoneFrame';
+import ProjectFold, { SeeItInAction } from './ProjectFold';
 import Squiggle from './Squiggle';
 
 // Desktop only: a picture beside each project's text. Apps show the top of their first
@@ -38,8 +38,8 @@ function Preview({ project: p }) {
 }
 
 // Each project shows its name, tagline, tech and links. The demo (phone mockup, game or
-// playground) folds away under "Try it", so the section stays short but nothing
-// interactive is lost.
+// playground) folds away below it, opened by "See it in action" at the end of the link row or a click on
+// the project, so the section stays short but nothing interactive is lost.
 export default function Projects({ downloads }) {
   return (
     <div>
@@ -57,46 +57,49 @@ export default function Projects({ downloads }) {
         return (
           <article key={p.id} id={id} className="scroll-mt-24">
             {i > 0 && <Squiggle className="mx-auto my-12 block sm:my-16" />}
-            {/* App previews sit on the row's top border, rising out of it; the others are centred. */}
-            <div
-              className={`md:grid md:grid-cols-[1fr_auto] md:gap-12 ${phone ? 'md:items-end' : 'md:items-center md:pb-6'}`}
+            <ProjectFold
+              id={id}
+              demo={<div className={`pb-8 pt-8 ${p.wide ? '' : 'flex justify-center'}`}>{demo}</div>}
             >
-              <div className={phone ? 'md:pb-6' : ''}>
-                <p className="text-sm tabular-nums text-muted">{String(i + 1).padStart(2, '0')}</p>
-                <h3 className="display mt-1 text-3xl sm:text-4xl">{p.name}</h3>
-                <p className="mt-2 max-w-2xl text-lg font-medium leading-snug">{p.tagline}</p>
-                <ul className="mt-4 flex flex-wrap gap-1.5">
-                  {p.tech.map((t) => (
-                    <li key={t} className="rounded-full bg-ink/5 px-2.5 py-0.5 text-xs text-muted">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-4 flex flex-wrap items-center gap-4">
-                  {p.links.map((l) => (
-                    <a
-                      key={l.href}
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
-                    >
-                      {l.label} ↗
-                    </a>
-                  ))}
-                  {p.playground && downloads && (
-                    <span className="text-sm text-muted">
-                      <strong className="text-accent">{downloads.toLocaleString('en-GB')}</strong> downloads in the last
-                      month
-                    </span>
-                  )}
+              {/* App previews sit on the row's top border, rising out of it; the others are centred. */}
+              <div
+                className={`md:grid md:grid-cols-[1fr_auto] md:gap-12 ${phone ? 'md:items-end' : 'md:items-center md:pb-6'}`}
+              >
+                <div className={phone ? 'md:pb-6' : ''}>
+                  <p className="text-sm tabular-nums text-muted">{String(i + 1).padStart(2, '0')}</p>
+                  <h3 className="display mt-1 text-3xl sm:text-4xl">{p.name}</h3>
+                  <p className="mt-2 max-w-2xl text-lg font-medium leading-snug">{p.tagline}</p>
+                  <ul className="mt-4 flex flex-wrap gap-1.5">
+                    {p.tech.map((t) => (
+                      <li key={t} className="rounded-full bg-ink/5 px-2.5 py-0.5 text-xs text-muted">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-4 flex flex-wrap items-center gap-4">
+                    <SeeItInAction />
+                    {p.links.map((l) => (
+                      <a
+                        key={l.href}
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+                      >
+                        {l.label} ↗
+                      </a>
+                    ))}
+                    {p.playground && downloads && (
+                      <span className="text-sm text-muted">
+                        <strong className="text-accent">{downloads.toLocaleString('en-GB')}</strong> downloads in the
+                        last month
+                      </span>
+                    )}
+                  </div>
                 </div>
+                <Preview project={p} />
               </div>
-              <Preview project={p} />
-            </div>
-            <Expandable label="Try it" className="mt-6 md:mt-0" openFor={id}>
-              <div className={`pb-8 pt-2 ${p.wide ? '' : 'flex justify-center'}`}>{demo}</div>
-            </Expandable>
+            </ProjectFold>
           </article>
         );
       })}
