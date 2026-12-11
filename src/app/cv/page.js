@@ -17,18 +17,16 @@ const Heading = ({ children }) => (
 
 export default function CV() {
   return (
-    <article className="mx-auto max-w-3xl px-5 py-12 text-[15px] leading-relaxed sm:px-8 print:max-w-none print:p-0 print:text-[8.6pt] print:leading-snug">
-      <div className="no-print mb-10 flex items-center justify-between gap-4 rounded-xl border border-line p-4">
-        <p className="text-sm text-muted">
-          Everything on this site in one document, laid out for printing or saving as a PDF.
-        </p>
-        <PrintButton />
-      </div>
-
+    <article className="mx-auto max-w-3xl px-5 pb-12 pt-28 text-[15px] leading-relaxed sm:px-8 sm:pt-20 print:max-w-none print:p-0 print:text-[8.6pt] print:leading-snug">
       <header>
-        <h1 className="font-display text-5xl font-medium tracking-tight print:text-[20pt] print:leading-none">
-          {profile.name}
-        </h1>
+        <div className="flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <h1 className="font-display text-5xl font-medium tracking-tight print:text-[20pt] print:leading-none">
+            {profile.name}
+          </h1>
+          <div className="no-print self-center sm:self-auto">
+            <PrintButton />
+          </div>
+        </div>
         <p className="mt-1 text-lg print:text-[10pt]">
           {profile.role} · {profile.headline.join(' · ')}
         </p>
