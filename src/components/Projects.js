@@ -8,7 +8,7 @@ import Squiggle from './Squiggle';
 
 // Desktop only: a picture beside each project's text. Apps show the top of their first
 // screen in a phone-style card, the game a wide crop, and get-ip-range (no screenshot) a
-// small example of what it does. Decorative: the same content is in the folded details.
+// small example of what it does. Decorative: the folded demo shows the same thing.
 function Preview({ project: p }) {
   const card =
     'hidden overflow-hidden border border-line bg-paper shadow-[0_20px_40px_-24px_rgba(0,0,0,0.35)] md:block';
@@ -37,23 +37,15 @@ function Preview({ project: p }) {
   );
 }
 
-// Each project shows its name, tagline, tech and links. The full description and the
-// demo (phone mockup, game or playground) fold away under "Read more and try it", so
-// the section stays short but nothing interactive is lost.
+// Each project shows its name, tagline, tech and links. The demo (phone mockup, game or
+// playground) folds away under "Try it", so the section stays short but nothing
+// interactive is lost.
 export default function Projects({ downloads }) {
   return (
     <div>
       {projects.map((p, i) => {
         const id = `project-${p.id}`;
         const phone = !p.playground && !p.wide && p.screenshots?.length > 0;
-        const description = (
-          <div className="space-y-3 leading-relaxed text-ink/85">
-            {p.description.map((d) => (
-              <p key={d}>{d}</p>
-            ))}
-            {p.private && <p className="text-sm text-muted">The code is private, but the demo is public.</p>}
-          </div>
-        );
         const demo = p.playground ? (
           <IpPlayground downloads={downloads} />
         ) : p.wide ? (
@@ -102,18 +94,8 @@ export default function Projects({ downloads }) {
               </div>
               <Preview project={p} />
             </div>
-            <Expandable label="Read more and try it" className="mt-6 md:mt-0" openFor={id}>
-              {p.wide ? (
-                <div className="pb-8 pt-2">
-                  <div className="max-w-2xl">{description}</div>
-                  <div className="mt-8">{demo}</div>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 items-start gap-10 pb-8 pt-2 md:grid-cols-2 md:gap-16">
-                  {description}
-                  <div className="flex justify-center">{demo}</div>
-                </div>
-              )}
+            <Expandable label="Try it" className="mt-6 md:mt-0" openFor={id}>
+              <div className={`pb-8 pt-2 ${p.wide ? '' : 'flex justify-center'}`}>{demo}</div>
             </Expandable>
           </article>
         );
