@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Arrow from './Arrow';
 
 const DURATION = 300;
 const EASING = 'cubic-bezier(0.2, 0, 0, 1)';
@@ -60,14 +61,14 @@ export default function Expandable({ label, className = '', openFor, children })
       {/* biome-ignore lint/a11y/noStaticElementInteractions: <summary> is the native toggle and handles keyboard itself; the click only adds the animation */}
       <summary
         onClick={onClick}
-        className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg [&::-webkit-details-marker]:hidden"
+        className="arrow-button flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg [&::-webkit-details-marker]:hidden"
       >
         <span className="font-semibold">{label}</span>
         <span
           aria-hidden="true"
-          className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-accent text-base transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
+          className="grid size-9 shrink-0 place-items-center rounded-full text-base transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
         >
-          ↓
+          <Arrow direction="down" className="size-[1em]" />
         </span>
       </summary>
       <div ref={body}>{children}</div>

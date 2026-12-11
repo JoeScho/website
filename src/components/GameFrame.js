@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useRef, useState } from 'react';
+import Arrow from './Arrow';
 
 // A landscape screen for a browser game: screenshots you can swipe through, and the
 // real game loaded in place on request. Phones get a link instead, since the game
@@ -24,7 +25,7 @@ export default function GameFrame({ name, screenshots = [], demo }) {
   };
 
   const arrow =
-    'absolute top-1/2 z-10 hidden size-10 sm:grid -translate-y-1/2 place-items-center rounded-[9px] bg-black/55 text-white backdrop-blur transition enabled:hover:bg-black/75 disabled:opacity-0';
+    'arrow-button absolute top-1/2 z-10 hidden size-10 sm:grid -translate-y-1/2 place-items-center rounded-[9px] bg-black/55 text-white backdrop-blur transition enabled:hover:bg-black/75 disabled:opacity-0';
 
   return (
     <figure className="w-full">
@@ -73,7 +74,7 @@ export default function GameFrame({ name, screenshots = [], demo }) {
                   aria-label="Previous screenshot"
                   className={`${arrow} left-3`}
                 >
-                  ←
+                  <Arrow direction="left" className="size-[1em]" />
                 </button>
                 <button
                   type="button"
@@ -82,7 +83,7 @@ export default function GameFrame({ name, screenshots = [], demo }) {
                   aria-label="Next screenshot"
                   className={`${arrow} right-3`}
                 >
-                  →
+                  <Arrow direction="right" className="size-[1em]" />
                 </button>
               </>
             )}

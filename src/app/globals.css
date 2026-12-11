@@ -254,6 +254,38 @@ main:has(> section.band:last-child) + footer {
   display: none;
 }
 
+/* Arrow buttons (.arrow-button, with an Arrow inside): on hover the arrow turns blue
+   and its shaft grows into a wave that drifts towards the head, like the underline. */
+.arrow-glyph {
+  transition: color 150ms ease;
+}
+.arrow-wave {
+  transform: scaleY(0.01); /* not 0: a flat transform hides the path */
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 250ms ease;
+}
+@keyframes arrow-wave-slide {
+  to {
+    transform: translateX(6px);
+  }
+}
+.arrow-wave-path {
+  animation: arrow-wave-slide 0.5s linear infinite;
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .arrow-button:not(:disabled):hover .arrow-glyph {
+    color: var(--accent);
+  }
+  .arrow-button:not(:disabled):hover .arrow-wave {
+    transform: scaleY(1);
+  }
+  .arrow-button:not(:disabled):hover .arrow-wave-path {
+    animation-play-state: running;
+  }
+}
+
 /* On mobile the hero's down arrow turns into the fixed next-section button once you
    scroll (see ScrollButton.js), so it hides while the button stands in for it. */
 @media (max-width: 639.98px) {
@@ -278,6 +310,12 @@ main:has(> section.band:last-child) + footer {
   }
   .sketch-text {
     clip-path: none;
+  }
+  .arrow-wave {
+    transition: none;
+  }
+  .arrow-wave-path {
+    animation: none;
   }
 }
 
