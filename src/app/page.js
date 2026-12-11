@@ -144,6 +144,14 @@ export default async function Home() {
               ))}
             </div>
           </div>
+          {/* Phones have the corner button for this (ScrollButton.js). */}
+          <a
+            href="#career"
+            className="arrow-button mx-auto mt-12 hidden size-12 place-items-center rounded-full text-ink sm:-mb-8 sm:grid"
+          >
+            <span className="sr-only">Scroll to Career</span>
+            <Arrow direction="down" className="size-8" />
+          </a>
         </Section>
 
         <Section id="career" band>
