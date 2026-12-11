@@ -132,7 +132,9 @@ main:has(> section.band:last-child) + footer {
 
 /* The greeting's adjective underline. The browser's own wavy underline has a fixed, tight
    wave, so this draws the same calm 28px wave as the squiggles between projects. The
-   wave is a mask, so it takes the accent colour in light and dark mode. */
+   wave is a mask, so it takes the accent colour in light and dark mode. The wave in each
+   tile runs past both edges, so the stroke's cut ends fall outside it and the tiles join
+   without notches. */
 .wavy-underline {
   position: relative;
 }
@@ -145,10 +147,10 @@ main:has(> section.band:last-child) + footer {
   height: 8px;
   background: var(--accent);
   -webkit-mask:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 8'%3E%3Cpath d='M0 4q7-6 14 0t14 0' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 8'%3E%3Cpath d='M-14 4q7 6 14 0t14 0t14 0t14 0' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E")
     left center / 28px 8px repeat-x;
   mask:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 8'%3E%3Cpath d='M0 4q7-6 14 0t14 0' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 8'%3E%3Cpath d='M-14 4q7 6 14 0t14 0t14 0t14 0' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E")
     left center / 28px 8px repeat-x;
   animation: wave-drift 2.5s linear infinite;
 }
