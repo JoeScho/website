@@ -134,7 +134,7 @@ export default async function Home() {
             View CV
           </Link>
         </div>
-        <a id="hero-arrow" href="#about" className="mt-16 animate-bounce rounded-full motion-reduce:animate-none">
+        <a id="hero-arrow" href="#about" className="mt-16 rounded-full">
           <span className="sr-only">Scroll to About</span>
           <HeroArrow />
         </a>
