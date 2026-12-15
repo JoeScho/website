@@ -327,14 +327,41 @@ export default function Career({ title, now }) {
     section.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
   };
 
+  // The left and right arrow keys step between roles while the section fills the middle of
+  // the window. They're left alone in form fields (the scrubber moves by month with them),
+  // with modifier keys, and while a dialog such as the command palette is open.
+  const keyStep = useRef(null);
+  keyStep.current = (key) => {
+    const to = key === 'ArrowLeft' ? prevStop : nextStop;
+    if (to !== undefined) step(to);
+  };
+  useEffect(() => {
+    if (list) return undefined;
+    const onKey = (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+      if (document.querySelector('dialog[open]')) return;
+      const box = rootRef.current?.getBoundingClientRect();
+      const middle = window.innerHeight / 2;
+      if (!box || box.top > middle || box.bottom < middle) return;
+      event.preventDefault();
+      keyStep.current(event.key);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [list]);
+
   // Touch swipe on the panels: the track follows the finger, then settles on the
   // neighbouring role if the swipe went far enough. Vertical scrolling is left to the browser.
+  // A tap on the left or right half of a panel steps to the earlier or later role, like the
+  // arrow buttons, unless it lands on a link or button, or ends a long press to select text.
   const swipe = useRef(null);
   const [drag, setDrag] = useState(0);
   const onSwipeStart = (event) => {
     if (event.pointerType !== 'touch') return;
     stopPlayback();
-    swipe.current = { x: event.clientX, id: event.pointerId };
+    swipe.current = { x: event.clientX, y: event.clientY, t: event.timeStamp, id: event.pointerId };
   };
   const onSwipeMove = (event) => {
     if (swipe.current?.id !== event.pointerId) return;
@@ -345,11 +372,19 @@ export default function Career({ title, now }) {
   const onSwipeEnd = (event) => {
     if (swipe.current?.id !== event.pointerId) return;
     const dx = event.clientX - swipe.current.x;
+    const dy = event.clientY - swipe.current.y;
+    const held = event.timeStamp - swipe.current.t;
     swipe.current = null;
     setDrag(0);
     if (event.type === 'pointercancel') return;
     if (dx < -50 && nextStop !== undefined) goTo(nextStop);
     else if (dx > 50 && prevStop !== undefined) goTo(prevStop);
+    else if (Math.hypot(dx, dy) < 10 && held < 500 && !event.target.closest('a, button, input')) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      const left = event.clientX < rect.left + rect.width / 2;
+      const to = left ? prevStop : nextStop;
+      if (to !== undefined) step(to);
+    }
   };
 
   // Whether the timeline bar has stuck: its start marker has scrolled up past the bar's
