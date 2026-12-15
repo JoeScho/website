@@ -352,6 +352,13 @@ main:has(> section.band:last-child) + footer {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
+  /* html.dark sets a dark colour scheme on screen, which would paint the page margins
+     dark; this selector has to match its specificity to undo it. */
+  html,
+  html.dark {
+    color-scheme: light;
+    background: #ffffff;
+  }
   body {
     background: var(--paper);
   }
