@@ -157,6 +157,40 @@ main:has(> section.band:last-child) + footer {
 
 /* The calm waves drift sideways, one wavelength (28px) per loop, so the loop is seamless.
    The underline moves its mask; the project squiggle moves its path. */
+/* Below lg the stuck timeline bar sits below the menu (40px down on phones, 56px on
+   tablets); this fills the gap above it with the bar's background so text doesn't show
+   through as it scrolls past. */
+@media (max-width: 63.999rem) {
+  .timeline-bar[data-stuck]::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: 3.5rem;
+    background: var(--paper-raised);
+  }
+}
+@media (max-width: 39.999rem) {
+  .timeline-bar[data-stuck]::before {
+    height: 2.5rem;
+  }
+}
+
+/* The hovered timeline segment. */
+.track-glow {
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* The timeline's role labels fade in where they land rather than sliding into place. */
+.track-label {
+  animation: track-label-in 200ms ease-out;
+}
+@keyframes track-label-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes wave-drift {
   to {
     -webkit-mask-position: 28px center;

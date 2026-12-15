@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { education, experience } from '../data/profile';
 import { writing } from '../data/writing';
 import { formatDuration, formatMonth, formatRange } from '../lib/dates';
@@ -134,6 +134,93 @@ const yearSpan = (start, end) => {
   return from === to ? from : `${from}–${to}`;
 };
 
+const keyOf = (item) => item.id ?? item.school;
+const labelText = (item) => (item.company ? `${item.title} · ${item.company}` : item.school);
+
+// Labels over the track for the selected role and the one under the pointer. Each sits
+// centred over its segment (see anchor in Career), kept inside the track; if the two would
+// touch they are pushed apart, and if there isn't room side by side the hovered one moves
+// up a row.
+function TrackLabels({ selected, hovered, anchor }) {
+  const layer = useRef(null);
+  const selectedRef = useRef(null);
+  const hoveredRef = useRef(null);
+  const [, setWidth] = useState(0);
+
+  // Re-render on resize so the labels are placed again.
+  useEffect(() => {
+    const el = layer.current;
+    if (!el) return undefined;
+    const observer = new ResizeObserver(() => setWidth(el.offsetWidth));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const showHover = Boolean(hovered) && hovered !== selected;
+
+  // Positions are written straight to the DOM before paint. It runs after every render
+  // because a label's width changes with its text.
+  useLayoutEffect(() => {
+    const width = layer.current.offsetWidth;
+    const gap = 12;
+    const place = (el, item) => {
+      const w = el.offsetWidth;
+      const x = anchor(item) * width;
+      return { el, w, x, left: Math.min(Math.max(x - w / 2, 0), width - w), row: 0 };
+    };
+    const labels = [];
+    if (selectedRef.current) labels.push(place(selectedRef.current, selected));
+    if (hoveredRef.current) labels.push(place(hoveredRef.current, hovered));
+    if (labels.length === 2) {
+      const [a, b] = [...labels].sort((p, q) => p.x - q.x);
+      const overlap = a.left + a.w + gap - b.left;
+      if (a.w + b.w + gap > width) {
+        if (overlap > 0) labels[1].row = 1;
+      } else if (overlap > 0) {
+        a.left -= overlap / 2;
+        b.left += overlap / 2;
+        const shift = Math.max(0, -a.left) - Math.max(0, b.left + b.w - width);
+        a.left += shift;
+        b.left += shift;
+      }
+    }
+    for (const l of labels) {
+      const raise = l.row * (l.el.offsetHeight + 4);
+      // A label appearing for the first time goes straight to its place and fades in;
+      // only later moves, when the labels push each other aside, are animated.
+      const first = !l.el.dataset.placed;
+      if (first) l.el.style.transition = 'none';
+      l.el.style.transform = `translate(${l.left}px, ${-raise}px)`;
+      if (first) {
+        l.el.getBoundingClientRect();
+        l.el.style.transition = '';
+        l.el.dataset.placed = 'true';
+      }
+    }
+  });
+
+  const text =
+    'track-label absolute bottom-0 left-0 whitespace-nowrap text-xs leading-none transition-transform duration-200 ease-out motion-reduce:transition-none';
+  return (
+    <div
+      ref={layer}
+      className="pointer-events-none absolute inset-x-0 bottom-full mb-2 h-6 max-sm:hidden"
+      aria-hidden="true"
+    >
+      {selected && (
+        <span key={keyOf(selected)} ref={selectedRef} className={`${text} font-semibold text-accent`}>
+          {labelText(selected)}
+        </span>
+      )}
+      {showHover && (
+        <span key={keyOf(hovered)} ref={hoveredRef} className={`${text} text-ink`}>
+          {labelText(hovered)}
+        </span>
+      )}
+    </div>
+  );
+}
+
 export default function Career({ title, now }) {
   const { skill, setSkill } = useSkillFilter();
   const min = toIndex(education[0].start);
@@ -154,6 +241,8 @@ export default function Career({ title, now }) {
   const valueRef = useRef(max);
   valueRef.current = value;
   const [list, setList] = useState(false);
+  // The role or course under a mouse or pen, on the track or in the role list above it.
+  const [hovered, setHovered] = useState(null);
   const played = useRef(false);
   const frame = useRef(null);
   const trackRef = useRef(null);
@@ -177,12 +266,14 @@ export default function Career({ title, now }) {
   const panelRefs = useRef({});
   const [height, setHeight] = useState(null);
   useEffect(() => {
+    // The list view unmounts the panels, so coming back means watching a new element;
+    // a detached one reports a height of 0, which would let the window grow to the tallest role.
     const el = panelRefs.current[activeKey];
-    if (!el) return undefined;
+    if (list || !el) return undefined;
     const observer = new ResizeObserver(() => setHeight(el.offsetHeight));
     observer.observe(el);
     return () => observer.disconnect();
-  }, [activeKey]);
+  }, [activeKey, list]);
 
   const stops = [...new Set([...work, ...study].map((x) => x.s))].sort((a, b) => a - b);
   const prevStop = [...stops].reverse().find((s) => s < (current?.s ?? at));
@@ -225,6 +316,17 @@ export default function Career({ title, now }) {
     frame.current = requestAnimationFrame(step);
   };
 
+  // The Earlier and Later buttons also bring the section's top back into view, so a reader
+  // who has scrolled down a long role starts the next one from the beginning.
+  const rootRef = useRef(null);
+  const step = (to) => {
+    goTo(to);
+    const section = rootRef.current?.closest('section') ?? rootRef.current;
+    if (!section || section.getBoundingClientRect().top >= 0) return;
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    section.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+  };
+
   // Touch swipe on the panels: the track follows the finger, then settles on the
   // neighbouring role if the swipe went far enough. Vertical scrolling is left to the browser.
   const swipe = useRef(null);
@@ -250,8 +352,30 @@ export default function Career({ title, now }) {
     else if (dx > 50 && prevStop !== undefined) goTo(prevStop);
   };
 
-  const arrowClass =
-    'arrow-button grid size-11 place-items-center rounded-full border border-line bg-paper-raised text-lg transition enabled:hover:border-ink disabled:opacity-30';
+  // Whether the timeline bar has stuck: its start marker has scrolled up past the bar's
+  // sticky top, which changes with the screen size, so it's read from the bar each time.
+  const barStartRef = useRef(null);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    // The list view has no bar; switching back mounts a new marker to watch.
+    const marker = barStartRef.current;
+    const bar = marker?.nextElementSibling;
+    if (list || !bar) return undefined;
+    const update = () => {
+      const top = Number.parseFloat(getComputedStyle(bar).top) || 0;
+      setStuck(marker.getBoundingClientRect().top < top + 1);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [list]);
+
+  const stepClass =
+    'arrow-button grid size-9 shrink-0 place-items-center rounded-full border border-line text-sm transition enabled:hover:border-ink disabled:opacity-30';
 
   // The first time the timeline scrolls into view, play through the career once.
   useEffect(() => {
@@ -281,6 +405,23 @@ export default function Career({ title, now }) {
   }, [min, span, stopPlayback]);
 
   const pct = (i) => `${((i - min) / span) * 100}%`;
+  // Where a label is centred, as a fraction of the track's width. A course's label sits over
+  // the part of it before any job started, where its bar isn't hidden under a work bar.
+  const anchor = (item) => {
+    const end = item.company
+      ? Math.min(item.e, max + 1)
+      : Math.min(item.e, ...work.filter((r) => r.s > item.s).map((r) => r.s));
+    return ((item.s + end) / 2 - min) / span;
+  };
+  // Same rule as the scrubber: work wins over study when they overlap.
+  const itemAt = (i) => work.find((r) => r.s <= i && i < r.e) ?? study.find((e) => e.s <= i && i <= e.e) ?? null;
+  const onTrackHover = (event) => {
+    if (event.pointerType === 'touch') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const i = Math.floor(min + ((event.clientX - rect.left) / rect.width) * span);
+    const item = itemAt(Math.min(Math.max(i, min), max));
+    setHovered(item ? keyOf(item) : null);
+  };
   const width = (s, e) => `${((Math.min(e, max + 1) - s) / span) * 100}%`;
   const years = [];
   for (let y = Math.ceil(min / 12); y * 12 <= max; y += 1) years.push(y);
@@ -288,6 +429,31 @@ export default function Career({ title, now }) {
   const valueText = role
     ? `${formatMonth(toYm(value))}: ${role.title} at ${role.company}`
     : `${formatMonth(toYm(value))}: studying at ${studying?.school}`;
+
+  // Shared by both role lists: jump on click, and show the role on the track on hover.
+  const jumpProps = (r) => ({
+    onClick: () => goTo(r.s),
+    onPointerEnter: (event) => event.pointerType !== 'touch' && setHovered(r.id),
+    onPointerLeave: () => setHovered(null),
+    'aria-current': r === role ? 'true' : undefined,
+  });
+  const dimmed = (r) => skill && !skill.roles.includes(r.id);
+
+  // Keep the selected chip in view in the scrolling strip. Only the strip scrolls, never the page.
+  const stripRef = useRef(null);
+  const roleId = role?.id;
+  useEffect(() => {
+    const strip = stripRef.current;
+    const chip = roleId && strip?.querySelector(`[data-role="${roleId}"]`);
+    if (!chip || !strip.offsetParent) return;
+    const left = chip.offsetLeft - 24;
+    const right = chip.offsetLeft + chip.offsetWidth + 24 - strip.clientWidth;
+    if (strip.scrollLeft > left) strip.scrollTo({ left, behavior: 'smooth' });
+    else if (strip.scrollLeft < right) strip.scrollTo({ left: right, behavior: 'smooth' });
+  }, [roleId]);
+
+  // The segment under the pointer glows in the accent.
+  const outline = (item) => (keyOf(item) === hovered && item !== current ? 'track-glow' : '');
 
   const segmentClass = (item, active) => {
     if (skill && item.skills) {
@@ -298,8 +464,8 @@ export default function Career({ title, now }) {
   };
 
   return (
-    <div>
-      <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+    <div ref={rootRef} className="relative">
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 sm:mb-6">
         <h2 className="display text-4xl sm:text-5xl">{title}</h2>
         <button
           type="button"
@@ -359,34 +525,58 @@ export default function Career({ title, now }) {
         </ol>
       ) : (
         <>
-          {/* Every role at a glance, newest first; picking one glides the timeline to it.
-              Screen readers get the full roles from the list after this one. */}
-          <ul
-            className="mb-8 grid gap-x-8 sm:grid-flow-col sm:grid-cols-2"
-            style={{ gridTemplateRows: `repeat(${Math.ceil(work.length / 2)}, auto)` }}
+          {/* Every role at a glance; picking one glides the timeline to it.
+              Screens wide enough to fit the longest title beside the section get a list in
+              the margin (1360px leaves room for a scrollbar), everything else a
+              strip of chips that scrolls sideways. Only one is ever displayed. Screen readers
+              get the full roles from the list after these. */}
+          <nav
+            className="absolute inset-y-0 left-full ml-10 hidden w-52 min-[1360px]:block"
             aria-label="Jump to a role"
           >
-            {work.map((r) => {
-              const active = r === role;
-              const dim = skill && !skill.roles.includes(r.id);
-              return (
-                <li key={r.id}>
-                  <button
-                    type="button"
-                    onClick={() => goTo(r.s)}
-                    aria-current={active ? 'true' : undefined}
-                    className={`flex w-full items-baseline justify-between gap-3 border-b border-line py-2 text-left transition ${dim ? 'opacity-40' : ''} ${active ? 'text-accent' : 'hover:text-accent'}`}
-                  >
-                    <span>
+            <ul className="sticky top-16 border-l border-line">
+              {work.map((r) => {
+                const active = r === role;
+                return (
+                  <li key={r.id}>
+                    <button
+                      type="button"
+                      {...jumpProps(r)}
+                      className={`-ml-px block w-full border-l-2 py-1.5 pl-4 text-left text-sm transition ${dimmed(r) ? 'opacity-40' : ''} ${active ? 'border-accent text-accent' : 'border-transparent hover:text-accent'}`}
+                    >
+                      <span className="block whitespace-nowrap font-semibold">{r.title}</span>
+                      <span className={`block text-xs tabular-nums ${active ? '' : 'text-muted'}`}>
+                        {r.company} · {yearSpan(r.start, r.end)}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+          <nav className="-mx-6 mb-2 max-sm:hidden min-[1360px]:hidden" aria-label="Jump to a role">
+            <ul
+              ref={stripRef}
+              className="no-scrollbar relative flex gap-2 overflow-x-auto px-6 py-1 [mask-image:linear-gradient(to_right,transparent,black_1.5rem,black_calc(100%-1.5rem),transparent)]"
+            >
+              {/* Oldest first, so the chips run the same way as the timeline. */}
+              {[...work].reverse().map((r) => {
+                const active = r === role;
+                return (
+                  <li key={r.id} data-role={r.id} className="shrink-0">
+                    <button
+                      type="button"
+                      {...jumpProps(r)}
+                      className={`whitespace-nowrap rounded-full border px-3 py-1 text-sm transition ${dimmed(r) ? 'opacity-40' : ''} ${active ? 'border-accent text-accent' : 'border-line hover:border-ink'}`}
+                    >
                       <span className="font-semibold">{r.title}</span>{' '}
                       <span className={active ? '' : 'text-muted'}>{r.company}</span>
-                    </span>
-                    <span className="shrink-0 text-sm tabular-nums text-muted">{yearSpan(r.start, r.end)}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
           {/* The carousel below shows one role at a time and hides the rest from assistive
               tech, so screen readers and browser agents get every role here as plain text.
               Nothing in it is focusable, so keyboard users don't tab into invisible content. */}
@@ -419,14 +609,28 @@ export default function Career({ title, now }) {
               </li>
             ))}
           </ol>
-          <div className="sticky top-0 z-20 -mx-6 bg-paper-raised/90 px-6 pb-4 pt-16 backdrop-blur-md">
+          {/* Marks where the bar below starts, so it can tell when it has stuck. */}
+          <div ref={barStartRef} aria-hidden="true" />
+          {/* Below lg the menu sits over the ends of the column, so the bar sticks below it
+              instead of padding itself past it, which also keeps it close under the heading.
+              Once stuck, a strip of its background (timeline-bar in globals.css) fills in
+              above it. From lg the menu is clear of the column and the bar sticks at the top. */}
+          <div
+            data-stuck={stuck || undefined}
+            className="timeline-bar sticky top-10 z-20 -mx-6 bg-paper-raised/90 px-6 pb-3 pt-3 backdrop-blur-md sm:top-14 sm:pt-10 lg:top-0 lg:pt-11"
+          >
             <div ref={trackRef} className="relative select-none">
-              <div className="relative h-16">
+              <TrackLabels
+                selected={current}
+                hovered={hovered && [...work, ...study].find((x) => keyOf(x) === hovered)}
+                anchor={anchor}
+              />
+              <div className="relative h-12 sm:h-16">
                 {/* Work lane */}
                 {work.map((r) => (
                   <div
                     key={r.id}
-                    className={`absolute top-1 h-8 rounded-md transition-colors duration-300 ${segmentClass(r, r === role)}`}
+                    className={`absolute top-1 h-6 rounded-md sm:h-8 transition-colors duration-300 ${segmentClass(r, r === role)} ${outline(r)}`}
                     style={{ left: pct(r.s), width: width(r.s, r.e) }}
                     title={`${r.title}, ${r.company}`}
                   />
@@ -435,7 +639,7 @@ export default function Career({ title, now }) {
                 {study.map((e) => (
                   <div
                     key={e.school}
-                    className={`absolute bottom-1 h-4 rounded-md transition-colors duration-300 ${skill ? 'bg-ink/10' : !role && e === studying ? 'bg-accent' : 'bg-ink/10'}`}
+                    className={`absolute bottom-1 h-3 rounded-md sm:h-4 transition-colors duration-300 ${skill ? 'bg-ink/10' : !role && e === studying ? 'bg-accent' : 'bg-ink/10'} ${outline(e)}`}
                     style={{ left: pct(e.s), width: width(e.s, e.e) }}
                     title={`${e.course}, ${e.school}`}
                   />
@@ -449,11 +653,13 @@ export default function Career({ title, now }) {
                   value={value}
                   onChange={(event) => setByUser(Number(event.target.value))}
                   onPointerDown={stopPlayback}
+                  onPointerMove={onTrackHover}
+                  onPointerLeave={() => setHovered(null)}
                   aria-label="Career timeline"
                   aria-valuetext={valueText}
                 />
               </div>
-              <div className="relative mt-2 h-5 text-xs tabular-nums text-muted" aria-hidden="true">
+              <div className="relative mt-1 h-5 text-xs tabular-nums text-muted sm:mt-2" aria-hidden="true">
                 {years.map((y) => (
                   <span
                     key={y}
@@ -466,23 +672,35 @@ export default function Career({ title, now }) {
               </div>
             </div>
 
-            <div className="mt-6 flex items-center justify-between gap-3">
+            {/* The arrows sit at the edges with the month between them. On phones the role's
+                name joins the month, standing in for the chips and the label over the track,
+                which phones don't show. */}
+            <div className="mt-2 flex items-center justify-between gap-3 sm:mt-3">
               <button
                 type="button"
                 disabled={prevStop === undefined}
-                onClick={() => goTo(prevStop)}
-                className="arrow-button rounded-full border border-line px-3 py-1.5 text-sm transition enabled:hover:border-ink disabled:opacity-30 lg:invisible"
+                onClick={() => step(prevStop)}
+                aria-label="Earlier role"
+                className={stepClass}
               >
-                <Arrow direction="left" className="inline-block size-[1em] align-[-0.15em]" /> Earlier
+                <Arrow direction="left" className="size-[1em]" />
               </button>
-              <p className="text-center text-sm font-semibold tabular-nums">{formatMonth(toYm(value))}</p>
+              <p className="min-w-0 text-center text-sm tabular-nums">
+                {current && (
+                  <span className="block truncate font-semibold text-accent sm:hidden">{labelText(current)}</span>
+                )}
+                <span className="block font-semibold max-sm:text-xs max-sm:font-normal max-sm:text-muted">
+                  {formatMonth(toYm(value))}
+                </span>
+              </p>
               <button
                 type="button"
                 disabled={nextStop === undefined}
-                onClick={() => goTo(nextStop)}
-                className="arrow-button rounded-full border border-line px-3 py-1.5 text-sm transition enabled:hover:border-ink disabled:opacity-30 lg:invisible"
+                onClick={() => step(nextStop)}
+                aria-label="Later role"
+                className={stepClass}
               >
-                Later <Arrow direction="right" className="inline-block size-[1em] align-[-0.15em]" />
+                <Arrow direction="right" className="size-[1em]" />
               </button>
             </div>
           </div>
@@ -490,29 +708,6 @@ export default function Career({ title, now }) {
           {/* Every role is in the HTML, side by side; the track slides to the selected one.
               Panels off screen are inert, and the window takes the height of the one shown. */}
           <div className="relative">
-            {/* Desktop arrows sit outside the text column and follow the reader down long roles. */}
-            <div className="absolute inset-y-0 -left-20 hidden lg:block">
-              <button
-                type="button"
-                disabled={prevStop === undefined}
-                onClick={() => goTo(prevStop)}
-                aria-label="Earlier role"
-                className={`sticky top-[calc(50vh-1.375rem)] mt-24 ${arrowClass}`}
-              >
-                <Arrow direction="left" className="size-[1em]" />
-              </button>
-            </div>
-            <div className="absolute inset-y-0 -right-20 hidden lg:block">
-              <button
-                type="button"
-                disabled={nextStop === undefined}
-                onClick={() => goTo(nextStop)}
-                aria-label="Later role"
-                className={`sticky top-[calc(50vh-1.375rem)] mt-24 ${arrowClass}`}
-              >
-                <Arrow direction="right" className="size-[1em]" />
-              </button>
-            </div>
             <div
               className="-mx-2 mt-4 touch-pan-y overflow-hidden border-t border-line px-2 transition-[height] duration-300 motion-reduce:transition-none"
               style={height ? { height } : undefined}
@@ -535,7 +730,7 @@ export default function Career({ title, now }) {
                       }}
                       inert={!active}
                       aria-hidden={!active}
-                      className="w-full shrink-0 pb-1 pt-8"
+                      className="w-full shrink-0 pb-1 pt-6 sm:pt-8"
                     >
                       {p.kind === 'role' ? <RolePanel role={p.item} /> : <StudyPanel study={p.item} />}
                     </article>
