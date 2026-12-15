@@ -23,6 +23,37 @@ const frameSize = {
   borderRadius: `calc(${width} * 0.08 + ${BEZEL}px)`,
 };
 
+// --demo-height in globals.css works from the window's height. 100svh should hold still
+// as a phone's toolbar shows and hides, but some browsers (Chrome and Firefox on iOS, and
+// apps' built-in browsers) let it follow the toolbar, so the phones would resize as you
+// scroll. Instead the height is measured once into --stable-vh. On touch screens it's
+// measured again only when the width changes, as when the phone turns, so the toolbar and
+// keyboard are ignored; with a mouse, any resize counts. Every frame shares one listener.
+let frames = 0;
+let stopWatching = null;
+function watchWindowHeight() {
+  frames += 1;
+  if (frames > 1) return;
+  const root = document.documentElement;
+  const touch = window.matchMedia('(pointer: coarse)').matches;
+  let lastWidth = 0;
+  const measure = () => {
+    if (touch && window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    root.style.setProperty('--stable-vh', `${window.innerHeight}px`);
+  };
+  measure();
+  window.addEventListener('resize', measure);
+  stopWatching = () => {
+    window.removeEventListener('resize', measure);
+    root.style.removeProperty('--stable-vh');
+  };
+}
+function unwatchWindowHeight() {
+  frames -= 1;
+  if (frames === 0) stopWatching?.();
+}
+
 // Screenshots you can swipe through, with an optional live demo loaded on request.
 export default function PhoneFrame({ name, screenshots = [], demo }) {
   const scroller = useRef(null);
@@ -30,6 +61,11 @@ export default function PhoneFrame({ name, screenshots = [], demo }) {
   const [live, setLive] = useState(false);
   const frame = useRef(null);
   const [scale, setScale] = useState(INNER_W / APP_W);
+
+  useEffect(() => {
+    watchWindowHeight();
+    return unwatchWindowHeight;
+  }, []);
 
   // The live app renders at a real phone's size and is shrunk to fill the screen,
   // which changes size with the window. The bezel doesn't shrink, so the screen's

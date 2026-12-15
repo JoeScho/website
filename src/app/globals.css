@@ -293,13 +293,15 @@ main:has(> section.band:last-child) + footer {
 /* The most height a project demo's frame may take, so the whole frame and the row of
    controls under it (about 56px) fit on screen. Phones lose the top 92px to the fixed
    logo, controls and their fade (TopBar.js) and the bottom 52px to the corner button
-   (ScrollButton.js); wider screens only the logo and controls, plus a little space. */
+   (ScrollButton.js); wider screens only the logo and controls, plus a little space.
+   --stable-vh is the window's height, measured so it doesn't change with a phone's
+   toolbar (PhoneFrame.js); 100svh stands in until it's set. */
 :root {
-  --demo-height: calc(100svh - 92px - 52px - 56px);
+  --demo-height: calc(var(--stable-vh, 100svh) - 92px - 52px - 56px);
 }
 @media (min-width: 640px) {
   :root {
-    --demo-height: calc(100svh - 64px - 24px - 56px);
+    --demo-height: calc(var(--stable-vh, 100svh) - 64px - 24px - 56px);
   }
 }
 
